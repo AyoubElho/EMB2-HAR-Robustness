@@ -1,0 +1,77 @@
+{
+  "device": {
+    "manufacturer": "Xiaomi",
+    "model": "23090RA98G",
+    "android_version": "16",
+    "api_level": 36,
+    "soc": "MT6886",
+    "total_ram_bytes": 11938983936,
+    "model_sha256": "280b1fe53c6e4af58889b2d8b996b960058960e93d496cc4dd1e3626ceb987f6",
+    "model_bytes": 27264,
+    "cpu_abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ]
+  },
+  "tflite_runtime_version": "2.20.0-dev0+selfbuilt",
+  "build": "debug arm64",
+  "conditions": {
+    "usb_connected": true,
+    "battery_dump_after": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 500000\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d8h11m23s757ms\n  Max charging voltage: 5000000\n  Charge counter: 2926000\n  status: 2\n  health: 2\n  present: true\n  level: 85\n  scale: 100\n  voltage: 4076\n Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d8h11m23s757ms\n The last voltage value sent via the battery changed broadcast: 4081\n  temperature: 324\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0\n  Capacity level: 4\nMiuiBatteryService first usage time:\n  mSetBatteryUsageTimeCount=0\n  mNtpTime=-1\n  mParseNtpTime=\n",
+    "android_low_power": "0",
+    "thermal_conditions": "not independently monitored"
+  },
+  "model_format": "int8",
+  "scope": "invoke only; synthetic constant input; PSS sampled after model loading; RSS high-water since process start",
+  "runs": [
+    {
+      "file": "benchmark_1795822637738234.json",
+      "created_utc": "2026-11-27T23:37:17.645303Z",
+      "latency_ms": {
+        "mean": 0.12983799999999998,
+        "median": 0.078,
+        "p95": 0.225
+      },
+      "pss_peak_sampled_kib": 356639,
+      "rss_process_hwm_kib": 432820,
+      "pss_before_warmup_kib": 355650,
+      "measured_iterations": 500,
+      "warmup_iterations": 50
+    },
+    {
+      "file": "benchmark_1795822671001343.json",
+      "created_utc": "2026-11-27T23:37:50.865671Z",
+      "latency_ms": {
+        "mean": 0.10699,
+        "median": 0.076,
+        "p95": 0.213
+      },
+      "pss_peak_sampled_kib": 368162,
+      "rss_process_hwm_kib": 440176,
+      "pss_before_warmup_kib": 366037,
+      "measured_iterations": 500,
+      "warmup_iterations": 50
+    },
+    {
+      "file": "benchmark_1795822691935046.json",
+      "created_utc": "2026-11-27T23:38:11.841603Z",
+      "latency_ms": {
+        "mean": 0.10407599999999999,
+        "median": 0.076,
+        "p95": 0.223
+      },
+      "pss_peak_sampled_kib": 366310,
+      "rss_process_hwm_kib": 441232,
+      "pss_before_warmup_kib": 365057,
+      "measured_iterations": 500,
+      "warmup_iterations": 50
+    }
+  ],
+  "session_mean_ms": {
+    "mean": 0.11363466666666666,
+    "std": 0.014107935969989839
+  },
+  "thresholds": "not defined before measurement",
+  "quality": "not evaluated"
+}

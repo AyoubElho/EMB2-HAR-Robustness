@@ -1,0 +1,14 @@
+.venv/
+.env
+.env.*
+__pycache__/
+.pytest_cache/
+*.pyc
+.ipynb_checkpoints/
+data/raw/
+data/processed/
+experiments/results/*
+reports/exploration/
+artifacts/*.keras
+artifacts/*.tflite
+artifacts/pilote_export*/

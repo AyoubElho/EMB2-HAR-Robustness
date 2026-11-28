@@ -1,0 +1,203 @@
+{
+  "test_subject": 1,
+  "seed": 11,
+  "strategy": "rotation",
+  "epochs_requested": 30,
+  "n_test_windows": 347,
+  "pilot": true,
+  "keras": {
+    "accuracy": 0.9971181556195965,
+    "precision_macro": 0.9969135802469135,
+    "recall_macro": 0.9966666666666667,
+    "f1_macro": 0.9967588659177444,
+    "confusion_matrix": [
+      [
+        95,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        53,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        49,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        47,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        53,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        49
+      ]
+    ]
+  },
+  "float32": {
+    "accuracy": 0.9971181556195965,
+    "precision_macro": 0.9969135802469135,
+    "recall_macro": 0.9966666666666667,
+    "f1_macro": 0.9967588659177444,
+    "confusion_matrix": [
+      [
+        95,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        53,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        49,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        47,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        53,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        49
+      ]
+    ],
+    "bytes": 70592,
+    "agreement_with_keras": 1.0,
+    "mean_host_ms_per_window_including_io": 0.2501401008662509,
+    "input_dtype": "<class 'numpy.float32'>",
+    "output_dtype": "<class 'numpy.float32'>",
+    "input_quantization": [
+      0.0,
+      0
+    ],
+    "output_quantization": [
+      0.0,
+      0
+    ]
+  },
+  "int8": {
+    "accuracy": 0.9971181556195965,
+    "precision_macro": 0.9969135802469135,
+    "recall_macro": 0.9966666666666667,
+    "f1_macro": 0.9967588659177444,
+    "confusion_matrix": [
+      [
+        95,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        53,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        49,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        47,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        53,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        49
+      ]
+    ],
+    "bytes": 27264,
+    "agreement_with_keras": 1.0,
+    "mean_host_ms_per_window_including_io": 1.7429666311292398,
+    "input_dtype": "<class 'numpy.int8'>",
+    "output_dtype": "<class 'numpy.int8'>",
+    "input_quantization": [
+      0.0954819768667221,
+      -20
+    ],
+    "output_quantization": [
+      0.00390625,
+      -128
+    ]
+  },
+  "scope": "single pre-specified fold; not full LOSO or device validation"
+}

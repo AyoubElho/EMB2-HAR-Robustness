@@ -1,0 +1,102 @@
+Sujet 01 | graine 11 | cnn | none terminé
+Sujet 01 | graine 11 | cnn | noise terminé
+Sujet 01 | graine 11 | cnn | scaling terminé
+Sujet 01 | graine 11 | cnn | rotation terminé
+Sujet 01 | graine 11 | cnn | noise_scaling terminé
+Sujet 01 | graine 11 | cnn | combined terminé
+Sujet 02 | graine 11 | cnn | none terminé
+Sujet 02 | graine 11 | cnn | noise terminé
+Sujet 02 | graine 11 | cnn | scaling terminé
+Sujet 02 | graine 11 | cnn | rotation terminé
+Sujet 02 | graine 11 | cnn | noise_scaling terminé
+Sujet 02 | graine 11 | cnn | combined terminé
+Sujet 03 | graine 11 | cnn | none terminé
+Sujet 03 | graine 11 | cnn | noise terminé
+Sujet 03 | graine 11 | cnn | scaling terminé
+Sujet 03 | graine 11 | cnn | rotation terminé
+Sujet 03 | graine 11 | cnn | noise_scaling terminé
+Sujet 03 | graine 11 | cnn | combined terminé
+Sujet 04 | graine 11 | cnn | none terminé
+Sujet 04 | graine 11 | cnn | noise terminé
+Sujet 04 | graine 11 | cnn | scaling terminé
+Sujet 04 | graine 11 | cnn | rotation terminé
+Sujet 04 | graine 11 | cnn | noise_scaling terminé
+Sujet 04 | graine 11 | cnn | combined terminé
+Sujet 05 | graine 11 | cnn | none terminé
+Sujet 05 | graine 11 | cnn | noise terminé
+Sujet 05 | graine 11 | cnn | scaling terminé
+Sujet 05 | graine 11 | cnn | rotation terminé
+Sujet 05 | graine 11 | cnn | noise_scaling terminé
+Sujet 05 | graine 11 | cnn | combined terminé
+Sujet 06 | graine 11 | cnn | none terminé
+Sujet 06 | graine 11 | cnn | noise terminé
+Sujet 06 | graine 11 | cnn | scaling terminé
+Sujet 06 | graine 11 | cnn | rotation terminé
+Sujet 06 | graine 11 | cnn | noise_scaling terminé
+Sujet 06 | graine 11 | cnn | combined terminé
+Sujet 07 | graine 11 | cnn | none terminé
+Sujet 07 | graine 11 | cnn | noise terminé
+Sujet 07 | graine 11 | cnn | scaling terminé
+Sujet 07 | graine 11 | cnn | rotation terminé
+Sujet 07 | graine 11 | cnn | noise_scaling terminé
+Sujet 07 | graine 11 | cnn | combined terminé
+Sujet 08 | graine 11 | cnn | none terminé
+Sujet 08 | graine 11 | cnn | noise terminé
+Sujet 08 | graine 11 | cnn | scaling terminé
+Sujet 08 | graine 11 | cnn | rotation terminé
+Sujet 08 | graine 11 | cnn | noise_scaling terminé
+Sujet 08 | graine 11 | cnn | combined terminé
+Sujet 09 | graine 11 | cnn | none terminé
+Sujet 09 | graine 11 | cnn | noise terminé
+Sujet 09 | graine 11 | cnn | scaling terminé
+Sujet 09 | graine 11 | cnn | rotation terminé
+Sujet 09 | graine 11 | cnn | noise_scaling terminé
+Sujet 09 | graine 11 | cnn | combined terminé
+Sujet 10 | graine 11 | cnn | none terminé
+Sujet 10 | graine 11 | cnn | noise terminé
+Sujet 10 | graine 11 | cnn | scaling terminé
+Sujet 10 | graine 11 | cnn | rotation terminé
+Sujet 10 | graine 11 | cnn | noise_scaling terminé
+Sujet 10 | graine 11 | cnn | combined terminé
+Sujet 11 | graine 11 | cnn | none terminé
+Sujet 11 | graine 11 | cnn | noise terminé
+Sujet 11 | graine 11 | cnn | scaling terminé
+Sujet 11 | graine 11 | cnn | rotation terminé
+Sujet 11 | graine 11 | cnn | noise_scaling terminé
+Sujet 11 | graine 11 | cnn | combined terminé
+Sujet 12 | graine 11 | cnn | none terminé
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 134, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 106, in main
+    model, history = train_cnn(train_x, train_y, x_val, y_val, seed, args.epochs, args.batch_size, fixed_budget=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 34, in train_cnn
+    history = model.fit(train, validation_data=val, epochs=epochs, verbose=0, callbacks=callbacks, shuffle=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/utils/traceback_utils.py", line 117, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/backend/tensorflow/trainer.py", line 397, in fit
+    for begin_step, end_step, iterator in epoch_iterator:
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/backend/tensorflow/trainer.py", line 765, in __next__
+    return next(self._epoch_iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/trainers/epoch_iterator.py", line 111, in _enumerate_iterator
+    self._current_iterator = iter(self._get_iterator())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/ops/dataset_ops.py", line 501, in __iter__
+    return iterator_ops.OwnedIterator(self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/ops/iterator_ops.py", line 709, in __init__
+    self._create_iterator(dataset)
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/ops/iterator_ops.py", line 748, in _create_iterator
+    gen_dataset_ops.make_iterator(ds_variant, self._iterator_resource)
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/ops/gen_dataset_ops.py", line 3478, in make_iterator
+    _result = pywrap_tfe.TFE_Py_FastPathExecute(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+[rtk] env: process terminated by signal 2

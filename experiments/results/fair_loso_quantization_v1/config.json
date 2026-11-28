@@ -1,0 +1,60 @@
+{
+  "protocol": "loso",
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "epochs": 5,
+  "batch_size": 128,
+  "data": "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/UCI HAR Dataset",
+  "dataset_sha256": "bac347d42a386755ed38b8a4087e6e43e79e0fedf68e72388a76054694ed2769",
+  "source_sha256": {
+    "fair_experiment.py": "81b38cdf222ccf9073d95ffbad92eb13559b17794cb6bfa2aabfdf584238cd47",
+    "run_experiment.py": "91c9cc7a519ed78c2cc3d77e4ae970a72b019c0ca6f2c6ba06f2fe9b2232b538",
+    "data_loader.py": "5dd37faefba7cd369948c581af5b9bf276a2fa07d615d345389eb06c72443c84",
+    "preprocessing.py": "ad564a6ddeec4ff43904b77cfac61186236fa91e70adf85d84c244cabcb72935",
+    "models.py": "9c1d8a3db32e15510baab23eea098fb7c9f0c45a3b9598f768ce7356351366ad",
+    "evaluation.py": "adb0cfbd6a994b109fde9972c3c109d6e5c0c4f1e47e286cf20a2267b42e43d5",
+    "export_tflite.py": "e5ae343ef9528327b1e7718cad41db580876ae2f330c7b238d81159718ffea5c"
+  },
+  "versions": {
+    "numpy": "2.0.2",
+    "scikit-learn": "1.7.2",
+    "tensorflow-cpu": "2.19.1"
+  },
+  "python": "3.12.3",
+  "random_split_warning": null
+}

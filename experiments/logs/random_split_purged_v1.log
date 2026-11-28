@@ -1,0 +1,4 @@
+DONE seed=11 train=3029 val=1042 test=2060 excluded=4168 CNN=0.8509
+DONE seed=22 train=2959 val=1074 test=2060 excluded=4206 CNN=0.9260
+DONE seed=33 train=2976 val=1060 test=2060 excluded=4203 CNN=0.8386
+Results saved to experiments/results/random_split_purged_v1

@@ -1,0 +1,44 @@
+Sujet 01 | graine 11 | cnn | none terminé
+Sujet 01 | graine 11 | cnn | noise terminé
+Sujet 01 | graine 11 | cnn | scaling terminé
+Sujet 01 | graine 11 | cnn | rotation terminé
+Sujet 01 | graine 11 | cnn | noise_scaling terminé
+Sujet 01 | graine 11 | cnn | combined terminé
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 134, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 106, in main
+    model, history = train_cnn(train_x, train_y, None, None, seed, args.epochs, args.batch_size, fixed_budget=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 34, in train_cnn
+    history = model.fit(train, validation_data=val, epochs=epochs, verbose=0, callbacks=callbacks, shuffle=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/utils/traceback_utils.py", line 117, in error_handler
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/backend/tensorflow/trainer.py", line 399, in fit
+    logs = self.train_function(iterator)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/keras/src/backend/tensorflow/trainer.py", line 244, in function
+    return opt_outputs.get_value()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/ops/optional_ops.py", line 194, in get_value
+    return structure.from_tensor_list(self._element_spec, result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/util/structure.py", line 274, in from_tensor_list
+    return _from_tensor_list_helper(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/util/structure.py", line 217, in _from_tensor_list_helper
+    flat_specs = nest.flatten(element_spec)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/data/util/nest.py", line 42, in flatten
+    return nest_util.flatten(nest_util.Modality.DATA, structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/tensorflow/python/util/nest_util.py", line 714, in flatten
+    return _tf_data_flatten(structure)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+[rtk] env: process terminated by signal 2

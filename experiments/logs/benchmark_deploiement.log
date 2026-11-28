@@ -1,0 +1,4 @@
+keras mesuré
+tflite_float32 mesuré
+tflite_int8 mesuré
+Rapport : experiments/results/benchmark_deploiement/benchmark.json

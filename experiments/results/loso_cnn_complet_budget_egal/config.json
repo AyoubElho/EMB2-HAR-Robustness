@@ -1,0 +1,34 @@
+{
+  "data": "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/UCI HAR Dataset",
+  "output": "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/experiments/results/loso_cnn_complet_budget_egal",
+  "models": [
+    "cnn"
+  ],
+  "subjects": null,
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "strategies": [
+    "none",
+    "noise",
+    "scaling",
+    "rotation",
+    "noise_scaling",
+    "combined"
+  ],
+  "angles": [
+    0,
+    15,
+    30,
+    45,
+    90,
+    180
+  ],
+  "epochs": 5,
+  "batch_size": 128,
+  "is_full_loso": true,
+  "training_protocol": "fixed_epochs_half_augmented_v2",
+  "warning": "Les rotations synthétiques ne constituent pas un test de placement réel."
+}

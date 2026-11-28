@@ -1,0 +1,59 @@
+Sujet 01 | graine 11 | logistic | none terminé
+Sujet 01 | graine 11 | forest | none terminé
+Sujet 02 | graine 11 | logistic | none terminé
+Sujet 02 | graine 11 | forest | none terminé
+Sujet 03 | graine 11 | logistic | none terminé
+Sujet 03 | graine 11 | forest | none terminé
+Sujet 04 | graine 11 | logistic | none terminé
+Sujet 04 | graine 11 | forest | none terminé
+Sujet 05 | graine 11 | logistic | none terminé
+Sujet 05 | graine 11 | forest | none terminé
+Sujet 06 | graine 11 | logistic | none terminé
+Sujet 06 | graine 11 | forest | none terminé
+Sujet 07 | graine 11 | logistic | none terminé
+Sujet 07 | graine 11 | forest | none terminé
+Sujet 08 | graine 11 | logistic | none terminé
+Sujet 08 | graine 11 | forest | none terminé
+Sujet 09 | graine 11 | logistic | none terminé
+Sujet 09 | graine 11 | forest | none terminé
+Sujet 10 | graine 11 | logistic | none terminé
+Sujet 10 | graine 11 | forest | none terminé
+Sujet 11 | graine 11 | logistic | none terminé
+Sujet 11 | graine 11 | forest | none terminé
+Sujet 12 | graine 11 | logistic | none terminé
+Sujet 12 | graine 11 | forest | none terminé
+Sujet 13 | graine 11 | logistic | none terminé
+Sujet 13 | graine 11 | forest | none terminé
+Sujet 14 | graine 11 | logistic | none terminé
+Sujet 14 | graine 11 | forest | none terminé
+Sujet 15 | graine 11 | logistic | none terminé
+Sujet 15 | graine 11 | forest | none terminé
+Sujet 16 | graine 11 | logistic | none terminé
+Sujet 16 | graine 11 | forest | none terminé
+Sujet 17 | graine 11 | logistic | none terminé
+Sujet 17 | graine 11 | forest | none terminé
+Sujet 18 | graine 11 | logistic | none terminé
+Sujet 18 | graine 11 | forest | none terminé
+Sujet 19 | graine 11 | logistic | none terminé
+Sujet 19 | graine 11 | forest | none terminé
+Sujet 20 | graine 11 | logistic | none terminé
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 134, in <module>
+    if __name__ == "__main__": main()
+                               ^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/run_experiment.py", line 109, in main
+    model.fit(extract_features(train_x), train_y)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/EMB2-HAR-Robustness/src/models.py", line 6, in extract_features
+    return np.concatenate([x.mean(axis=1), x.std(axis=1), x.min(axis=1), x.max(axis=1), np.sqrt(np.mean(x*x, axis=1))], axis=1)
+                                                                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py", line 3596, in mean
+    return _methods._mean(a, axis=axis, dtype=dtype,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ayoub/Documents/ENSET      2025-2027/s9/ai avance/project final/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py", line 127, in _mean
+    ret = umr_sum(arr, axis, dtype, out, keepdims, where=where)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+[rtk] nice: process terminated by signal 2

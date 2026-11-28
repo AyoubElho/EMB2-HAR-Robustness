@@ -1,0 +1,4 @@
+DONE random_seed_11: CNN F1=0.9443
+DONE random_seed_22: CNN F1=0.9566
+DONE random_seed_33: CNN F1=0.9394
+Results saved to experiments/results/random_split_v1

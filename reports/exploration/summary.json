@@ -1,0 +1,31 @@
+{
+  "n_windows": 10299,
+  "n_subjects": 30,
+  "n_activities": 6,
+  "shape": [
+    10299,
+    128,
+    6
+  ],
+  "sampling_hz": 50,
+  "window_seconds": 2.56,
+  "channels": [
+    "total_acc_x",
+    "total_acc_y",
+    "total_acc_z",
+    "body_gyro_x",
+    "body_gyro_y",
+    "body_gyro_z"
+  ],
+  "missing_values": 0,
+  "exact_duplicate_windows": 0,
+  "activity_counts": {
+    "WALKING": 1722,
+    "WALKING_UPSTAIRS": 1544,
+    "WALKING_DOWNSTAIRS": 1406,
+    "SITTING": 1777,
+    "STANDING": 1906,
+    "LAYING": 1944
+  },
+  "class_imbalance_max_min_ratio": 1.3826458036984353
+}
