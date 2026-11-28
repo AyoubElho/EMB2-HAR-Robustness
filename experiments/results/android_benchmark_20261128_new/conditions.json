@@ -1,0 +1,11 @@
+{
+  "criteria": "reports/android_seuils_20261128.md",
+  "sessions": [
+    "benchmark_1795874451691260.json",
+    "benchmark_1795874481849893.json",
+    "benchmark_1795874487740384.json"
+  ],
+  "battery_after_first": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 500000\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d22h34m6s150ms\n  Max charging voltage: 5000000\n  Charge counter: 680000\n  status: 2\n  health: 2\n  present: true\n  level: 20\n  scale: 100\n  voltage: 3712\n Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d22h34m6s150ms\n The last voltage value sent via the battery changed broadcast: 3689\n  temperature: 307\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0\n  Capacity level: 3\nMiuiBatteryService first usage time:\n  mSetBatteryUsageTimeCount=0\n  mNtpTime=-1\n  mParseNtpTime=\n",
+  "battery_after": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 500000\n Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +2d22h34m6s150ms\n  Max charging voltage: 5000000\n  Charge counter: 680000\n  status: 2\n  health: 2\n  present: true\n  level: 20\n  scale: 100\n  voltage: 3712\n Time when the latest updated value of the voltage was sent via battery changed broadcast: +2d22h34m6s150ms\n The last voltage value sent via the battery changed broadcast: 3689\n  temperature: 307\n  technology: Li-poly\n  Charging state: 0\n  Charging policy: 0\n  Capacity level: 3\nMiuiBatteryService first usage time:\n  mSetBatteryUsageTimeCount=0\n  mNtpTime=-1\n  mParseNtpTime=\n",
+  "finished_utc": "2026-11-28T14:01:29.297437+00:00"
+}

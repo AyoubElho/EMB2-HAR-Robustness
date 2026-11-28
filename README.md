@@ -39,6 +39,8 @@ Cette commande relance la campagne des rotations, la comparaison LOSO appariée 
 
 Le notebook principal lit toujours les résultats archivés aux chemins qu'il indique. Cette commande ne les remplace pas, ne refait pas le benchmark Android et ne garantit pas que chaque valeur numérique sera exactement identique. Les anciennes campagnes n'ont pas toutes les preuves de provenance nécessaires pour établir rétroactivement un protocole figé avant les résultats.
 
+Les [nouvelles mesures Android du 28 novembre](reports/EMB2_android_nouvelles_mesures_20261128.md) sont une expérience séparée du benchmark historique présenté ci-dessous. Elles utilisent des critères exploratoires documentés avant ces nouvelles sessions, mais après consultation des résultats précédents.
+
 ---
 
 # 1. Présentation générale du projet
