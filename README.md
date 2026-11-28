@@ -1,47 +1,49 @@
-## Explication complète des résultats du notebook
+## EMB-2 notebook results
 
-Ce document présente les données, les protocoles expérimentaux, les modèles, les résultats des trois questions de recherche (QR1, QR2, QR3), les six hypothèses et les limites scientifiques.
+This README covers the data, experimental protocols, models, three research questions (QR1, QR2, and QR3), six hypotheses, and scientific limitations.
 
-Il accompagne [le notebook principal](notebooks/00_EMB2_Projet_Complet.ipynb), qui lit et vérifie les résultats archivés sans réentraîner les modèles.
+The notebook reads and verifies archived results without retraining the models. [Main notebook](notebooks/00_EMB2_Projet_Complet.ipynb)
 
-> **Note méthodologique :** les statuts et les valeurs ci-dessous reprennent les résultats archivés disponibles. Les analyses statistiques sont exploratoires ; elles ne constituent pas une preuve confirmatoire indépendante. Si des fichiers requis manquent, le notebook peut afficher un autre statut, notamment NOT TESTED.
+> **Methodological note.** The values and hypothesis statuses below are based on the available archives. The statistical analyses are exploratory and do not provide independent confirmation. If required files are missing, the notebook may report a different status, such as NOT TESTED.
 
-## Organisation du projet
+## Project structure
 
-| Emplacement | Contenu |
+| Location | Contents |
 |---|---|
-| [notebooks/](notebooks/) | Notebook principal : analyse des résultats et figures. |
-| [src/](src/) | Code Python : préparation des données, modèles, expériences et évaluation. |
-| [data/](data/) | Informations sur les données UCI-HAR et emplacement facultatif des données locales. |
-| [experiments/results/](experiments/results/) | Résultats et configurations des campagnes expérimentales. |
-| [experiments/logs/](experiments/logs/) | Journaux des expériences. |
-| [artifacts/](artifacts/) | Modèles exportés et fichiers associés. |
-| [reports/](reports/) | Rapports, protocoles et figures ; certains rapports décrivent un état historique. |
-| [flutter_app/](flutter_app/) | Prototype Flutter et benchmark Android. |
-| [tests/](tests/) | Tests du code et du notebook. |
-| [run_pipeline.sh](run_pipeline.sh) | Lancement d'une nouvelle campagne ; cette opération peut être longue. |
-| [reproduce_results.sh](reproduce_results.sh) | Relance des campagnes principales à cinq époques dans un nouveau dossier. |
-| [prompt](prompt) | Notes de préparation de l'article. |
+| [notebooks/](notebooks/) | Main notebook with results and figures. |
+| [src/](src/) | Python code for data preparation, models, experiments, and evaluation. |
+| [data/](data/) | UCI-HAR documentation and optional location for local data. |
+| [experiments/results/](experiments/results/) | Results and configurations for the experimental runs. |
+| [experiments/logs/](experiments/logs/) | Experiment logs. |
+| [artifacts/](artifacts/) | Exported models and related files. |
+| [reports/](reports/) | Reports, protocols, and figures, including historical snapshots. |
+| [flutter_app/](flutter_app/) | Flutter prototype and Android benchmark. |
+| [tests/](tests/) | Tests for the code and notebook. |
+| [run_pipeline.sh](run_pipeline.sh) | Starts a new campaign, which may take a long time. |
+| [reproduce_results.sh](reproduce_results.sh) | Reruns the main campaigns for five epochs in a new directory. |
+| [prompt](prompt) | Notes for preparing the article. |
 
-Le notebook lit notamment `src/`, `experiments/results/`, `artifacts/` et `reports/` : ces dossiers doivent rester disponibles pour reproduire l'analyse.
+To reproduce the analysis, keep the files the notebook reads from `src/`, `experiments/results/`, `artifacts/`, and `reports/` available.
 
-### Relancer les expériences principales
+### Rerun the main experiments
 
-Depuis la racine, après installation de [requirements.txt](requirements.txt) et téléchargement du jeu UCI-HAR, exécuter :
+Install the Python dependencies, download UCI-HAR, and run the following command from the project root. [Python dependencies](requirements.txt)
 
 ```bash
 ./reproduce_results.sh experiments/results/nouvelle_reproduction
 ```
 
-Le dossier de sortie doit être **nouveau**. En option, donner le chemin du dossier `UCI HAR Dataset` comme deuxième argument ; le chemin par défaut est `../UCI HAR Dataset`. Activer au préalable l'environnement Python voulu ou définir `EMB2_PYTHON` avec le chemin de son interpréteur. Les dépendances complètes de l'environnement historique sont dans [requirements-lock.txt](requirements-lock.txt) ; Jupyter doit être installé pour exécuter le notebook.
+Use a **new** output directory. The second argument can specify the `UCI HAR Dataset` directory. The default is `../UCI HAR Dataset`. Activate the intended Python environment first or set `EMB2_PYTHON` to the path of its interpreter. Install Jupyter to run the notebook. [Locked dependencies for the historical environment](requirements-lock.txt)
 
-Cette commande relance la campagne des rotations, la comparaison LOSO appariée et la séparation aléatoire purgée avec les graines 11, 22 et 33 et cinq époques, puis calcule les résumés. Elle peut demander de nombreuses heures et beaucoup d'espace disque. Les sources et versions installées sont copiées dans le nouveau dossier. En cas d'interruption, les fichiers produits sont conservés ; la commande ne reprend pas automatiquement, afin d'éviter d'écraser les résultats.
+The command reruns the rotation campaign, the matched LOSO comparison, and the purged random split with seeds 11, 22, and 33 and five epochs, then computes the summaries. It may take many hours and require substantial disk space. The script copies the source files and installed package versions into the new directory. If interrupted, it retains the files already produced. Restarting requires a new directory to protect those results.
 
-Le notebook principal lit toujours les résultats archivés aux chemins qu'il indique. Cette commande ne les remplace pas, ne refait pas le benchmark Android et ne garantit pas que chaque valeur numérique sera exactement identique. Les anciennes campagnes n'ont pas toutes les preuves de provenance nécessaires pour établir rétroactivement un protocole figé avant les résultats.
+The notebook continues to read the archived results from its configured paths. The reproduction command writes new outputs separately, and exact numerical agreement can vary. The Android benchmark is a separate measurement. The provenance records for the older campaigns are incomplete, so the timing of all protocol decisions cannot be verified retrospectively.
 
-Les [nouvelles mesures Android du 28 novembre](reports/EMB2_android_nouvelles_mesures_20261128.md) sont une expérience séparée du benchmark historique présenté ci-dessous. Elles utilisent des critères exploratoires documentés avant ces nouvelles sessions, mais après consultation des résultats précédents.
+The November 28 Android measurements form a separate series from the original benchmark below. The exploratory criteria were documented before the new sessions, after review of the earlier measurements. [Android measurements](reports/EMB2_android_nouvelles_mesures_20261128.md)
 
-Une [étude complémentaire des positions corporelles](reports/EMB2_positions_pamap2_20261128.md) utilise le jeu public [PAMAP2](https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring) et le [protocole fixé pour cette étude](reports/protocole_positions_pamap2.md). Elle compare huit sujets et trois graines : pour le CNN, l'augmentation par rotation fait passer le F1 moyen de 0,204 à 0,319 au poignet et de 0,102 à 0,236 à la cheville, contre 0,657 à 0,612 sur la poitrine. Télécharger l'archive officielle (environ 656 Mo) et extraire le dossier `Protocol` de l'archive interne sous `data/raw/PAMAP2_Dataset/Protocol`. Pour lancer une nouvelle campagne dans un dossier inexistant :
+The complementary body placement study compares eight subjects and three seeds. With rotation augmentation, the CNN's mean F1 changes from 0.204 to 0.319 at the wrist, from 0.102 to 0.236 at the ankle, and from 0.657 to 0.612 at the chest. Download the official archive (approximately 656 MB) and extract the `Protocol` directory from the inner archive under `data/raw/PAMAP2_Dataset/Protocol`. [PAMAP2 dataset](https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring) · [Study protocol](reports/protocole_positions_pamap2.md) · [Placement report](reports/EMB2_positions_pamap2_20261128.md)
+
+Run the following command to start a new campaign in a fresh output directory.
 
 ```bash
 python -m src.evaluate_pamap2_positions \
@@ -49,310 +51,310 @@ python -m src.evaluate_pamap2_positions \
   --output experiments/results/nouvelles_positions
 ```
 
-La campagne entraîne les modèles sur la poitrine puis teste les trois capteurs pour chaque sujet réservé ; elle peut prendre plusieurs minutes. Après interruption, ajouter `--resume` avec les mêmes chemins : la reprise vérifie les empreintes des données, du code et du protocole. Les IMU PAMAP2 ne sont pas des smartphones ; cette étude ne prouve pas la robustesse d'un téléphone en poche.
+The campaign trains models on the chest sensor and tests all three sensors for each held-out subject. It can take several minutes. To resume after an interruption, add `--resume` with the same paths. The script verifies the fingerprints of the data, code, and protocol before resuming. PAMAP2 measures body-worn IMUs, so the findings apply to those placements and devices.
 
 ---
 
-# 1. Présentation générale du projet
+# 1. Project introduction
 
-Le projet étudie la reconnaissance des activités humaines (*Human Activity Recognition*, HAR) à partir des capteurs inertiels d'un smartphone.
+Human Activity Recognition (HAR) identifies activities such as walking, sitting, and climbing stairs from sensor signals. A smartphone's accelerometer measures acceleration along three axes, and its gyroscope measures angular velocity along the same axes.
 
-Les trois questions de recherche sont :
+EMB-2 uses the UCI-HAR dataset to evaluate model performance on unseen people, test robustness to changes in smartphone orientation, and assess suitability for embedded deployment on Android.
 
-| Question | Objectif |
+| Research question | Objective |
 |---|---|
-| QR1 | Le modèle peut-il reconnaître les activités de personnes inconnues ? |
-| QR2 | Le modèle reste-t-il performant lorsque l'orientation du smartphone change ? |
-| QR3 | Peut-on déployer le modèle sur un smartphone avec une taille, une latence et une consommation mémoire raisonnables ? |
+| QR1 | Can the models recognize activities performed by unseen people? |
+| QR2 | How well do the models perform when the smartphone's orientation changes? |
+| QR3 | Can the CNN run on a smartphone with reasonable model size, latency, and memory use? |
 
-Les modèles comparés sont la régression logistique, Random Forest et un CNN 1D. Le projet étudie également LOSO, l'augmentation de données par rotation, la quantification Float32 vers INT8, TensorFlow Lite et l'intégration Android/Flutter.
+The project compares logistic regression, Random Forest, and a 1D CNN. It uses leave-one-subject-out (LOSO) evaluation, rotation augmentation, Float32-to-INT8 quantization, TensorFlow Lite, and Flutter integration on Android.
 
-# 2. Dataset et exploration des données
+# 2. Dataset and exploration
 
-L'étude principale utilise le dataset **UCI Human Activity Recognition Using Smartphones**. Une étude complémentaire, décrite en section 6.6 bis, utilise PAMAP2 avec des capteurs corporels à différentes positions.
+The main experiments use **UCI Human Activity Recognition Using Smartphones (UCI-HAR)**. The complementary PAMAP2 study in Section 6.6 bis examines body-worn sensors at different placements.
 
-## 2.1 Composition du dataset
+## 2.1 Dataset overview
 
-| Caractéristique | Valeur |
+| Property | Value |
 |---|---:|
-| Nombre de personnes | 30 |
-| Nombre d'activités | 6 |
-| Nombre de fenêtres | 10 299 |
-| Échantillons par fenêtre | 128 |
-| Nombre de canaux | 6 |
-| Fréquence d'échantillonnage | 50 Hz |
-| Durée d'une fenêtre | 2,56 secondes |
-| Chevauchement | 50 % |
+| Subjects | 30 |
+| Activities | 6 |
+| Samples (windows) | 10,299 |
+| Time steps per window | 128 |
+| Sensor channels | 6 |
+| Sampling frequency | 50 Hz |
+| Window duration | 2.56 seconds |
+| Window overlap | 50% |
 
-Les six activités sont :
-
-| Label | Activité |
+| Label | Activity |
 |---|---|
-| 1 | WALKING — marcher |
-| 2 | WALKING_UPSTAIRS — monter les escaliers |
-| 3 | WALKING_DOWNSTAIRS — descendre les escaliers |
-| 4 | SITTING — être assis |
-| 5 | STANDING — être debout |
-| 6 | LAYING — être allongé |
+| 1 | `WALKING` — Walking |
+| 2 | `WALKING_UPSTAIRS` — Walking upstairs |
+| 3 | `WALKING_DOWNSTAIRS` — Walking downstairs |
+| 4 | `SITTING` — Sitting |
+| 5 | `STANDING` — Standing |
+| 6 | `LAYING` — Lying down |
 
-## 2.2 Les six canaux
+## 2.2 Sensor channels
 
-Le dataset contient trois canaux d'accéléromètre et trois canaux de gyroscope :
-
-| Capteur | Canal | Information |
+| Sensor | Channel | Measurement |
 |---|---|---|
-| Accéléromètre | `total_acc_x` | Accélération selon X |
-| Accéléromètre | `total_acc_y` | Accélération selon Y |
-| Accéléromètre | `total_acc_z` | Accélération selon Z |
-| Gyroscope | `body_gyro_x` | Rotation autour de X |
-| Gyroscope | `body_gyro_y` | Rotation autour de Y |
-| Gyroscope | `body_gyro_z` | Rotation autour de Z |
+| Accelerometer | `total_acc_x` | Total acceleration along X |
+| Accelerometer | `total_acc_y` | Total acceleration along Y |
+| Accelerometer | `total_acc_z` | Total acceleration along Z |
+| Gyroscope | `body_gyro_x` | Angular velocity around X |
+| Gyroscope | `body_gyro_y` | Angular velocity around Y |
+| Gyroscope | `body_gyro_z` | Angular velocity around Z |
 
-La forme des données observée dans le notebook est :
+The notebook loads the full signal array in the order (windows, time steps, channels).
 
 ```text
 (10299, 128, 6)
 ```
 
-Cela signifie 10 299 fenêtres, 128 instants par fenêtre et 6 canaux à chaque instant.
-
-À 50 Hz, une fenêtre représente :
+At 50 Hz, the window duration in seconds is
 
 $$
-\frac{128}{50}=2.56\ \text{secondes}
+\frac{128}{50}=2.56\ \text{seconds}
 $$
 
-Les fenêtres se chevauchent à 50 %. Deux fenêtres successives partagent donc la moitié de leurs échantillons. Elles ne sont pas indépendantes.
+With 50% overlap, consecutive windows share half their time steps and are statistically dependent. The notebook reports no missing signal values.
 
-Le notebook indique également que les signaux ne contiennent aucune valeur manquante.
+## 2.3 Example data window
 
-![Nombre de fenêtres UCI-HAR pour chacune des six activités](reports/figures_readme/uci-har-activites.png)
+**Illustrative values only.** The table shows synthetic values for the first three time steps. Each row is one time step, and each column is one sensor channel. A complete sample contains **128 rows and 6 columns**.
 
-![Accélération et vitesse angulaire sur les trois axes pour une fenêtre de marche](reports/figures_readme/uci-har-signaux.png)
+| `total_acc_x` | `total_acc_y` | `total_acc_z` | `body_gyro_x` | `body_gyro_y` | `body_gyro_z` |
+|---:|---:|---:|---:|---:|---:|
+| 0.12 | -0.04 | 0.98 | 0.01 | -0.02 | 0.03 |
+| 0.15 | -0.03 | 1.01 | 0.02 | -0.01 | 0.04 |
+| 0.17 | -0.02 | 0.99 | 0.03 | 0.00 | 0.05 |
 
-# 3. Prétraitement et protocole expérimental
+The figures below show the activity counts and a recorded walking window.
 
-## 3.1 Validation LOSO
+![Number of UCI-HAR windows for each of the six activities](reports/figures_readme/uci-har-activites.png)
 
-LOSO signifie *Leave-One-Subject-Out*. Une personne entière est réservée pour le test. Les effectifs ci-dessous concernent la campagne UCI-HAR ; l'étude PAMAP2 utilise huit sujets admissibles et ses propres répartitions par pli.
+![Acceleration and angular velocity along the three axes for one walking window](reports/figures_readme/uci-har-signaux.png)
 
-Pour un pli donné :
+# 3. Preprocessing and experimental protocol
 
-- 23 sujets sont utilisés pour l'entraînement ;
-- 6 sujets sont utilisés pour la validation ;
-- 1 sujet est utilisé pour le test.
+## 3.1 LOSO validation
 
-Pour chaque graine, le processus est répété afin que chacun des 30 sujets soit réservé au test une fois.
+LOSO stands for *Leave-One-Subject-Out*. Each fold holds out one person for testing. The counts below apply to UCI-HAR. The PAMAP2 study has eight eligible subjects and uses its own splits.
 
-Le notebook utilise trois graines :
+In a UCI-HAR fold, the split assigns
+
+- 23 subjects to training
+- 6 subjects to validation
+- 1 subject to testing
+
+For each seed, every one of the 30 subjects is held out once.
+
+The notebook uses three seeds.
 
 $$
-Seeds=\{11,22,33\}
+Seeds=\{11.22,33\}
 $$
 
-La nouvelle campagne LOSO appariée comprend donc 30 sujets × 3 graines, soit 90 plis archivés. Les campagnes historiques n'ont pas conservé les listes exactes de sujets par pli ni les empreintes du code ; le notebook ne peut pas vérifier indépendamment leurs séparations d'origine.
+The newer matched LOSO campaign has 30 subjects × 3 seeds, for 90 archived folds. The historical campaigns lack the exact subject lists for each fold and the source fingerprints needed to verify their original splits independently.
 
-Un exemple observé dans le notebook donne 347 fenêtres de test pour le sujet concerné.
+One held-out subject in the notebook has 347 test windows.
 
-## 3.2 Standardisation
+## 3.2 Standardization
 
-Les canaux sont standardisés avec :
+Each channel is standardized using
 
 $$
 X_{norm}=\frac{X-\mu}{\sigma}
 $$
 
-où $X$ est la valeur originale, $\mu$ la moyenne et $\sigma$ l'écart-type.
+Here, $X$ is the original value, $\mu$ is the mean, and $\sigma$ is the standard deviation.
 
-Les moyennes et écarts-types sont calculés uniquement sur les données d'entraînement afin d'éviter une fuite d'information depuis les données de test.
+The mean and standard deviation are computed only from training data to prevent leakage from the test set.
 
-## 3.3 Métrique : F1 Macro
+## 3.3 Metric — Macro F1
 
-Pour une classe :
+For one class, F1 is defined as
 
 $$
 F1=2\times\frac{Precision\times Recall}{Precision+Recall}
 $$
 
-Le F1 Macro est la moyenne des F1 des six classes :
+Macro F1 averages the F1 scores for the six classes.
 
 $$
 F1_{\mathrm{macro}} = \frac{1}{6} \sum_{i=1}^{6} F1_i
 $$
 
-Chaque activité contribue donc de manière égale au score final.
+Each activity contributes equally to the final score.
 
-# 4. Modèles comparés
+# 4. Models
 
-## 4.1 Régression logistique
+## 4.1 Logistic regression
 
-La régression logistique utilise 30 caractéristiques statistiques calculées à partir des six canaux. Pour chaque canal, le notebook calcule :
+Logistic regression uses 30 statistical features derived from the six channels. For each channel, the notebook computes
 
-1. moyenne ;
-2. écart-type ;
-3. minimum ;
-4. maximum ;
-5. RMS (*Root Mean Square*).
+1. Mean
+2. Standard deviation
+3. Minimum
+4. Maximum
+5. Root mean square (RMS)
 
-Cela donne :
+This gives
 
 $$
-6\times5=30\ \text{caractéristiques}
+6\times5=30\ \text{features}
 $$
 
 ## 4.2 Random Forest
 
-Random Forest combine plusieurs arbres de décision. Le notebook utilise 100 arbres et les mêmes 30 caractéristiques statistiques.
+Random Forest combines multiple decision trees. The notebook uses 100 trees and the same 30 statistical features.
 
-## 4.3 CNN 1D
+## 4.3 1D CNN
 
-Le CNN 1D reçoit directement une fenêtre de forme :
+The 1D CNN receives each sensor window directly as an input of shape `(128, 6)`, with 128 time steps in order and 6 sensor channels at each step.
 
-$$
-Input=(128,6)
-$$
+The architecture includes
 
-L'architecture comprend notamment :
+- Conv1D with 32 filters and kernel size 7
+- Batch normalization and ReLU
+- Max pooling
+- Conv1D with 64 filters and kernel size 5
+- Batch normalization and ReLU
+- Max pooling
+- Global average pooling
+- Dense layer with 64 units
+- Dropout of 0.25
+- Softmax over 6 classes
 
-- Conv1D avec 32 filtres et noyau 7 ;
-- Batch Normalization et ReLU ;
-- MaxPooling ;
-- Conv1D avec 64 filtres et noyau 5 ;
-- Batch Normalization et ReLU ;
-- MaxPooling ;
-- Global Average Pooling ;
-- Dense de 64 neurones ;
-- Dropout de 0,25 ;
-- Softmax de 6 classes.
+The CNN learns temporal patterns directly from the sensor signals. The classical models use the statistical features described above.
 
-Le CNN apprend des motifs temporels directement à partir des signaux, contrairement aux modèles classiques qui utilisent les caractéristiques statistiques résumées.
+![Training and validation loss over five epochs for the CNN with rotation augmentation, subject 1 and seed 11](reports/figures_readme/cnn-apprentissage.png)
 
-![Perte d’entraînement et de validation sur cinq époques pour le CNN avec rotation, sujet 1 et graine 11](reports/figures_readme/cnn-apprentissage.png)
-
-*Exemple d’apprentissage pour un seul pli avec augmentation par rotation.*
+*Example training history for one fold with rotation augmentation.*
 
 ---
 
-# 5. QR1 — Généralisation à des sujets inconnus
+# 5. QR1 — Generalization to unseen subjects
 
-QR1 étudie deux hypothèses, dans l'ordre H1.1 puis H1.2.
+QR1 examines H1.1 and H1.2, in that order.
 
-Le notebook commence aussi par un tableau historique sans augmentation et à 0° : régression logistique **0.850 ± 0.094**, Random Forest **0.826 ± 0.100** et CNN **0.901 ± 0.114**. Les baselines et le CNN proviennent de campagnes distinctes : ces chiffres sont descriptifs. Les résultats de H1.2 ci-dessous proviennent de la nouvelle comparaison à plis identiques, où le CNN obtient **0.900 ± 0.116**.
+The notebook first reports historical results without augmentation at 0°. Logistic regression scored **0.850 ± 0.094**, Random Forest scored **0.826 ± 0.100**, and the CNN scored **0.901 ± 0.114**. The baselines and the CNN came from separate campaigns, so these results are descriptive. H1.2 uses the newer comparison on identical folds, where the CNN scores **0.900 ± 0.116**.
 
-## 5.1 H1.1 — LOSO vs séparation aléatoire
+## 5.1 H1.1 — LOSO vs. random split
 
-**Hypothèse H1.1 :** la performance obtenue avec une évaluation LOSO indépendante des sujets est inférieure à celle obtenue avec une séparation aléatoire entraînement/test.
+**Hypothesis H1.1.** Performance from subject-independent LOSO evaluation is lower than performance from a random train/test split.
 
-### A. Comprendre les protocoles
+### A. The two protocols
 
-**Random Split :** les fenêtres sont réparties aléatoirement entre entraînement, validation et test. Une même personne peut apparaître dans plusieurs ensembles.
+**Random split.** Windows are assigned randomly to training, validation, and test partitions. A person can appear in more than one partition.
 
-**LOSO :** une personne entière est réservée pour le test. Le modèle ne voit pas cette personne pendant l'entraînement.
+**LOSO.** One person is held out for testing. The model trains on data from other people.
 
-LOSO est intéressant pour mesurer la généralisation à une nouvelle personne. Le Random Split peut mesurer une situation différente, puisque des données d'une même personne peuvent être présentes dans l'entraînement et le test.
+LOSO measures generalization to a new person. A random split can measure performance on test windows from people who also contribute training data.
 
-### B. Résultats
+### B. Results
 
-| Modèle | LOSO : F1 Macro moyen ± ET sujets | Aléatoire purgé : F1 Macro moyen ± ET sujets |
+| Model | LOSO mean macro F1 ± SD across subjects | Purged random split mean macro F1 ± SD across subjects |
 |---|---:|---:|
-| Régression logistique | 0.850 ± 0.094 | 0.894 ± 0.063 |
+| Logistic regression | 0.850 ± 0.094 | 0.894 ± 0.063 |
 | Random Forest | 0.826 ± 0.100 | 0.917 ± 0.047 |
-| CNN 1D | 0.900 ± 0.116 | 0.859 ± 0.085 |
+| 1D CNN | 0.900 ± 0.116 | 0.859 ± 0.085 |
 
-![F1 macro moyen et écart-type entre sujets pour les trois modèles en LOSO et en séparation aléatoire purgée](reports/figures_readme/loso-vs-aleatoire.png)
+![Mean macro F1 and standard deviation across subjects for the three models under LOSO and a purged random split](reports/figures_readme/loso-vs-aleatoire.png)
 
-La séparation aléatoire purgée exclut des fenêtres afin de limiter les chevauchements et les fuites entre partitions. Le notebook indique toutefois que les deux protocoles n'utilisent ni les mêmes fenêtres de test ni la même quantité d'entraînement.
+The purged random split excludes windows to limit overlap and leakage between partitions. The two protocols still use different test windows and different amounts of training data.
 
-### C. Interprétation
+### C. Interpretation
 
-Pour la régression logistique, le Random Split obtient un score supérieur de 0.043 en moyenne.
+For logistic regression, the random split scores 0.043 higher on average.
 
-Pour Random Forest, le Random Split obtient un score supérieur de 0.091.
+For Random Forest, the random split scores 0.091 higher.
 
-Pour le CNN 1D, LOSO obtient au contraire un score supérieur de 0.042 environ.
+For the 1D CNN, LOSO scores about 0.042 higher.
 
-Les différences ne suivent donc pas toutes la même direction.
+The direction of the difference therefore depends on the model.
 
-### D. Comparaison statistique
+### D. Statistical comparison
 
-Le contraste est calculé comme suit :
+The contrast is computed as
 
 $$
 \Delta=F1_{RandomSplit}-F1_{LOSO}
 $$
 
-| Modèle | Différence moyenne | ET différences | IC individuel 95 % | p corrigée |
+| Model | Mean difference | SD of differences | Individual 95% CI | Adjusted p-value |
 |---|---:|---:|---:|---:|
-| Régression logistique | +0.043 | 0.046 | [+0.026, +0.060] | 4.74e-05 |
+| Logistic regression | +0.043 | 0.046 | [+0.026, +0.060] | 4.74e-05 |
 | Random Forest | +0.091 | 0.078 | [+0.062, +0.120] | 1.78e-06 |
-| CNN 1D | -0.042 | 0.067 | [-0.067, -0.017] | 0.00587 |
+| 1D CNN | -0.042 | 0.067 | [-0.067, -0.017] | 0.00587 |
 
-Les contrastes sont statistiquement distincts de zéro selon les calculs exploratoires du notebook. Cependant, les protocoles diffèrent en quantité d'entraînement et en fenêtres de test. La comparaison n'isole donc pas l'effet du seul découpage.
+The notebook's exploratory analysis finds that the contrasts differ statistically from zero. The protocols differ in their training set sizes and test windows, so the comparison cannot isolate the effect of the split alone.
 
-**Statut H1.1 : INCONCLUSIVE**
+**H1.1 status — INCONCLUSIVE**
 
-**Conclusion :** les performances observées diffèrent entre les protocoles, mais la comparaison ne permet pas d'isoler l'effet du découpage ni de confirmer que LOSO donne systématiquement un F1 Macro inférieur au Random Split.
+The observed performance differs between the protocols. The results leave open whether LOSO systematically produces a lower macro F1 than the random split.
 
-## 5.2 H1.2 — CNN 1D vs modèles classiques
+## 5.2 H1.2 — 1D CNN vs. classical models
 
-**Hypothèse H1.2 :** le CNN 1D obtient un F1 Macro différent de celui des modèles classiques d'apprentissage automatique sous évaluation LOSO.
+**Hypothesis H1.2.** The 1D CNN achieves a different macro F1 than the classical machine learning models under LOSO evaluation.
 
-### A. Objectif
+### A. Objective
 
-Comparer les trois modèles sans augmentation, à 0°, sur les mêmes plis d'entraînement, de validation et de test et avec les mêmes graines.
+Compare the three models without augmentation at 0°, using the same training, validation, and test folds and the same seeds.
 
-Cette comparaison est plus équitable que la comparaison historique, car les modèles partagent les mêmes indices de plis.
+Using identical fold indices makes the comparison more controlled than the historical comparison.
 
-### B. Résultats LOSO
+### B. LOSO results
 
-| Modèle | F1 Macro moyen | Écart-type entre sujets |
+| Model | Mean macro F1 | SD across subjects |
 |---|---:|---:|
-| Régression logistique | 0.850 | 0.094 |
+| Logistic regression | 0.850 | 0.094 |
 | Random Forest | 0.826 | 0.100 |
-| CNN 1D | **0.900** | 0.116 |
+| 1D CNN | **0.900** | 0.116 |
 
-Le CNN 1D obtient le meilleur F1 Macro moyen.
+The 1D CNN achieves the highest mean macro F1.
 
-### C. Comment les entrées des modèles diffèrent-elles ?
+### C. How do the model inputs differ?
 
-La régression logistique et Random Forest utilisent 30 caractéristiques statistiques. Le CNN 1D reçoit directement les séquences temporelles de 128 instants et peut apprendre des motifs temporels qui ne sont pas nécessairement conservés dans les statistiques résumées. C'est une explication possible de l'écart observé, mais l'expérience ne démontre pas à elle seule sa cause.
+Logistic regression and Random Forest use 30 statistical features. The 1D CNN processes sequences of 128 time steps directly and can learn temporal patterns that summary statistics may omit. This could explain some of the observed difference, but the experiment cannot establish the cause on its own.
 
-### D. Comparaisons appariées
+### D. Paired comparisons
 
-| Comparaison | Différence moyenne | Écart-type entre sujets | IC t individuel 95 % | p corrigée |
+| Comparison | Mean difference | SD across subjects | Individual 95% t CI | Adjusted p-value |
 |---|---:|---:|---:|---:|
-| CNN − Régression logistique | +0.050 | 0.092 | [+0.016, +0.084] | 0.0177 |
+| CNN − logistic regression | +0.050 | 0.092 | [+0.016, +0.084] | 0.0177 |
 | CNN − Random Forest | +0.074 | 0.108 | [+0.034, +0.115] | 0.00232 |
-| Random Forest − Régression logistique | -0.024 | 0.058 | [-0.046, -0.003] | 0.0814 |
+| Random Forest − logistic regression | -0.024 | 0.058 | [-0.046, -0.003] | 0.0814 |
 
-Les deux comparaisons principales du CNN ont des intervalles qui excluent zéro et des p-values corrigées inférieures à 0,05.
+The intervals for both main CNN comparisons exclude zero, and their adjusted p-values are below 0.05.
 
-Les tests restent exploratoires : les sujets d'entraînement se chevauchent entre les plis LOSO. Ils ne démontrent pas un effet causal indépendant de la famille de modèles.
+The tests remain exploratory because training subjects overlap across LOSO folds. The comparison cannot isolate an independent causal effect of model family.
 
-**Statut H1.2 : SUPPORTED**
+**H1.2 status — SUPPORTED**
 
-**Conclusion :** le CNN 1D obtient un F1 Macro supérieur à celui des deux modèles classiques dans la comparaison LOSO à plis identiques.
+The 1D CNN achieves higher macro F1 than both classical models in the matched LOSO comparison.
 
-## 5.3 Conclusion QR1
+## 5.3 QR1 conclusion
 
-| Hypothèse | Résultat |
+| Hypothesis | Result |
 |---|---|
-| H1.1 — LOSO vs Random Split | **INCONCLUSIVE** |
-| H1.2 — CNN vs modèles classiques | **SUPPORTED** |
+| H1.1 — LOSO vs. random split | **INCONCLUSIVE** |
+| H1.2 — CNN vs. classical models | **SUPPORTED** |
 
-Le CNN 1D présente les meilleures performances dans la comparaison LOSO. La comparaison Random Split–LOSO reste descriptive et ne permet pas d'affirmer que LOSO diminue systématiquement les performances.
+The 1D CNN performs best in the LOSO comparison. The random split comparison remains descriptive, and the observed differences do not establish a systematic decline under LOSO.
 
 ---
 
-# 6. QR2 — Robustesse aux rotations du smartphone
+# 6. QR2 — Robustness to smartphone rotation
 
-QR2 étudie si le CNN reste performant lorsque l'orientation des capteurs change.
+QR2 examines how the CNN performs when sensor orientation changes.
 
-Une rotation du smartphone modifie les coordonnées X, Y et Z mesurées par les capteurs. Le modèle peut alors avoir des difficultés à reconnaître une activité déjà apprise.
+Rotating the smartphone changes the X, Y, and Z components measured by the sensors. This can make previously learned activities harder for the model to recognize.
 
-## 6.1 Simulation de rotation
+## 6.1 Rotation simulation
 
-Le notebook applique une rotation mathématique autour de l'axe Z :
+The notebook applies a mathematical rotation around the Z axis.
 
 $$
 R_z(\theta)=
@@ -363,522 +365,520 @@ R_z(\theta)=
 \end{bmatrix}
 $$
 
-Puis :
+The sensor vector transforms as
 
 $$
 V'=R_z(\theta)\times V
 $$
 
-Les angles testés sont :
+The test angles are
 
 $$
 0^\circ,\ 15^\circ,\ 30^\circ,\ 45^\circ,\ 90^\circ,\ 180^\circ
 $$
 
-Il s'agit de rotations simulées des coordonnées des capteurs, pas d'une expérience physique de repositionnement du smartphone.
+The experiment changes orientation by simulating rotations of the sensor coordinates. Physical relocation of the smartphone remains outside this experiment's scope.
 
-## 6.2 Stratégies d'augmentation
+## 6.2 Augmentation strategies
 
-Le notebook compare six stratégies :
+The notebook compares six strategies.
 
-| Stratégie | Explication |
+| Strategy | Description |
 |---|---|
-| Aucune | Données originales |
-| Bruit | Ajout de bruit artificiel |
-| Changement d'échelle | Modification de l'amplitude des signaux |
-| Rotation | Rotation artificielle des signaux |
-| Bruit + échelle | Combinaison du bruit et du changement d'échelle |
-| Combinée | Combinaison des transformations |
+| None | Original data |
+| Noise | Add synthetic noise |
+| Scaling | Change signal amplitude |
+| Rotation | Rotate the signals |
+| Noise + scaling | Combine noise and scaling |
+| Combined | Combine the transformations |
 
-Les expériences utilisent le même nombre de fenêtres et cinq époques. Pour les conditions augmentées, la moitié des fenêtres d'entraînement est transformée une fois, sans augmenter le nombre total de fenêtres.
+The runs use the same number of windows and five epochs. In the augmented conditions, half of the training windows are transformed once, keeping the total window count constant.
 
-## 6.3 Résultats des six stratégies
+## 6.3 Results for the six strategies
 
-![Évolution du F1 macro du CNN pour les six stratégies d’augmentation selon l’angle de rotation simulée](reports/figures_readme/cnn-robustesse-rotations.png)
+![CNN macro F1 by simulated rotation angle for all six augmentation strategies](reports/figures_readme/cnn-robustesse-rotations.png)
 
-Les valeurs sont des moyennes ± écarts-types entre sujets.
+Values are means ± standard deviations across subjects.
 
 | Augmentation | 0° | 15° | 30° | 45° | 90° | 180° |
 |---|---:|---:|---:|---:|---:|---:|
-| Aucune | 0.901 ± 0.114 | 0.736 ± 0.112 | 0.647 ± 0.102 | 0.570 ± 0.109 | 0.095 ± 0.049 | 0.053 ± 0.005 |
-| Bruit | 0.901 ± 0.117 | 0.735 ± 0.113 | 0.646 ± 0.103 | 0.569 ± 0.108 | 0.095 ± 0.047 | 0.053 ± 0.005 |
-| Changement d'échelle | 0.903 ± 0.111 | 0.750 ± 0.107 | 0.654 ± 0.099 | 0.578 ± 0.103 | 0.098 ± 0.051 | 0.053 ± 0.005 |
+| None | 0.901 ± 0.114 | 0.736 ± 0.112 | 0.647 ± 0.102 | 0.570 ± 0.109 | 0.095 ± 0.049 | 0.053 ± 0.005 |
+| Noise | 0.901 ± 0.117 | 0.735 ± 0.113 | 0.646 ± 0.103 | 0.569 ± 0.108 | 0.095 ± 0.047 | 0.053 ± 0.005 |
+| Scaling | 0.903 ± 0.111 | 0.750 ± 0.107 | 0.654 ± 0.099 | 0.578 ± 0.103 | 0.098 ± 0.051 | 0.053 ± 0.005 |
 | Rotation | 0.845 ± 0.105 | 0.730 ± 0.099 | 0.666 ± 0.080 | 0.646 ± 0.106 | 0.572 ± 0.095 | 0.661 ± 0.114 |
-| Bruit + échelle | 0.902 ± 0.111 | 0.750 ± 0.108 | 0.652 ± 0.100 | 0.575 ± 0.105 | 0.098 ± 0.052 | 0.053 ± 0.005 |
-| Combinée | 0.842 ± 0.104 | 0.730 ± 0.103 | 0.662 ± 0.078 | 0.644 ± 0.105 | 0.564 ± 0.097 | 0.655 ± 0.112 |
+| Noise + scaling | 0.902 ± 0.111 | 0.750 ± 0.108 | 0.652 ± 0.100 | 0.575 ± 0.105 | 0.098 ± 0.052 | 0.053 ± 0.005 |
+| Combined | 0.842 ± 0.104 | 0.730 ± 0.103 | 0.662 ± 0.078 | 0.644 ± 0.105 | 0.564 ± 0.097 | 0.655 ± 0.112 |
 
-Meilleure moyenne observée par angle :
+The highest observed mean at each angle is shown below.
 
-| Angle | Meilleure stratégie | F1 Macro |
+| Angle | Best strategy | Macro F1 |
 |---|---|---:|
-| 0° | Changement d'échelle | 0.903 |
-| 15° | Changement d'échelle | 0.750 |
+| 0° | Scaling | 0.903 |
+| 15° | Scaling | 0.750 |
 | 30° | Rotation | 0.666 |
 | 45° | Rotation | 0.646 |
 | 90° | Rotation | 0.572 |
 | 180° | Rotation | 0.661 |
 
-Il n'existe pas une stratégie universellement meilleure. La rotation est particulièrement intéressante aux grands angles, tandis que les stratégies de bruit et d'échelle seules n'apportent pratiquement aucune protection à 90° et 180°.
+The best strategy depends on the angle. Rotation works particularly well at large angles, while noise and scaling alone provide little protection at 90° and 180°.
 
-## 6.4 H2.1 — Effet des rotations
+## 6.4 H2.1 — Effect of rotation
 
-**Hypothèse H2.1 :** les rotations simulées du capteur diminuent le F1 Macro par rapport à l'orientation d'origine.
+**Hypothesis H2.1.** Simulated sensor rotations reduce macro F1 relative to the original orientation.
 
-### A. Protocole
+### A. Protocol
 
-Le CNN sans augmentation est évalué à 0° et aux cinq angles non nuls, avec les mêmes sujets de test et les mêmes graines.
+The CNN without augmentation is evaluated at 0° and the five nonzero angles, with the same test subjects and seeds.
 
-Pour chaque sujet, les trois graines sont moyennées. Il y a donc 30 différences appariées, et non 90 sujets.
+Averaging the three seeds for each subject yields 30 paired differences. The 90 subject-seed combinations are grouped by subject before comparison.
 
 $$
 \Delta F1=F1_{angle}-F1_{0^\circ}
 $$
 
-Une différence négative signifie une baisse de performance.
+A negative difference indicates lower performance.
 
-### B. Résultats
+### B. Results
 
-| Angle | Sujets | Graines/sujet | Différence moyenne | Écart-type | IC t 95 % | p corrigée | Statut |
-|---|---:|---:|---:|---:|---:|---:|---|
+| Angle | Subjects | Seeds per subject | Mean difference | SD | 95% t CI | Adjusted p-value | Status |
+|---|---:|---:|---:|---:|---|---:|---|
 | 15° | 30 | 3 | -0.165 | 0.102 | [-0.203, -0.127] | 4.92e-09 | SUPPORTED |
 | 30° | 30 | 3 | -0.254 | 0.123 | [-0.300, -0.208] | 1.99e-11 | SUPPORTED |
 | 45° | 30 | 3 | -0.331 | 0.141 | [-0.383, -0.278] | 9.14e-13 | SUPPORTED |
 | 90° | 30 | 3 | -0.806 | 0.130 | [-0.855, -0.757] | 3.56e-24 | SUPPORTED |
 | 180° | 30 | 3 | -0.848 | 0.112 | [-0.890, -0.806] | 1.18e-26 | SUPPORTED |
 
-Les cinq intervalles de confiance excluent zéro dans la direction attendue. Les p-values bilatérales ont été corrigées par Bonferroni sur les cinq angles.
+All five confidence intervals exclude zero in the expected direction. The two-sided p-values were adjusted across all five angles using the Bonferroni correction.
 
-La règle de décision du notebook repose sur les intervalles de confiance individuels à 95 %. Les analyses restent exploratoires et peuvent être fragilisées par le chevauchement des sujets d'entraînement entre plis LOSO.
+The notebook bases the decision on the individual 95% confidence intervals. These analyses remain exploratory because training subjects overlap across LOSO folds.
 
-**Statut H2.1 : SUPPORTED**
+**H2.1 status — SUPPORTED**
 
-**Conclusion :** les rotations simulées autour de Z diminuent significativement les performances du CNN sans augmentation.
+Simulated rotations around the Z axis significantly reduce the performance of the CNN trained without augmentation.
 
-## 6.5 H2.2 — Effet de l'augmentation par rotation
+## 6.5 H2.2 — Effect of rotation augmentation
 
-**Hypothèse H2.2 :** l'augmentation par rotation améliore le F1 Macro pour les grands angles par rapport à un entraînement sans augmentation.
+**Hypothesis H2.2.** Rotation augmentation improves macro F1 at large angles compared with training without augmentation.
 
-### A. Protocole
+### A. Protocol
 
-On compare le CNN entraîné avec rotation au CNN entraîné sans augmentation, sur les mêmes sujets et les mêmes graines.
+The comparison uses the same subjects and seeds for the CNN with rotation augmentation and the CNN without augmentation.
 
 $$
-\Delta F1=F1_{rotation}-F1_{sans\ augmentation}
+\Delta F1=F1_{rotation}-F1_{\mathrm{no\ augmentation}}
 $$
 
-Une différence positive indique une amélioration avec l'augmentation par rotation.
+A positive difference indicates an improvement with rotation augmentation.
 
-### B. Résultats
+### B. Results
 
-| Angle | Différence moyenne | Écart-type | IC t 95 % | p corrigée | Interprétation |
-|---|---:|---:|---:|---:|---|
-| 0° | -0.056 | 0.072 | [-0.083, -0.029] | 0.00064 | Baisse, hors hypothèse |
-| 90° | +0.477 | 0.098 | [+0.440, +0.514] | 2.09e-21 | Amélioration |
-| 180° | +0.609 | 0.113 | [+0.566, +0.651] | 1.05e-22 | Amélioration |
+| Angle | Mean difference | SD | 95% t CI | Adjusted p-value | Interpretation |
+|---|---:|---:|---|---:|---|
+| 0° | -0.056 | 0.072 | [-0.083, -0.029] | 0.00064 | Decline outside the hypothesis |
+| 90° | +0.477 | 0.098 | [+0.440, +0.514] | 2.09e-21 | Improvement |
+| 180° | +0.609 | 0.113 | [+0.566, +0.651] | 1.05e-22 | Improvement |
 
-À 0°, l'augmentation par rotation diminue légèrement le F1 Macro.
+At 0°, rotation augmentation slightly reduces macro F1.
 
-À 90°, elle apporte une amélioration moyenne de 0.477.
+At 90°, it improves mean macro F1 by 0.477.
 
-À 180°, elle apporte une amélioration moyenne de 0.609.
+At 180°, it improves mean macro F1 by 0.609.
 
-La décision de H2.2 porte sur les grands angles 90° et 180°. La ligne à 0° décrit le compromis : une petite perte sur l'orientation normale contre une meilleure robustesse aux rotations importantes.
+The decision for H2.2 uses the large angles of 90° and 180°. The 0° result shows the trade-off between a small drop in the original orientation and stronger performance at large rotations.
 
-**Statut H2.2 : SUPPORTED**
+**H2.2 status — SUPPORTED**
 
-**Conclusion :** l'augmentation par rotation améliore considérablement la robustesse du CNN pour les rotations simulées de 90° et 180°.
+Rotation augmentation substantially improves CNN robustness to simulated rotations of 90° and 180°.
 
-## 6.6 Analyse des erreurs par activité
+## 6.6 Error analysis by activity
 
-Le notebook analyse les F1 par classe à 0° et 90° pour le CNN sans augmentation.
+The notebook reports per-class F1 at 0° and 90° for the CNN without augmentation.
 
-| Activité | F1 à 0° : moyenne ± ET | F1 à 90° : moyenne ± ET |
+| Activity | F1 at 0° (mean ± SD) | F1 at 90° (mean ± SD) |
 |---|---:|---:|
-| Marche | 0.898 ± 0.206 | 0.009 ± 0.030 |
-| Montée des escaliers | 0.942 ± 0.099 | 0.201 ± 0.224 |
-| Descente des escaliers | 0.923 ± 0.157 | 0.026 ± 0.066 |
-| Assis | 0.832 ± 0.170 | 0.015 ± 0.066 |
-| Debout | 0.815 ± 0.216 | 0.000 ± 0.000 |
-| Allongé | 0.995 ± 0.020 | 0.320 ± 0.049 |
+| Walking | 0.898 ± 0.206 | 0.009 ± 0.030 |
+| Walking upstairs | 0.942 ± 0.099 | 0.201 ± 0.224 |
+| Walking downstairs | 0.923 ± 0.157 | 0.026 ± 0.066 |
+| Sitting | 0.832 ± 0.170 | 0.015 ± 0.066 |
+| Standing | 0.815 ± 0.216 | 0.000 ± 0.000 |
+| Laying | 0.995 ± 0.020 | 0.320 ± 0.049 |
 
-La rotation de 90° affecte fortement toutes les activités. La classe « debout » atteint un F1 de 0, tandis que « allongé » conserve le meilleur F1 à 90° parmi les six classes.
+The 90° rotation strongly affects every activity. Standing reaches an F1 of 0, and the LAYING class retains the highest F1 among the six classes at 90°.
 
-Une matrice de confusion compare les classes réelles et prédites. Dans le notebook, les matrices sont normalisées par ligne et les résultats sont moyennés avec le même poids pour les plis sujet-graine.
+A confusion matrix compares true and predicted classes. The notebook normalizes each matrix by row and averages the matrices with equal weight per subject-seed fold.
 
-![Matrice de confusion du CNN sans augmentation à 0°, avec les activités réelles en ligne et les prédictions en colonne](reports/figures_readme/cnn-confusion-0.png)
+![Confusion matrix for the CNN without augmentation at 0°, with true activities in rows and predictions in columns](reports/figures_readme/cnn-confusion-0.png)
 
-![Matrice de confusion du CNN sans augmentation à 90°, où plusieurs activités sont prédites comme allongé](reports/figures_readme/cnn-confusion-90.png)
+![Confusion matrix for the CNN without augmentation at 90°, where several activities are predicted as laying](reports/figures_readme/cnn-confusion-90.png)
 
-## 6.6 bis Étude complémentaire des positions — PAMAP2
+## 6.6 bis Complementary sensor placement study — PAMAP2
 
-Cette étude est distincte des rotations simulées sur UCI-HAR. Les modèles sont entraînés sur le capteur de poitrine et évalués sur les capteurs de poitrine, de poignet et de cheville des mêmes sujets réservés. Elle comprend huit sujets admissibles et trois graines ; le neuvième sujet a été exclu selon le critère de disponibilité des six activités. Chaque valeur est une moyenne ± un écart-type entre sujets, après moyenne des graines pour chaque sujet.
+This study uses a separate protocol from the simulated rotations on UCI-HAR. The models train on the chest sensor and are evaluated on the chest, wrist, and ankle sensors of the same held-out subjects. It includes eight eligible subjects and three seeds. The ninth subject was excluded under the eligibility rule that required data for all six activities. Each cell shows the mean ± standard deviation across subjects after averaging seeds within each subject.
 
-| Modèle et augmentation | Poitrine | Poignet | Cheville |
+| Model and augmentation | Chest | Wrist | Ankle |
 |---|---:|---:|---:|
-| Régression logistique | 0.695 ± 0.116 | 0.209 ± 0.082 | 0.167 ± 0.049 |
-| CNN sans augmentation | 0.657 ± 0.143 | 0.204 ± 0.064 | 0.102 ± 0.046 |
-| CNN avec rotation | 0.612 ± 0.118 | 0.319 ± 0.077 | 0.236 ± 0.034 |
+| Logistic regression | 0.695 ± 0.116 | 0.209 ± 0.082 | 0.167 ± 0.049 |
+| CNN without augmentation | 0.657 ± 0.143 | 0.204 ± 0.064 | 0.102 ± 0.046 |
+| CNN with rotation | 0.612 ± 0.118 | 0.319 ± 0.077 | 0.236 ± 0.034 |
 
-![F1 macro moyen et écart-type entre huit sujets pour les trois modèles testés à la poitrine, au poignet et à la cheville](reports/figures_readme/pamap2-positions.png)
+![Mean macro F1 and standard deviation across eight subjects for the three models tested at the chest, wrist, and ankle](reports/figures_readme/pamap2-positions.png)
 
-Dans cette expérience, l'augmentation par rotation améliore le F1 moyen du CNN de 0.115 au poignet et de 0.135 à la cheville, tandis que le F1 sur la poitrine baisse d'environ 0.045. Les scores restent plus faibles aux deux autres positions. Ces résultats sont exploratoires : les IMU sont portées simultanément et ne représentent pas le déplacement d'un même smartphone en poche. Les méthodes et limites figurent dans le [rapport PAMAP2](reports/EMB2_positions_pamap2_20261128.md).
+Rotation augmentation improves mean CNN F1 by 0.115 at the wrist and 0.135 at the ankle, while chest F1 falls by about 0.045. Scores remain lower at the two other locations. These exploratory results concern simultaneously worn IMUs. A separate experiment would be needed to evaluate a single smartphone moved into a pocket. [PAMAP2 report and limitations](reports/EMB2_positions_pamap2_20261128.md)
 
-## 6.7 Conclusion QR2
+## 6.7 QR2 conclusion
 
-| Hypothèse | Résultat |
+| Hypothesis | Result |
 |---|---|
-| H2.1 — Effet négatif des rotations | **SUPPORTED** |
-| H2.2 — Amélioration par augmentation de rotation | **SUPPORTED** |
+| H2.1 — Negative effect of rotation | **SUPPORTED** |
+| H2.2 — Improvement from rotation augmentation | **SUPPORTED** |
 
-Les rotations simulées autour de Z peuvent fortement diminuer les performances du CNN. L'augmentation par rotation améliore considérablement la robustesse aux grands angles. Ces résultats ne démontrent toutefois pas la robustesse à un repositionnement physique du smartphone.
+Simulated rotations around the Z axis can sharply reduce CNN performance. Rotation augmentation substantially improves robustness at large angles. Robustness to physically moving the smartphone remains unverified.
 
 ---
 
-# 7. QR3 — Déploiement embarqué et quantification
+# 7. QR3 — Embedded deployment and quantization
 
-QR3 étudie la possibilité d'utiliser le modèle sur un appareil mobile.
+QR3 examines whether the model can run on a mobile device.
 
-Les critères étudiés sont la taille du modèle, les performances prédictives, la latence et la mémoire.
+The evaluation measures model size, predictive performance, latency, and memory.
 
-## 7.1 Float32 et INT8
+## 7.1 Float32 and INT8
 
-**Float32** représente les poids avec 32 bits. **INT8** les représente avec 8 bits.
+**Float32** represents weights using 32 bits. **INT8** represents them using 8 bits.
 
-La quantification INT8 cherche à réduire la taille du modèle et à faciliter son exécution sur un appareil mobile.
+INT8 quantization aims to reduce model size and make mobile execution easier.
 
-### A. Export historique sur un sujet
+### A. Historical export for one subject
 
-Le notebook présente un export historique pour le sujet 1, graine 11, avec 347 fenêtres de test. La calibration INT8 utilise jusqu'à 256 fenêtres provenant de l'entraînement uniquement.
+The notebook reports an earlier export for subject 1, seed 11, with 347 test windows. INT8 calibration uses up to 256 windows drawn only from the training set.
 
-| Format | Taille du fichier | F1 Macro à 0° | Accord avec Keras |
+| Format | File size | Macro F1 at 0° | Agreement with Keras |
 |---|---:|---:|---:|
-| Float32 | 70 592 octets | 0.997 | 100.0 % |
-| INT8 | 27 264 octets | 0.997 | 100.0 % |
+| Float32 | 70,592 bytes | 0.997 | 100.0% |
+| INT8 | 27,264 bytes | 0.997 | 100.0% |
 
-Réduction de taille :
+The reduction in file size is
 
 $$
 Reduction=\frac{70592-27264}{70592}\times100=61.4\%
 $$
 
-Pour la rotation simulée à 90° :
+The table below reports results for the original orientation and the simulated rotation at 90°.
 
-| Angle | F1 Keras | F1 INT8 | Accord INT8/Keras | Fenêtres |
+| Angle | Keras F1 | INT8 F1 | INT8/Keras agreement | Windows |
 |---|---:|---:|---:|---:|
-| 0° | 0.997 | 0.997 | 100.0 % | 347 |
-| 90° | 0.761 | 0.797 | 95.4 % | 347 |
+| 0° | 0.997 | 0.997 | 100.0% | 347 |
+| 90° | 0.761 | 0.797 | 95.4% | 347 |
 
-L'accord avec Keras représente le pourcentage de prédictions pour lesquelles les deux modèles prédisent la même classe. Ce n'est pas l'accuracy par rapport aux vraies étiquettes.
+Agreement with Keras is the percentage of predictions for which both models assign the same class. Classification accuracy uses the ground-truth labels as its reference.
 
-Cet export historique sur un seul sujet est distinct de l'évaluation multi-sujets.
+This historical export covers one subject. The evaluation below covers multiple subjects.
 
-## 7.2 Évaluation multi-sujets de la quantification
+## 7.2 Quantization evaluation across subjects
 
-La campagne multi-sujets compare Float32 et INT8 sur les plis LOSO.
+The evaluation compares Float32 and INT8 on the LOSO folds.
 
-| Format | F1 Macro moyen ± ET sujets | Taille observée | Accord moyen avec Keras |
+| Format | Mean macro F1 ± SD across subjects | Observed file size | Mean agreement with Keras |
 |---|---:|---:|---:|
-| Float32 | 0.900 ± 0.116 | 70 592 octets | 100.0 % |
-| INT8 | 0.901 ± 0.115 | 27 264 octets | 99.6 % |
+| Float32 | 0.900 ± 0.116 | 70,592 bytes | 100.0% |
+| INT8 | 0.901 ± 0.115 | 27,264 bytes | 99.6% |
 
-Le contraste apparié est :
+The paired contrast is shown below.
 
-| Comparaison | Différence moyenne | ET différences | IC individuel 95 % | p corrigée |
+| Comparison | Mean difference | SD of differences | Individual 95% CI | Adjusted p-value |
 |---|---:|---:|---:|---:|
 | INT8 − Float32 | +0.000 | 0.004 | [-0.001, +0.002] | 0.649 |
 
-La différence est pratiquement nulle à la précision affichée. La p-value ne permet pas de détecter une différence statistiquement significative.
+The difference is effectively zero at the precision shown. The test did not detect a statistically significant difference.
 
-Cela ne constitue pas une preuve formelle d'équivalence : il aurait fallu définir une marge d'équivalence acceptable avant l'expérience.
+A formal equivalence claim would require an acceptable equivalence margin defined before the experiment.
 
-**Statut H3.1 : PARTIALLY SUPPORTED**
+**H3.1 status — PARTIALLY SUPPORTED**
 
-**Conclusion :** INT8 réduit la taille du fichier de 61,4 % et conserve des performances prédictives très proches de Float32. Aucun seuil d'acceptabilité de la perte prédictive n'avait toutefois été défini avant l'analyse.
+INT8 reduces file size by 61.4% and yields predictive performance close to Float32. The analysis had no predefined threshold for acceptable loss in predictive performance.
 
-## 7.3 Intégration Flutter et Android
+## 7.3 Flutter and Android integration
 
-Le notebook présente l'intégration du modèle INT8 dans une application Flutter.
+The notebook describes the integration of the INT8 model into a Flutter app.
 
-Les éléments cités sont notamment :
+- `main_native.dart` loads the model and calls the TensorFlow Lite interpreter.
+- `pipeline.dart` prepares and windows the signals and applies quantization.
 
-- `main_native.dart` : chargement du modèle et utilisation de l'interpréteur TensorFlow Lite ;
-- `pipeline.dart` : préparation des données, fenêtrage et quantification.
+The pipeline consists of the following steps.
 
-Le pipeline général est :
+1. Collect accelerometer and gyroscope data.
+2. Prepare and window the signals.
+3. Quantize and prepare the input.
+4. Run inference with TensorFlow Lite INT8.
+5. Display the predicted activity.
 
-1. Collecte des données de l'accéléromètre et du gyroscope.
-2. Préparation et fenêtrage des signaux.
-3. Quantification et préparation de l'entrée.
-4. Inférence avec TensorFlow Lite INT8.
-5. Affichage de l'activité prédite.
+The Flutter app uses a timer to combine the sensor streams and omits the original UCI-HAR filtering. These differences separate the mobile pipeline from the experimental pipeline.
 
-Le notebook signale que le filtrage original utilisé dans UCI-HAR n'est pas reproduit dans l'application Flutter. Les flux des capteurs sont également combinés par minuterie. Le pipeline mobile n'est donc pas encore parfaitement identique au pipeline expérimental.
+An older report mentions a displayed latency of 3.7 ms. The raw trial data are unavailable, so that isolated value remains unverified as a complete measurement.
 
-Un rapport historique mentionne une latence affichée de 3,7 ms, mais les données brutes de cet essai ne sont pas archivées. Cette valeur isolée ne doit pas être présentée comme une mesure complète validée.
+## 7.4 Host computer benchmark
 
-## 7.4 Benchmark sur ordinateur hôte
+The host benchmark uses 50 warm-up iterations and 500 timed iterations.
 
-Le benchmark sur ordinateur utilise 50 itérations de préchauffage et 500 itérations chronométrées.
-
-| Modèle | Moyenne (ms) | Médiane (ms) | p95 (ms) | Variation RSS (octets) | Pic RSS processus (octets) |
+| Model | Mean (ms) | Median (ms) | p95 (ms) | Change in RSS (bytes) | Peak process RSS (bytes) |
 |---|---:|---:|---:|---:|---:|
 | Keras | 12.174 | 11.489 | 17.717 | 12 034 048 | 640 765 952 |
 | TFLite Float32 | 0.061 | 0.054 | 0.103 | 4 096 000 | 640 729 088 |
 | TFLite INT8 | 0.043 | 0.043 | 0.064 | 4 268 032 | 641 277 952 |
 
-TFLite INT8 présente la latence moyenne la plus faible dans ce benchmark sur CPU hôte.
+TFLite INT8 has the lowest mean latency in this host CPU benchmark.
 
-Ces mesures ne sont pas des mesures Android. Elles concernent le CPU de l'ordinateur et un sujet de test prédéfini.
+These measurements apply to the host CPU and a predefined test subject. The Android results follow below.
 
-La RSS (*Resident Set Size*) correspond à la mémoire physique résidente du processus, et non à la mémoire du modèle seul.
+RSS (*Resident Set Size*) represents the physical memory resident for the whole process, including the model.
 
-## 7.5 Benchmark sur téléphone Android
+## 7.5 Android device benchmark
 
-Le notebook présente deux séries de trois sessions sur un téléphone réel. Les tableaux A et B ci-dessous concernent la première série ; la seconde est présentée dans la partie D.
+The notebook reports two series of three sessions on a physical phone. Parts A and B cover the first series. Part D covers the second.
 
-| Caractéristique | Valeur |
+| Property | Value |
 |---|---|
-| Téléphone | Xiaomi 23090RA98G |
+| Phone | Xiaomi 23090RA98G |
 | Android | 16 |
 | SoC | MT6886 |
-| Runtime TFLite | 2.20.0-dev0+selfbuilt |
+| TFLite runtime | 2.20.0-dev0+selfbuilt |
 | Build | Debug ARM64 |
 
-Chaque session utilise 50 appels de préchauffage et 500 appels chronométrés de `invoke()`.
+Each session uses 50 warm-up calls and 500 timed calls to `invoke()`.
 
-### A. Latence
+### A. Latency
 
-| Session | Moyenne (ms) | Médiane (ms) | p95 (ms) |
+| Session | Mean (ms) | Median (ms) | p95 (ms) |
 |---|---:|---:|---:|
 | 1 | 0.1298 | 0.078 | 0.225 |
 | 2 | 0.1070 | 0.076 | 0.213 |
 | 3 | 0.1041 | 0.076 | 0.223 |
 
-Moyenne des moyennes de session :
+The mean and standard deviation of the session means are
 
 $$
 0.1136\pm0.0141\ ms
 $$
 
-Le p95 est le 95e percentile : 95 % des appels chronométrés ont une latence inférieure ou égale à cette valeur.
+The p95 is the 95th percentile. At least 95% of timed calls have a latency at or below that value.
 
-### B. Mémoire
+### B. Memory
 
-| Session | PSS maximale échantillonnée (MiB) | Pic RSS processus (MiB) |
+| Session | Maximum sampled PSS (MiB) | Peak process RSS (MiB) |
 |---|---:|---:|
 | 1 | 348.28 | 422.68 |
 | 2 | 359.53 | 429.86 |
 | 3 | 357.72 | 430.89 |
 
-**PSS** (*Proportional Set Size*) tient compte de la répartition de la mémoire partagée. La valeur indiquée est le maximum parmi les échantillons disponibles, et non nécessairement le pic réel.
+**PSS** (*Proportional Set Size*) accounts for how shared memory is apportioned. The value is the maximum among the available samples. A higher peak could occur between samples.
 
-**RSS** (*Resident Set Size*) mesure la mémoire physique résidente. Ici, le pic correspond au processus entier depuis son démarrage, pas au modèle seul.
+**RSS** (*Resident Set Size*) measures resident physical memory. The peak here represents the entire process, including the model, since startup.
 
-### C. Limites des mesures
+### C. Measurement limitations
 
-Les mesures de latence Android concernent uniquement :
+Android latency measurements time the following call only.
 
 ```python
 interpreter.invoke()
 ```
 
-Elles n'incluent pas :
+The timing excludes
 
-- la récupération des données des capteurs ;
-- le transfert des données ;
-- le prétraitement ;
-- le fenêtrage ;
-- la synchronisation des capteurs.
+- Sensor data acquisition
+- Data transfer
+- Preprocessing
+- Windowing
+- Sensor synchronization
 
-Elles ne représentent donc pas le temps total nécessaire pour reconnaître une activité.
+The total time required to recognize an activity includes these additional steps.
 
-Les mesures concernent un seul téléphone, une version Debug et des entrées synthétiques.
+The measurements use a single phone, a debug build, and synthetic inputs.
 
-### D. Nouvelles sessions Android
+### D. New Android sessions
 
-Une seconde série utilise le même téléphone et le modèle INT8, avec 50 préchauffages et 500 appels `invoke()` par session :
+The second series uses the same phone and INT8 model, with 50 warm-up calls and 500 timed `invoke()` calls per session.
 
-| Session | Moyenne (ms) | Médiane (ms) | p95 (ms) | PSS max échantillonnée (MiB) |
+| Session | Mean (ms) | Median (ms) | p95 (ms) | Maximum sampled PSS (MiB) |
 |---|---:|---:|---:|---:|
 | 1 | 0.1016 | 0.078 | 0.203 | 346.85 |
 | 2 | 0.0913 | 0.076 | 0.157 | 365.31 |
 | 3 | 0.0864 | 0.075 | 0.123 | 357.37 |
 
-![Latence p95 de l’appel d’inférence et PSS maximale échantillonnée pour les deux séries de trois sessions Android](reports/figures_readme/android-latence-memoire.png)
+![Inference call p95 and maximum sampled PSS for both series of three Android sessions](reports/figures_readme/android-latence-memoire.png)
 
-La moyenne des moyennes est de **0.0931 ± 0.0078 ms**. Les trois sessions respectent les objectifs exploratoires fixés avant cette seconde série : p95 de `invoke()` au plus 128 ms et PSS maximale échantillonnée au plus 512 MiB. Ces objectifs ont toutefois été choisis après consultation des premières mesures. Ils ne prouvent ni l'acceptabilité générale ni la latence de bout en bout ; le F1 sur des activités réelles n'a pas été mesuré. Voir les [critères](reports/android_seuils_20261128.md) et le [rapport des nouvelles mesures](reports/EMB2_android_nouvelles_mesures_20261128.md).
+The session means average **0.0931 ± 0.0078 ms**. All three sessions meet the exploratory targets set before this series, with p95 for `invoke()` at or below 128 ms and maximum sampled PSS at or below 512 MiB. The targets were chosen after review of the first series. End-to-end latency, F1 on real activities, and overall deployment suitability remain unverified. [Criteria](reports/android_seuils_20261128.md) · [New measurement report](reports/EMB2_android_nouvelles_mesures_20261128.md)
 
-## 7.6 H3.1 — Quantification INT8
+## 7.6 H3.1 — INT8 quantization
 
-**Hypothèse H3.1 :** la quantification INT8 réduit la taille du modèle tout en conservant des performances prédictives acceptables.
+**Hypothesis H3.1.** INT8 quantization reduces model size while retaining acceptable predictive performance.
 
-Les résultats montrent une réduction de taille de 61,4 % et des performances très proches de Float32.
+The results show a size reduction of 61.4% and predictive performance close to Float32.
 
-Cependant, aucun seuil de perte prédictive acceptable n'a été défini avant l'analyse. L'accord entre les modèles ne remplace pas l'évaluation de la qualité par rapport aux vraies étiquettes.
+The analysis had no predefined threshold for acceptable predictive loss. Performance should be assessed against ground-truth labels alongside model agreement.
 
-**Statut H3.1 : PARTIALLY SUPPORTED**
+**H3.1 status — PARTIALLY SUPPORTED**
 
-## 7.7 H3.2 — Latence et mémoire Android
+## 7.7 H3.2 — Android latency and memory
 
-**Hypothèse H3.2 :** le modèle déployé atteint une latence d'inférence et une consommation de RAM acceptables sur un appareil Android.
+**Hypothesis H3.2.** The deployed model achieves acceptable inference latency and RAM consumption on an Android device.
 
-La première série comprend trois sessions Android validées, avec une moyenne des moyennes de latence de 0.1136 ± 0.0141 ms. Une seconde série de trois sessions est décrite en section 7.5.D.
+The first series includes three validated Android sessions with a mean of session means of 0.1136 ± 0.0141 ms. Section 7.5.D describes the second series of three sessions.
 
-Aucun seuil d'acceptabilité de latence ou de mémoire n'a été documenté avant la première série. Les objectifs exploratoires de la seconde ont été définis après examen de ces premiers résultats. Les mesures concernent un seul appareil, une version Debug et une entrée synthétique.
+The first series had no documented thresholds for acceptable latency and memory. The targets for the second series were exploratory and were defined after review of the first results. The measurements cover a single device, a debug build, and a synthetic input.
 
-**Statut H3.2 : INCONCLUSIVE**
+**H3.2 status — INCONCLUSIVE**
 
-**Conclusion :** les mesures Android sont disponibles, mais elles ne suffisent pas à établir formellement l'acceptabilité du déploiement.
+The Android measurements leave overall deployment suitability open.
 
-## 7.8 Conclusion QR3
+## 7.8 QR3 conclusion
 
-| Hypothèse | Résultat |
+| Hypothesis | Result |
 |---|---|
-| H3.1 — Quantification INT8 | **PARTIALLY SUPPORTED** |
-| H3.2 — Latence et mémoire Android | **INCONCLUSIVE** |
+| H3.1 — INT8 quantization | **PARTIALLY SUPPORTED** |
+| H3.2 — Android latency and memory | **INCONCLUSIVE** |
 
 ---
 
-# 8. Tableau final des six hypothèses
+# 8. Summary of the six hypotheses
 
-| Hypothèse | Question de recherche | Expérience principale | Preuves numériques principales | Statut |
+| Hypothesis | Research question | Main experiment | Key numerical evidence | Status |
 |---|---|---|---|---|
-| H1.1 | QR1 | Séparation aléatoire purgée vs LOSO apparié | Δ aléatoire − LOSO : logistique +0.043 ; forêt +0.091 ; CNN -0.042 | **INCONCLUSIVE** |
-| H1.2 | QR1 | CNN et modèles classiques sur mêmes plis LOSO | CNN − logistique : +0.050, p corrigée 0.0177 ; CNN − forêt : +0.074, p corrigée 0.00232 | **SUPPORTED** |
-| H2.1 | QR2 | CNN sans augmentation : angles simulés vs 0° | À 90° : Δ -0.806, IC [-0.855, -0.757] ; 30 sujets | **SUPPORTED** |
-| H2.2 | QR2 | Rotation vs aucune augmentation, mêmes sujets | Δ : 0° -0.056 ; 90° +0.477 ; 180° +0.609 | **SUPPORTED** |
-| H3.1 | QR3 | Float32 vs INT8 sur les plis LOSO | Float32 : 70 592 octets, F1 0.900 ± 0.116 ; INT8 : 27 264 octets, F1 0.901 ± 0.115 | **PARTIALLY SUPPORTED** |
-| H3.2 | QR3 | Latence `invoke()` et mémoire Android | Première série : 3 sessions ; 0.1136 ± 0.0141 ms ; PSS max échantillonnée 359.53 MiB | **INCONCLUSIVE** |
+| H1.1 | QR1 | Purged random split vs. matched LOSO | Δ random − LOSO is +0.043 for logistic regression, +0.091 for Random Forest, and -0.042 for CNN | **INCONCLUSIVE** |
+| H1.2 | QR1 | CNN and classical models on the same LOSO folds | CNN − logistic regression is +0.050 (adjusted p-value 0.0177). CNN − Random Forest is +0.074 (adjusted p-value 0.00232). | **SUPPORTED** |
+| H2.1 | QR2 | CNN without augmentation at simulated angles vs. 0° | At 90°, Δ is -0.806 (CI [-0.855, -0.757]) across 30 subjects | **SUPPORTED** |
+| H2.2 | QR2 | Rotation augmentation vs. no augmentation on the same subjects | Δ is -0.056 at 0°, +0.477 at 90°, and +0.609 at 180° | **SUPPORTED** |
+| H3.1 | QR3 | Float32 vs. INT8 on LOSO folds | Float32 is 70,592 bytes with F1 of 0.900 ± 0.116. INT8 is 27,264 bytes with F1 of 0.901 ± 0.115. | **PARTIALLY SUPPORTED** |
+| H3.2 | QR3 | Android `invoke()` latency and memory | First series of 3 sessions shows 0.1136 ± 0.0141 ms and a maximum sampled PSS of 359.53 MiB | **INCONCLUSIVE** |
 
-## 8.1 Justification des statuts
+## 8.1 Rationale for the statuses
 
-- **H1.1 :** les contrastes ne remplissent pas tous le même critère de décision ; les tailles d'entraînement et les fenêtres de test diffèrent.
-- **H1.2 :** les deux contrastes principaux excluent zéro et leurs p-values corrigées sont inférieures à 0,05.
-- **H2.1 :** décision exploratoire fondée sur les IC individuels des cinq angles simulés ; les p-values corrigées sont présentées séparément.
-- **H2.2 :** décision exploratoire fondée sur les IC individuels à 90° et 180° ; les p-values corrigées sont présentées séparément.
-- **H3.1 :** INT8 réduit la taille, mais aucun seuil de perte prédictive acceptable n'a été prédéfini.
-- **H3.2 :** aucun seuil de latence ou de mémoire n'a été prédéfini pour la première série ; les objectifs de la seconde ont été choisis après examen des premières mesures. Les deux séries concernent un seul appareil.
-
----
-
-# 9. Discussion générale
-
-## QR1 — Généralisation
-
-Le CNN 1D obtient un F1 Macro moyen de 0.900 en LOSO et dépasse la régression logistique (0.850) et Random Forest (0.826).
-
-La comparaison entre Random Split et LOSO reste descriptive, car les quantités d'entraînement et les fenêtres de test diffèrent.
-
-## QR2 — Robustesse
-
-Sans augmentation, le CNN passe de 0.901 à 0° à 0.095 à 90° et 0.053 à 180°.
-
-Avec augmentation par rotation, il atteint 0.572 à 90° et 0.661 à 180°.
-
-L'augmentation par rotation constitue donc le résultat expérimental central concernant la robustesse aux grands angles simulés.
-
-## QR3 — Déploiement
-
-INT8 réduit la taille du modèle de 61,4 % et conserve des performances prédictives très proches de Float32.
-
-L'intégration Flutter et les mesures Android montrent que le modèle peut être exécuté sur un téléphone. Cependant, le pipeline complet, les performances de bout en bout et les seuils d'acceptabilité doivent encore être validés.
+- **H1.1.** The contrasts do not all meet the same decision criterion. Training set sizes and test windows differ.
+- **H1.2.** The intervals for both main contrasts exclude zero, and their adjusted p-values are below 0.05.
+- **H2.1.** The exploratory decision uses individual CIs for the five simulated angles. The adjusted p-values are reported separately.
+- **H2.2.** The exploratory decision uses individual CIs at 90° and 180°. The adjusted p-values are reported separately.
+- **H3.1.** INT8 reduces file size. The analysis had no predefined threshold for acceptable predictive loss.
+- **H3.2.** The first series had no predefined latency or memory thresholds. The second series used targets chosen after reviewing the first measurements. Both series cover a single device.
 
 ---
 
-# 10. Limites et travaux futurs
+# 9. General discussion
 
-## 10.1 Séparation aléatoire
+## QR1 — Generalization
 
-La séparation aléatoire conserve les mêmes personnes dans les ensembles d'entraînement et de test. Même après suppression des chevauchements détectés, l'indépendance complète des fenêtres n'est pas garantie.
+The 1D CNN achieves a mean macro F1 of 0.900 under LOSO, ahead of logistic regression (0.850) and Random Forest (0.826).
 
-## 10.2 Reproductibilité
+The random split and LOSO comparison remains descriptive because training set sizes and test windows differ.
 
-Il faut continuer à archiver les versions logicielles, le matériel, les indices des données, les normalisations, les configurations et les empreintes des expériences.
+## QR2 — Robustness
 
-## 10.3 Déplacements physiques du smartphone
+Without augmentation, the CNN drops from 0.901 at 0° to 0.095 at 90° and 0.053 at 180°.
 
-Il faut réaliser de nouvelles expériences avec des smartphones placés à la taille, dans une poche, dans la main ou dans un sac. Ces expériences devraient réserver des personnes entières au test.
+With rotation augmentation, it reaches 0.572 at 90° and 0.661 at 180°.
 
-## 10.4 Amélioration du déploiement Android
+Rotation augmentation is therefore the main experimental finding for robustness to large simulated rotations.
 
-Il faut définir les seuils de latence et de mémoire avant les prochains benchmarks. Il faut également mesurer le temps de bout en bout, vérifier la synchronisation et la fréquence des capteurs et reproduire le filtrage utilisé dans UCI-HAR.
+## QR3 — Deployment
 
-## 10.5 Généralisation de la quantification
+INT8 reduces model size by 61.4% and yields predictive performance very close to Float32.
 
-Il faut tester le modèle INT8 sur plusieurs téléphones et avec des enregistrements indépendants en conditions réelles.
-
----
-
-# 11. Questions possibles pour la soutenance
-
-### Q1. Pourquoi utiliser un CNN 1D au lieu d'un CNN 2D ?
-
-Parce que les données sont des séries temporelles. Le CNN 1D apprend les motifs temporels des signaux de l'accéléromètre et du gyroscope.
-
-### Q2. Pourquoi utiliser LOSO ?
-
-Pour tester la capacité du modèle à reconnaître les activités d'une personne totalement inconnue pendant l'entraînement.
-
-### Q3. Pourquoi utiliser trois graines ?
-
-Pour étudier la variabilité liée aux choix aléatoires de l'expérience et éviter de dépendre d'une seule initialisation ou séparation.
-
-### Q4. Pourquoi utiliser Data Augmentation ?
-
-Pour générer des variations artificielles des signaux et rendre le modèle plus robuste aux changements d'orientation.
-
-### Q5. Pourquoi la rotation diminue-t-elle les performances à 0° ?
-
-L'augmentation modifie les données d'entraînement et peut créer un compromis avec la performance sur l'orientation originale. C'est une explication possible de la baisse observée ; l'expérience n'établit pas son mécanisme exact.
-
-### Q6. Pourquoi utiliser INT8 ?
-
-Pour réduire la taille du modèle et faciliter son exécution sur des appareils mobiles.
-
-### Q7. Est-ce que 61,4 % de réduction signifie 61,4 % de RAM économisée ?
-
-Non. Cela concerne la taille du fichier modèle, pas la mémoire RAM utilisée pendant l'exécution.
-
-### Q8. Le modèle est-il prêt pour une application mobile ?
-
-Une intégration Flutter et des mesures Android préliminaires existent. Cependant, il faut encore valider le pipeline complet, les performances de bout en bout et les seuils de mémoire et de latence.
-
-### Q9. Quelle est la principale contribution scientifique du projet ?
-
-L'étude expérimentale de la généralisation du CNN 1D à des sujets inconnus, de sa robustesse aux rotations simulées et de sa conversion en modèle INT8 pour le déploiement mobile.
+The Flutter integration and Android measurements show that the model can run on a phone. The complete pipeline, end-to-end performance, and acceptable performance thresholds still need validation.
 
 ---
 
-# 12. Les trois résultats essentiels à retenir
+# 10. Limitations and future work
 
-## QR1 — Généralisation
+## 10.1 Random split
 
-**F1 Macro CNN 1D : 0.900**
+The random split includes the same people in training and testing. Removing detected overlap does not guarantee complete independence between windows.
 
-Le CNN 1D obtient un F1 Macro moyen de 0.900 en LOSO.
+## 10.2 Reproducibility
 
-## QR2 — Robustesse
+Continue archiving software versions, hardware details, data indices, normalization parameters, experiment configurations, and fingerprints.
 
-**F1 à 180° : 0.053 → 0.661**
+## 10.3 Physical smartphone placement
 
-L'augmentation par rotation améliore fortement le F1 Macro à 180°.
+New experiments should test smartphones at the waist, in a pocket, in the hand, or in a bag, with entire subjects held out for testing.
 
-## QR3 — Déploiement
+## 10.4 Android deployment improvements
 
-**Réduction de taille : 61,4 %**
+Set latency and memory thresholds before future benchmarks. Measure end-to-end latency, verify sensor synchronization and sampling frequency, and reproduce the filtering used in UCI-HAR.
 
-INT8 réduit la taille du modèle de 61,4 %, avec un F1 Macro pratiquement identique à Float32.
+## 10.5 Generalizing the quantization results
+
+Test the INT8 model on several phones with independent recordings collected under real-world conditions.
 
 ---
 
-## Conclusion finale
+# 11. Possible presentation questions
 
-Le projet étudie trois dimensions complémentaires de la reconnaissance des activités humaines :
+### Q1. Why use a 1D CNN instead of a 2D CNN?
 
-1. **Généralisation :** le CNN 1D obtient les meilleures performances parmi les modèles comparés en LOSO.
-2. **Robustesse :** l'augmentation par rotation améliore considérablement la reconnaissance lorsque l'orientation du smartphone change dans les simulations.
-3. **Déploiement :** la quantification INT8 réduit fortement la taille du modèle tout en conservant des performances prédictives très proches de Float32.
-c
-Pour l'article scientifique, QR1 peut être présenté comme une étude de généralisation, QR2 comme la contribution expérimentale principale sur la robustesse et QR3 comme une étude de faisabilité du déploiement embarqué.
+The data are time series. A 1D CNN learns temporal patterns in the accelerometer and gyroscope signals.
 
-Les limites méthodologiques doivent être conservées dans l'article : elles précisent la portée réelle des résultats et renforcent la rigueur scientifique du travail.
+### Q2. Why use LOSO?
+
+It tests whether the model recognizes activities from a person entirely unseen during training.
+
+### Q3. Why use three seeds?
+
+Multiple seeds help measure variability from random choices in the experiment and reduce reliance on a single initialization or split.
+
+### Q4. Why use data augmentation?
+
+Artificially varying the signals can improve model robustness to changes in orientation.
+
+### Q5. Why does rotation augmentation reduce performance at 0°?
+
+Augmentation changes the training data, which can introduce a trade-off with performance at the original orientation. This is a possible explanation for the observed decline. The exact mechanism remains unknown.
+
+### Q6. Why use INT8?
+
+To reduce model size and make mobile execution easier.
+
+### Q7. Does a 61.4% reduction mean a 61.4% RAM saving?
+
+The reduction measures the size of the model file. Runtime RAM usage is a separate measurement.
+
+### Q8. Is the model ready for a mobile application?
+
+The Flutter integration and preliminary Android measurements are available. The complete pipeline, end-to-end performance, and memory and latency thresholds still need validation.
+
+### Q9. What is the main scientific contribution?
+
+The project experimentally evaluates the 1D CNN's generalization to unseen subjects, its robustness to simulated rotations, and its conversion to INT8 for mobile deployment.
+
+---
+
+# 12. Three key results
+
+## QR1 — Generalization
+
+**1D CNN macro F1 — 0.900**
+
+The 1D CNN achieves a mean macro F1 of 0.900 under LOSO.
+
+## QR2 — Robustness
+
+**F1 at 180° — 0.053 → 0.661**
+
+Rotation augmentation substantially improves macro F1 at 180°.
+
+## QR3 — Deployment
+
+**Size reduction — 61.4%**
+
+INT8 reduces model size by 61.4%, with a macro F1 close to Float32.
+
+---
+
+## Final conclusion
+
+The project examines three complementary aspects of human activity recognition.
+
+1. **Generalization.** The 1D CNN achieves the best performance among the models compared under LOSO.
+2. **Robustness.** Rotation augmentation substantially improves recognition under simulated changes in smartphone orientation.
+3. **Deployment.** INT8 quantization substantially reduces model size while retaining predictive performance close to Float32.
+
+The research article can present QR1 as a generalization study, QR2 as the main experimental contribution on robustness, and QR3 as a feasibility study for embedded deployment.
+
+The methodological limitations belong in the article because they clarify the scope of the results and support scientific rigor.
