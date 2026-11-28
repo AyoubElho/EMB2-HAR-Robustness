@@ -41,6 +41,16 @@ Le notebook principal lit toujours les résultats archivés aux chemins qu'il in
 
 Les [nouvelles mesures Android du 28 novembre](reports/EMB2_android_nouvelles_mesures_20261128.md) sont une expérience séparée du benchmark historique présenté ci-dessous. Elles utilisent des critères exploratoires documentés avant ces nouvelles sessions, mais après consultation des résultats précédents.
 
+Une [étude complémentaire des positions corporelles](reports/EMB2_positions_pamap2_20261128.md) utilise le jeu public [PAMAP2](https://archive.ics.uci.edu/dataset/231/pamap2+physical+activity+monitoring) et le [protocole fixé pour cette étude](reports/protocole_positions_pamap2.md). Elle compare huit sujets et trois graines : pour le CNN, l'augmentation par rotation fait passer le F1 moyen de 0,204 à 0,319 au poignet et de 0,102 à 0,236 à la cheville, contre 0,657 à 0,612 sur la poitrine. Télécharger l'archive officielle (environ 656 Mo) et extraire le dossier `Protocol` de l'archive interne sous `data/raw/PAMAP2_Dataset/Protocol`. Pour lancer une nouvelle campagne dans un dossier inexistant :
+
+```bash
+python -m src.evaluate_pamap2_positions \
+  --data data/raw/PAMAP2_Dataset/Protocol \
+  --output experiments/results/nouvelles_positions
+```
+
+La campagne entraîne les modèles sur la poitrine puis teste les trois capteurs pour chaque sujet réservé ; elle peut prendre plusieurs minutes. Après interruption, ajouter `--resume` avec les mêmes chemins : la reprise vérifie les empreintes des données, du code et du protocole. Les IMU PAMAP2 ne sont pas des smartphones ; cette étude ne prouve pas la robustesse d'un téléphone en poche.
+
 ---
 
 # 1. Présentation générale du projet

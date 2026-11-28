@@ -24,3 +24,10 @@ def test_windows_keep_positions_aligned_and_reject_invalid_samples():
     x, y = windows(samples)
     assert x.shape == (1, 3, 128, 6)
     assert y.tolist() == [1]
+
+    samples[:, 1] = 4
+    samples[100, 8] = 2
+    samples[128:, 0] += 1
+    x, y = windows(samples)
+    assert x.shape == (2, 3, 128, 6)
+    assert y.tolist() == [3, 3]
