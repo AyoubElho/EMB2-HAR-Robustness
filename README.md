@@ -69,7 +69,7 @@ Les modèles comparés sont la régression logistique, Random Forest et un CNN 1
 
 # 2. Dataset et exploration des données
 
-Le notebook utilise le dataset **UCI Human Activity Recognition Using Smartphones**.
+L'étude principale utilise le dataset **UCI Human Activity Recognition Using Smartphones**. Une étude complémentaire, décrite en section 6.6 bis, utilise PAMAP2 avec des capteurs corporels à différentes positions.
 
 ## 2.1 Composition du dataset
 
@@ -126,11 +126,15 @@ Les fenêtres se chevauchent à 50 %. Deux fenêtres successives partagent donc 
 
 Le notebook indique également que les signaux ne contiennent aucune valeur manquante.
 
+![Nombre de fenêtres UCI-HAR pour chacune des six activités](reports/figures_readme/uci-har-activites.png)
+
+![Accélération et vitesse angulaire sur les trois axes pour une fenêtre de marche](reports/figures_readme/uci-har-signaux.png)
+
 # 3. Prétraitement et protocole expérimental
 
 ## 3.1 Validation LOSO
 
-LOSO signifie *Leave-One-Subject-Out*. Une personne entière est réservée pour le test.
+LOSO signifie *Leave-One-Subject-Out*. Une personne entière est réservée pour le test. Les effectifs ci-dessous concernent la campagne UCI-HAR ; l'étude PAMAP2 utilise huit sujets admissibles et ses propres répartitions par pli.
 
 Pour un pli donné :
 
@@ -223,6 +227,10 @@ L'architecture comprend notamment :
 
 Le CNN apprend des motifs temporels directement à partir des signaux, contrairement aux modèles classiques qui utilisent les caractéristiques statistiques résumées.
 
+![Perte d’entraînement et de validation sur cinq époques pour le CNN avec rotation, sujet 1 et graine 11](reports/figures_readme/cnn-apprentissage.png)
+
+*Exemple d’apprentissage pour un seul pli avec augmentation par rotation.*
+
 ---
 
 # 5. QR1 — Généralisation à des sujets inconnus
@@ -250,6 +258,8 @@ LOSO est intéressant pour mesurer la généralisation à une nouvelle personne.
 | Régression logistique | 0.850 ± 0.094 | 0.894 ± 0.063 |
 | Random Forest | 0.826 ± 0.100 | 0.917 ± 0.047 |
 | CNN 1D | 0.900 ± 0.116 | 0.859 ± 0.085 |
+
+![F1 macro moyen et écart-type entre sujets pour les trois modèles en LOSO et en séparation aléatoire purgée](reports/figures_readme/loso-vs-aleatoire.png)
 
 La séparation aléatoire purgée exclut des fenêtres afin de limiter les chevauchements et les fuites entre partitions. Le notebook indique toutefois que les deux protocoles n'utilisent ni les mêmes fenêtres de test ni la même quantité d'entraînement.
 
@@ -384,6 +394,8 @@ Les expériences utilisent le même nombre de fenêtres et cinq époques. Pour l
 
 ## 6.3 Résultats des six stratégies
 
+![Évolution du F1 macro du CNN pour les six stratégies d’augmentation selon l’angle de rotation simulée](reports/figures_readme/cnn-robustesse-rotations.png)
+
 Les valeurs sont des moyennes ± écarts-types entre sujets.
 
 | Augmentation | 0° | 15° | 30° | 45° | 90° | 180° |
@@ -492,6 +504,24 @@ Le notebook analyse les F1 par classe à 0° et 90° pour le CNN sans augmentati
 La rotation de 90° affecte fortement toutes les activités. La classe « debout » atteint un F1 de 0, tandis que « allongé » conserve le meilleur F1 à 90° parmi les six classes.
 
 Une matrice de confusion compare les classes réelles et prédites. Dans le notebook, les matrices sont normalisées par ligne et les résultats sont moyennés avec le même poids pour les plis sujet-graine.
+
+![Matrice de confusion du CNN sans augmentation à 0°, avec les activités réelles en ligne et les prédictions en colonne](reports/figures_readme/cnn-confusion-0.png)
+
+![Matrice de confusion du CNN sans augmentation à 90°, où plusieurs activités sont prédites comme allongé](reports/figures_readme/cnn-confusion-90.png)
+
+## 6.6 bis Étude complémentaire des positions — PAMAP2
+
+Cette étude est distincte des rotations simulées sur UCI-HAR. Les modèles sont entraînés sur le capteur de poitrine et évalués sur les capteurs de poitrine, de poignet et de cheville des mêmes sujets réservés. Elle comprend huit sujets admissibles et trois graines ; le neuvième sujet a été exclu selon le critère de disponibilité des six activités. Chaque valeur est une moyenne ± un écart-type entre sujets, après moyenne des graines pour chaque sujet.
+
+| Modèle et augmentation | Poitrine | Poignet | Cheville |
+|---|---:|---:|---:|
+| Régression logistique | 0.695 ± 0.116 | 0.209 ± 0.082 | 0.167 ± 0.049 |
+| CNN sans augmentation | 0.657 ± 0.143 | 0.204 ± 0.064 | 0.102 ± 0.046 |
+| CNN avec rotation | 0.612 ± 0.118 | 0.319 ± 0.077 | 0.236 ± 0.034 |
+
+![F1 macro moyen et écart-type entre huit sujets pour les trois modèles testés à la poitrine, au poignet et à la cheville](reports/figures_readme/pamap2-positions.png)
+
+Dans cette expérience, l'augmentation par rotation améliore le F1 moyen du CNN de 0.115 au poignet et de 0.135 à la cheville, tandis que le F1 sur la poitrine baisse d'environ 0.045. Les scores restent plus faibles aux deux autres positions. Ces résultats sont exploratoires : les IMU sont portées simultanément et ne représentent pas le déplacement d'un même smartphone en poche. Les méthodes et limites figurent dans le [rapport PAMAP2](reports/EMB2_positions_pamap2_20261128.md).
 
 ## 6.7 Conclusion QR2
 
@@ -604,7 +634,7 @@ La RSS (*Resident Set Size*) correspond à la mémoire physique résidente du pr
 
 ## 7.5 Benchmark sur téléphone Android
 
-Le notebook présente trois sessions sur un téléphone réel.
+Le notebook présente deux séries de trois sessions sur un téléphone réel. Les tableaux A et B ci-dessous concernent la première série ; la seconde est présentée dans la partie D.
 
 | Caractéristique | Valeur |
 |---|---|
@@ -664,6 +694,20 @@ Elles ne représentent donc pas le temps total nécessaire pour reconnaître une
 
 Les mesures concernent un seul téléphone, une version Debug et des entrées synthétiques.
 
+### D. Nouvelles sessions Android
+
+Une seconde série utilise le même téléphone et le modèle INT8, avec 50 préchauffages et 500 appels `invoke()` par session :
+
+| Session | Moyenne (ms) | Médiane (ms) | p95 (ms) | PSS max échantillonnée (MiB) |
+|---|---:|---:|---:|---:|
+| 1 | 0.1016 | 0.078 | 0.203 | 346.85 |
+| 2 | 0.0913 | 0.076 | 0.157 | 365.31 |
+| 3 | 0.0864 | 0.075 | 0.123 | 357.37 |
+
+![Latence p95 de l’appel d’inférence et PSS maximale échantillonnée pour les deux séries de trois sessions Android](reports/figures_readme/android-latence-memoire.png)
+
+La moyenne des moyennes est de **0.0931 ± 0.0078 ms**. Les trois sessions respectent les objectifs exploratoires fixés avant cette seconde série : p95 de `invoke()` au plus 128 ms et PSS maximale échantillonnée au plus 512 MiB. Ces objectifs ont toutefois été choisis après consultation des premières mesures. Ils ne prouvent ni l'acceptabilité générale ni la latence de bout en bout ; le F1 sur des activités réelles n'a pas été mesuré. Voir les [critères](reports/android_seuils_20261128.md) et le [rapport des nouvelles mesures](reports/EMB2_android_nouvelles_mesures_20261128.md).
+
 ## 7.6 H3.1 — Quantification INT8
 
 **Hypothèse H3.1 :** la quantification INT8 réduit la taille du modèle tout en conservant des performances prédictives acceptables.
@@ -678,9 +722,9 @@ Cependant, aucun seuil de perte prédictive acceptable n'a été défini avant l
 
 **Hypothèse H3.2 :** le modèle déployé atteint une latence d'inférence et une consommation de RAM acceptables sur un appareil Android.
 
-Trois sessions Android complètes et validées sont disponibles. La moyenne des moyennes de latence est de 0.1136 ± 0.0141 ms.
+La première série comprend trois sessions Android validées, avec une moyenne des moyennes de latence de 0.1136 ± 0.0141 ms. Une seconde série de trois sessions est décrite en section 7.5.D.
 
-Cependant, aucun seuil d'acceptabilité de latence ou de mémoire n'a été documenté avant les essais. Les mesures concernent un seul appareil, une version Debug et une entrée synthétique.
+Aucun seuil d'acceptabilité de latence ou de mémoire n'a été documenté avant la première série. Les objectifs exploratoires de la seconde ont été définis après examen de ces premiers résultats. Les mesures concernent un seul appareil, une version Debug et une entrée synthétique.
 
 **Statut H3.2 : INCONCLUSIVE**
 
@@ -704,7 +748,7 @@ Cependant, aucun seuil d'acceptabilité de latence ou de mémoire n'a été docu
 | H2.1 | QR2 | CNN sans augmentation : angles simulés vs 0° | À 90° : Δ -0.806, IC [-0.855, -0.757] ; 30 sujets | **SUPPORTED** |
 | H2.2 | QR2 | Rotation vs aucune augmentation, mêmes sujets | Δ : 0° -0.056 ; 90° +0.477 ; 180° +0.609 | **SUPPORTED** |
 | H3.1 | QR3 | Float32 vs INT8 sur les plis LOSO | Float32 : 70 592 octets, F1 0.900 ± 0.116 ; INT8 : 27 264 octets, F1 0.901 ± 0.115 | **PARTIALLY SUPPORTED** |
-| H3.2 | QR3 | Latence `invoke()` et mémoire Android | 3 sessions ; 0.1136 ± 0.0141 ms ; PSS max échantillonnée 359.53 MiB | **INCONCLUSIVE** |
+| H3.2 | QR3 | Latence `invoke()` et mémoire Android | Première série : 3 sessions ; 0.1136 ± 0.0141 ms ; PSS max échantillonnée 359.53 MiB | **INCONCLUSIVE** |
 
 ## 8.1 Justification des statuts
 
@@ -713,7 +757,7 @@ Cependant, aucun seuil d'acceptabilité de latence ou de mémoire n'a été docu
 - **H2.1 :** décision exploratoire fondée sur les IC individuels des cinq angles simulés ; les p-values corrigées sont présentées séparément.
 - **H2.2 :** décision exploratoire fondée sur les IC individuels à 90° et 180° ; les p-values corrigées sont présentées séparément.
 - **H3.1 :** INT8 réduit la taille, mais aucun seuil de perte prédictive acceptable n'a été prédéfini.
-- **H3.2 :** aucun seuil de latence ou de mémoire n'a été prédéfini ; les mesures concernent un seul appareil.
+- **H3.2 :** aucun seuil de latence ou de mémoire n'a été prédéfini pour la première série ; les objectifs de la seconde ont été choisis après examen des premières mesures. Les deux séries concernent un seul appareil.
 
 ---
 
