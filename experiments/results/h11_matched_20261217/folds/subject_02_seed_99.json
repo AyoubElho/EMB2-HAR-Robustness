@@ -1,0 +1,61 @@
+{
+  "loso": {
+    "cnn": {
+      "accuracy": 0.88,
+      "f1_macro": 0.8583333333333334
+    },
+    "forest": {
+      "accuracy": 0.66,
+      "f1_macro": 0.6276930798669929
+    },
+    "logistic": {
+      "accuracy": 0.88,
+      "f1_macro": 0.879468703810809
+    }
+  },
+  "n_test": 50,
+  "n_train": 3916,
+  "n_val": 1064,
+  "random": {
+    "cnn": {
+      "accuracy": 0.72,
+      "f1_macro": 0.6594420394420394
+    },
+    "forest": {
+      "accuracy": 0.88,
+      "f1_macro": 0.8750749422576048
+    },
+    "logistic": {
+      "accuracy": 0.88,
+      "f1_macro": 0.879468703810809
+    }
+  },
+  "seed": 99,
+  "subject": 2,
+  "subject_in_rand_train": 78,
+  "subject_in_rand_val": 18,
+  "test_per_class": [
+    9,
+    8,
+    8,
+    8,
+    9,
+    8
+  ],
+  "train_per_class": [
+    648,
+    585,
+    519,
+    685,
+    730,
+    749
+  ],
+  "val_per_class": [
+    182,
+    163,
+    147,
+    183,
+    195,
+    194
+  ]
+}

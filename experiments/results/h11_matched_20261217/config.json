@@ -1,0 +1,51 @@
+{
+  "protocol_path": "reports/protocole_h11_matched_20261217.md",
+  "protocol_sha256": "560f90d02e6807bc129a4e23078c315e2fe142128a87d912dbe02da7074e3870",
+  "dataset_sha256": "bac347d42a386755ed38b8a4087e6e43e79e0fedf68e72388a76054694ed2769",
+  "seeds": [
+    77,
+    88,
+    99
+  ],
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "epochs": 5,
+  "batch_size": 128,
+  "models": [
+    "logistic",
+    "forest",
+    "cnn"
+  ],
+  "non_overlapping_base_windows": 5150,
+  "test_fraction_per_subject": 0.33
+}

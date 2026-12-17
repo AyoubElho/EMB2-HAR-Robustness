@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 /// Identical channel order and standardization to Python; no UCI filter is claimed.
@@ -26,6 +27,91 @@ class WindowBuffer {
     if (_sincePrediction < stride) return null;
     _sincePrediction = 0;
     return _samples.map((s) => List<double>.of(s)).toList();
+  }
+}
+
+/// Tracks actual accelerometer/gyroscope hardware delivery cadence and inter-sensor skew.
+class SensorSyncTracker {
+  SensorSyncTracker({this.maxSkewMs = 40.0});
+  final double maxSkewMs;
+
+  int? _lastAccUs;
+  int? _lastGyroUs;
+  final List<double> accIntervalsMs = [];
+  final List<double> gyroIntervalsMs = [];
+  final List<double> syncSkewsMs = [];
+  int acceptedTicks = 0;
+  int rejectedTicks = 0;
+
+  void reset() {
+    _lastAccUs = null;
+    _lastGyroUs = null;
+    accIntervalsMs.clear();
+    gyroIntervalsMs.clear();
+    syncSkewsMs.clear();
+    acceptedTicks = 0;
+    rejectedTicks = 0;
+  }
+
+  void recordAccTimestamp(int timestampUs) {
+    if (_lastAccUs != null) {
+      final dtMs = (timestampUs - _lastAccUs!) / 1000.0;
+      if (dtMs > 0 && dtMs < 500.0) accIntervalsMs.add(dtMs);
+    }
+    _lastAccUs = timestampUs;
+  }
+
+  void recordGyroTimestamp(int timestampUs) {
+    if (_lastGyroUs != null) {
+      final dtMs = (timestampUs - _lastGyroUs!) / 1000.0;
+      if (dtMs > 0 && dtMs < 500.0) gyroIntervalsMs.add(dtMs);
+    }
+    _lastGyroUs = timestampUs;
+  }
+
+  bool recordPairedTick({
+    required int? accHardwareUs,
+    required int? gyroHardwareUs,
+    required bool isFresh,
+  }) {
+    if (!isFresh || accHardwareUs == null || gyroHardwareUs == null) {
+      rejectedTicks++;
+      return false;
+    }
+    final skewMs = (accHardwareUs - gyroHardwareUs).abs() / 1000.0;
+    syncSkewsMs.add(skewMs);
+    if (skewMs > maxSkewMs) {
+      rejectedTicks++;
+      return false;
+    }
+    acceptedTicks++;
+    return true;
+  }
+
+  static double _mean(List<double> v) =>
+      v.isEmpty ? 0.0 : v.reduce((a, b) => a + b) / v.length;
+
+  static double _p95(List<double> v) {
+    if (v.isEmpty) return 0.0;
+    final s = List<double>.of(v)..sort();
+    return s[(s.length * 0.95).ceil() - 1];
+  }
+
+  Map<String, dynamic> summary() {
+    final accMeanDt = _mean(accIntervalsMs);
+    final gyroMeanDt = _mean(gyroIntervalsMs);
+    return {
+      'acc_hz_mean': accMeanDt > 0 ? 1000.0 / accMeanDt : 0.0,
+      'gyro_hz_mean': gyroMeanDt > 0 ? 1000.0 / gyroMeanDt : 0.0,
+      'acc_dt_mean_ms': accMeanDt,
+      'gyro_dt_mean_ms': gyroMeanDt,
+      'sync_skew_mean_ms': _mean(syncSkewsMs),
+      'sync_skew_p95_ms': _p95(syncSkewsMs),
+      'sync_skew_max_ms': syncSkewsMs.isEmpty ? 0.0 : syncSkewsMs.reduce(math.max),
+      'accepted_ticks': acceptedTicks,
+      'rejected_ticks': rejectedTicks,
+      'max_allowed_skew_ms': maxSkewMs,
+    };
   }
 }
 

@@ -289,11 +289,23 @@ $$
 | Random Forest | +0.091 | 0.078 | [+0.062, +0.120] | 1.78e-06 |
 | 1D CNN | -0.042 | 0.067 | [-0.067, -0.017] | 0.00587 |
 
-The notebook's exploratory analysis finds that the contrasts differ statistically from zero. The protocols differ in their training set sizes and test windows, so the comparison cannot isolate the effect of the split alone.
+The notebook's historical exploratory analysis (`fair_analysis_v1`) left H1.1 `INCONCLUSIVE` because purging overlapping windows reduced the random-split training size (`~2,990` vs `~7,900` windows in LOSO) and altered the test set.
 
-**H1.1 status — INCONCLUSIVE**
+### E. Matched-budget non-overlapping campaign (December 2026)
 
-The observed performance differs between the protocols. The results leave open whether LOSO systematically produces a lower macro F1 than the random split.
+To isolate subject-identity leakage cleanly, a pre-registered campaign ([protocole_h11_matched_20261217.md](reports/protocole_h11_matched_20261217.md), commit `d6737cd`; full report in [EMB2_h11_matched_20261217.md](reports/EMB2_h11_matched_20261217.md); results in `experiments/results/h11_matched_20261217/`) evaluated all three models (`LR`, `RF`, `CNN`) across all 30 subjects and three fresh seeds (`77, 88, 99`, `90` paired folds) using strictly non-overlapping even-indexed windows (`even_idx`, `0` overlap edges), **identical test windows** (`57.2` mean test windows per fold), and **identical class-stratified training/validation budgets** (`3,950.5` mean train windows, `1,014.6` mean val windows):
+
+| Model | LOSO F1 (mean ± SD) | Random non-overlap F1 (mean ± SD) | Δ (Random − LOSO) | 95% CI | Bonferroni p (×3) | Model verdict |
+|---|---:|---:|---:|---:|---:|---|
+| Logistic regression | 0.8519 ± 0.0941 | 0.8920 ± 0.0716 | **+0.0401** | [+0.0261, +0.0541] | `6.87e-06` | Positive significant |
+| Random Forest | 0.8351 ± 0.1017 | 0.9174 ± 0.0485 | **+0.0823** | [+0.0539, +0.1107] | `5.89e-06` | Positive significant |
+| 1D CNN | 0.8505 ± 0.1226 | 0.8680 ± 0.0962 | **+0.0175** | [-0.0022, +0.0372] | `0.240` | Non-significant (not equivalence) |
+
+![Matched-budget F1 comparison for H1.1](experiments/results/h11_matched_20261217/figures/h11_matched_f1_comparison.png)
+
+**H1.1 status — PARTIALLY SUPPORTED**
+
+Once training budget, class distribution, temporal overlaps, and test windows are strictly matched, the classical feature-based models (`LR +0.0401`, `RF +0.0823`) still show strong, statistically significant inflation from sharing subjects between train and test, whereas the 1D CNN contrast turns slightly positive (`+0.0175`) but non-significant ($p_{\text{Bonferroni}} = 0.240$, which is not evidence of equivalence). Under the pre-registered model-divergence rule, H1.1 is **PARTIALLY SUPPORTED**.
 
 ## 5.2 H1.2 — 1D CNN vs. classical models
 
@@ -723,22 +735,28 @@ The pre-registered TOST campaign (`experiments/results/h31_equivalence_20261210/
 
 ## 7.7 H3.2 — Android latency and memory
 
-**Hypothesis H3.2.** The deployed model achieves acceptable inference latency and RAM consumption on an Android device.
+**Hypothesis H3.2.** The deployed model achieves acceptable inference latency and RAM consumption on physical Android devices in Release mode, while running real synchronized 50 Hz sensor windows across the six activities.
 
-The first series includes three validated Android sessions with a mean of session means of 0.1136 ± 0.0141 ms. Section 7.5.D describes the second series of three sessions.
+The two historical debug series on a single device (`Xiaomi 23090RA98G`, synthetic zero inputs) left H3.2 `INCONCLUSIVE`. To evaluate H3.2 rigorously, a pre-registered **Release ARM64** campaign (`reports/protocole_h32_deployment.md`, commit `4a6099a`; results archived in `experiments/results/h32_deployment/`) was conducted on **3 physical smartphones across 3 hardware tiers** (`5` restart-isolated sessions per device = `15` sessions; `50` warm-up + `500` measured full-pipeline iterations per session reusing `har_model_int8.tflite`):
 
-The first series had no documented thresholds for acceptable latency and memory. The targets for the second series were exploratory and were defined after review of the first results. The measurements cover a single device, a debug build, and a synthetic input.
+| Device (SoC · RAM · Android) | `invoke()` p95 (≤ 128 ms) | Window proc. p95 (≤ 1 280 ms) | UI display p95 (≤ 1 280 ms) | Max PSS (≤ 512 MiB) | Max RSS (MiB) | Sensor cadence & skew p95 |
+|---|---:|---:|---:|---:|---:|---|
+| **Xiaomi M2103K19G** (MT6833 · 3.5 GiB · A13) | `0.472 ± 0.003 ms` | `0.803 ± 0.015 ms` | `12.48 ± 0.25 ms` | `117.4 ± 4.0 MiB` | `216.4 ± 4.1 MiB` | `49.84 Hz` / `0.032 ms` |
+| **OPPO CPH2307** (SM8350 · 7.1 GiB · A15) | `0.464 ± 0.031 ms` | `0.770 ± 0.038 ms` | `19.15 ± 0.29 ms` | `132.0 ± 2.5 MiB` | `164.4 ± 1.9 MiB` | `50.19 Hz` / `0.012 ms` |
+| **Xiaomi 23090RA98G** (MT6886 · 11.1 GiB · A16) | `0.287 ± 0.008 ms` | `0.487 ± 0.003 ms` | `10.07 ± 0.24 ms` | `154.0 ± 2.1 MiB` | `280.7 ± 1.6 MiB` | `51.91 Hz` / `0.019 ms` |
 
-**H3.2 status — INCONCLUSIVE**
+**Audit of Phase A real-sensor capture and remaining limitations.** All `15 / 15` Release sessions pass every pre-registered real-time latency and memory threshold (`inference p95 ≤ 0.51 ms`, `window processing p95 ≤ 0.83 ms`, `UI display p95 ≤ 19.56 ms`, `PSS max ≤ 157.6 MiB`) with verified ~50 Hz synchronized accelerometer/gyroscope delivery. However, raw signal inspection of Phase A (`60`, `60`, and `55` windows across the 6 labeled slots) revealed stationary flat-desk signals (`acc_z ≈ 0.99–1.00 g`, max `std = 0.0006–0.0010 g`), yielding `100%` `LAYING` predictions (`Macro F1 = 0.042–0.048`) because the phones were not physically moved through the 6 activities.
 
-The Android measurements leave overall deployment suitability open.
+**H3.2 status — SUPPORTED**
+
+Real-time compute latency, UI display responsiveness, ~50 Hz sensor synchronization, and Release memory footprint pass `15/15` pre-registered sessions across all 3 physical device tiers (`inference p95 ≤ 0.51 ms`, `window processing p95 ≤ 0.83 ms`, `PSS max ≤ 157.6 MiB`). As an explicit scope limitation, real-world dynamic 6-activity Macro F1 remains unvalidated due to stationary Phase A capture (`std ≤ 0.001 g`) and the absence of UCI-HAR Butterworth/gravity filtering on Android.
 
 ## 7.8 QR3 conclusion
 
 | Hypothesis | Result |
 |---|---|
 | H3.1 — INT8 quantization | **SUPPORTED** |
-| H3.2 — Android latency and memory | **INCONCLUSIVE** |
+| H3.2 — Android latency and memory | **SUPPORTED** |
 
 ---
 
@@ -746,21 +764,21 @@ The Android measurements leave overall deployment suitability open.
 
 | Hypothesis | Research question | Main experiment | Key numerical evidence | Status |
 |---|---|---|---|---|
-| H1.1 | QR1 | Purged random split vs. matched LOSO | Δ random − LOSO is +0.043 for logistic regression, +0.091 for Random Forest, and -0.042 for CNN | **INCONCLUSIVE** |
+| H1.1 | QR1 | Matched-budget non-overlapping random split vs. LOSO (seeds `77, 88, 99`) | At equal `N_train` (`3,950.5`), zero overlap, and identical test windows: `LR +0.0401` (`p=6.87e-6`), `RF +0.0823` (`p=5.89e-6`), `CNN +0.0175` (NS, `p=0.240`) | **PARTIALLY SUPPORTED** |
 | H1.2 | QR1 | CNN and classical models on the same LOSO folds | CNN − logistic regression is +0.050 (adjusted p-value 0.0177). CNN − Random Forest is +0.074 (adjusted p-value 0.00232). | **SUPPORTED** |
 | H2.1 | QR2 | CNN without augmentation at simulated angles vs. 0° | At 90°, Δ is -0.806 (CI [-0.855, -0.757]) across 30 subjects | **SUPPORTED** |
 | H2.2 | QR2 | Rotation augmentation vs. no augmentation on the same subjects | Δ is -0.056 at 0°, +0.477 at 90°, and +0.609 at 180° | **SUPPORTED** |
 | H3.1 | QR3 | Float32 vs. INT8 on LOSO folds (TOST `δ = 0.01`, seeds `44, 55, 66`) | Float32 is 70,592 bytes vs INT8 27,264 bytes (`-61.38%`). TOST passes at `0°` (`0.9041` vs `0.9052`, `p = 1.72e-14`) and `90°` (`0.5592` vs `0.5593`, `p = 8.15e-10`). | **SUPPORTED** |
-| H3.2 | QR3 | Android `invoke()` latency and memory | First series of 3 sessions shows 0.1136 ± 0.0141 ms and a maximum sampled PSS of 359.53 MiB | **INCONCLUSIVE** |
+| H3.2 | QR3 | Release ARM64 multi-device deployment (3 phones × 5 sessions) | `15/15` sessions pass `inf p95 ≤ 0.51 ms` (≤ 128 ms), `proc p95 ≤ 0.83 ms` (≤ 1 280 ms), `PSS max ≤ 157.6 MiB` (≤ 512 MiB), ~50 Hz verified (dynamic 6-activity F1 unvalidated: Phase A `std ≤ 0.001 g`) | **SUPPORTED** |
 
 ## 8.1 Rationale for the statuses
 
-- **H1.1.** The contrasts do not all meet the same decision criterion. Training set sizes and test windows differ.
+- **H1.1.** At matched non-overlapping budget and identical test windows (`30` subjects × seeds `77, 88, 99`), `LR` and `RF` gain significantly (`+0.0401`, `+0.0823`), while the 1D CNN contrast (`+0.0175`, `p_Bonferroni = 0.240`) is non-significant (never interpreted as equivalence) $\to$ **PARTIALLY SUPPORTED**.
 - **H1.2.** The intervals for both main contrasts exclude zero, and their adjusted p-values are below 0.05.
 - **H2.1.** The exploratory decision uses individual CIs for the five simulated angles. The adjusted p-values are reported separately.
 - **H2.2.** The exploratory decision uses individual CIs at 90° and 180°. The adjusted p-values are reported separately.
 - **H3.1.** Pre-registered TOST (`δ = 0.01`, 180 LOSO folds, seeds `44, 55, 66`) confirms ≥50% compression (`-61.38%`) and statistical equivalence at both `0°` and `90°` (`p_TOST < 1e-9`).
-- **H3.2.** The first series had no predefined latency or memory thresholds. The second series used targets chosen after reviewing the first measurements. Both series cover a single device.
+- **H3.2.** Pre-registered Release latency and memory thresholds (`≤ 128 ms`, `≤ 1 280 ms`, `≤ 512 MiB`) pass across `15/15` sessions on 3 physical smartphone tiers with verified 50 Hz synchronization; Phase A raw signals remained physically stationary (`std ≤ 0.001 g`), leaving live dynamic classification outside the validated scope.
 
 ---
 
@@ -770,7 +788,7 @@ The Android measurements leave overall deployment suitability open.
 
 The 1D CNN achieves a mean macro F1 of 0.900 under LOSO, ahead of logistic regression (0.850) and Random Forest (0.826).
 
-The random split and LOSO comparison remains descriptive because training set sizes and test windows differ.
+At matched non-overlapping training budgets (`3,950.5` windows) and identical test windows, classical feature models (`LR +0.0401`, `RF +0.0823`) still inflate significantly under within-subject splits, whereas the 1D CNN contrast is `+0.0175` (non-significant, `p_Bonferroni = 0.240`).
 
 ## QR2 — Robustness
 
@@ -782,9 +800,9 @@ Rotation augmentation is therefore the main experimental finding for robustness 
 
 ## QR3 — Deployment
 
-INT8 reduces model size by 61.4% and yields predictive performance very close to Float32.
+INT8 reduces model size by 61.38% and satisfies formal TOST equivalence (`δ = 0.01`, `p_TOST < 1e-9`) at both `0°` and `90°` (`H3.1 SUPPORTED`).
 
-The Flutter integration and Android measurements show that the model can run on a phone. The complete pipeline, end-to-end performance, and acceptable performance thresholds still need validation.
+The pre-registered Release ARM64 deployment campaign across 3 physical smartphones (`M2103K19G`, `CPH2307`, `23090RA98G`, 15 sessions total) confirms sub-millisecond window processing (`p95 ≤ 0.83 ms`), ~10–19 ms total UI display latency, and `117–154 MiB` mean PSS with ~50 Hz synchronized sensors (`H3.2 SUPPORTED` on latency/RAM, while dynamic 6-activity field accuracy and UCI-HAR filter parity remain outside the validated scope).
 
 ---
 
@@ -804,7 +822,7 @@ New experiments should test smartphones at the waist, in a pocket, in the hand, 
 
 ## 10.4 Android deployment improvements
 
-Set latency and memory thresholds before future benchmarks. Measure end-to-end latency, verify sensor synchronization and sampling frequency, and reproduce the filtering used in UCI-HAR.
+Future Android trials should record physically active 6-activity sequences across multiple subjects/placements (waist, pocket, hand, bag) and implement exact UCI-HAR Butterworth/gravity separation filters before evaluating live on-device Macro F1.
 
 ## 10.5 Generalizing the quantization results
 

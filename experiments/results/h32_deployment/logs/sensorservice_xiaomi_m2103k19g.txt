@@ -1,0 +1,362 @@
+Captured at: 17:44:49.557
+Sensor Device:
+Total 22 h/w sensors, 22 running 0 disabled clients:
+0x00000011) active-count = 3; sampling_period(ms) = {1.0, 1.0, 1.0}, selected = 1.00 ms; batching_period(ms) = {0.0, 0.0, 0.0}, selected = 0.00 ms
+0x0000001b) active-count = 1; sampling_period(ms) = {66.7}, selected = 66.67 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x00000048) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {0.0}, selected = 0.00 ms
+0x00000076) active-count = 1; sampling_period(ms) = {200.0}, selected = 200.00 ms; batching_period(ms) = {300000.0}, selected = 300000.00 ms
+Sensor List:
+0x00000001) icm40607_acc              | ICM             | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | minRate=12.50Hz | maxRate=200.00Hz | FIFO (max,reserved) = (4500, 3000) events | non-wakeUp | 
+0x00000002) qmc6308                   | QST             | ver: 1 | type: android.sensor.magnetic_field(2) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=50.00Hz | FIFO (max,reserved) = (4500, 600) events | non-wakeUp | 
+0x00000003) ORIENTATION               | MTK             | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x00000004) icm40607_gyro             | ICM             | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | minRate=12.50Hz | maxRate=200.00Hz | FIFO (max,reserved) = (4500, 3000) events | non-wakeUp | 
+0x00000009) GRAVITY                   | MTK             | ver: 1 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x0000000a) LINEARACCEL               | MTK             | ver: 1 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x0000000b) ROTATION_VECTOR           | MTK             | ver: 1 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | FIFO (max,reserved) = (4500, 300) events | non-wakeUp | 
+0x0000000e) UNCALI_MAG                | MTK             | ver: 1 | type: android.sensor.magnetic_field_uncalibrated(14) | perm: n/a | flags: 0x00000000
+	continuous | minRate=5.00Hz | maxRate=50.00Hz | FIFO (max,reserved) = (4500, 600) events | non-wakeUp | 
+0x0000000f) GAME_ROTATION_VECTOR      | MTK             | ver: 1 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | FIFO (max,reserved) = (4500, 300) events | non-wakeUp | 
+0x00000010) UNCALI_GYRO               | MTK             | ver: 1 | type: android.sensor.gyroscope_uncalibrated(16) | perm: n/a | flags: 0x00000000
+	continuous | minRate=12.50Hz | maxRate=200.00Hz | FIFO (max,reserved) = (4500, 3000) events | non-wakeUp | 
+0x00000011) SIGNIFICANT_MOTION        | MTK             | ver: 1 | type: android.sensor.significant_motion(17) | perm: n/a | flags: 0x00000005
+	one-shot | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x00000012) STEP_DETECTOR             | MTK             | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000006
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (4500, 100) events | non-wakeUp | 
+0x00000013) STEP_COUNTER              | MTK             | ver: 1 | type: android.sensor.step_counter(19) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000002
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | non-wakeUp | 
+0x00000014) GEOMAGNETIC_ROTATION_VECTOR | MTK             | ver: 1 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | minRate=50.00Hz | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x00000016) TILT_DETECTOR             | MTK             | ver: 1 | type: android.sensor.tilt_detector(22) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x00000019) pickup  Wakeup            | xiaomi          | ver: 1 | type: xiaomi pick up sensor(33171036) | perm: n/a | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=-1us | no batching | wakeUp | 
+0x0000001b) DEVICE_ORIENTATION        | MTK             | ver: 1 | type: android.sensor.device_orientation(27) | perm: n/a | flags: 0x00000002
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | non-wakeUp | 
+0x00000023) UNCALI_ACC                | MTK             | ver: 1 | type: android.sensor.accelerometer_uncalibrated(35) | perm: n/a | flags: 0x00000000
+	continuous | minRate=12.50Hz | maxRate=200.00Hz | FIFO (max,reserved) = (4500, 3000) events | non-wakeUp | 
+0x00000048) SAR                       | MTK             | ver: 1 | type:   android.sensor.sar(65608) | perm: n/a | flags: 0x00000003
+	on-change | maxDelay=0us | minDelay=0us | no batching | wakeUp | 
+0x0000004b) REAR_LIGHT                | MTK             | ver: 1 | type: xiaomi.sensor.back_lux(33171055) | perm: n/a | flags: 0x00000002
+	on-change | minRate=1.00Hz | minDelay=0us | no batching | non-wakeUp | 
+0x00000076) STEP_DETECTOR_WAKEUP      | MTK             | ver: 1 | type: android.sensor.step_detector(18) | perm: android.permission.ACTIVITY_RECOGNITION | flags: 0x00000007
+	special-trigger | maxDelay=0us | minDelay=0us | FIFO (max,reserved) = (4500, 100) events | wakeUp | 
+0x01000001) Touch Sensor              | Xiaomi Large Area Detect | ver: 1 | type: xiaomi.sensor.large_area_detect(33171031) | perm: n/a | flags: 0x00000002
+	on-change | minRate=1.00Hz | maxRate=50000.00Hz | no batching | non-wakeUp | 
+0x5f636779) Corrected Gyroscope Sensor | AOSP            | ver: 1 | type: android.sensor.gyroscope(4) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f676172) Game Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.game_rotation_vector(15) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f676273) Gyroscope Bias (debug)    | AOSP            | ver: 1 | type: android.sensor.accelerometer(1) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f67656f) GeoMag Rotation Vector Sensor | AOSP            | ver: 3 | type: android.sensor.geomagnetic_rotation_vector(20) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f677276) Gravity Sensor            | AOSP            | ver: 3 | type: android.sensor.gravity(9) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f6c696e) Linear Acceleration Sensor | AOSP            | ver: 3 | type: android.sensor.linear_acceleration(10) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f726f76) Rotation Vector Sensor    | AOSP            | ver: 3 | type: android.sensor.rotation_vector(11) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+0x5f797072) Orientation Sensor        | AOSP            | ver: 1 | type: android.sensor.orientation(3) | perm: n/a | flags: 0x00000000
+	continuous | maxDelay=0us | maxRate=200.00Hz | no batching | non-wakeUp | 
+Fusion States:
+9-axis fusion disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+game fusion(no mag) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+geomag fusion (no gyro) disabled (0 clients), gyro-rate= 200.00Hz, q=< 0, 0, 0, 0 > (0), b=< 0, 0, 0 >
+Recent Sensor events:
+Touch Sensor: last 1 events
+	 1 (ts=76.860427465, wall=16:43:21.161) 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+ROTATION_VECTOR: last 10 events
+	 1 (ts=725.109399956, wall=16:54:09.419) -0.02, 0.05, -0.61, 0.79, 0.00, 
+	 2 (ts=725.129472303, wall=16:54:09.430) -0.02, 0.05, -0.61, 0.79, 0.00, 
+	 3 (ts=725.149544468, wall=16:54:09.460) -0.02, 0.05, -0.61, 0.79, 0.00, 
+	 4 (ts=725.169616882, wall=16:54:09.477) -0.02, 0.05, -0.61, 0.79, 0.00, 
+	 5 (ts=725.189689264, wall=16:54:09.490) -0.02, 0.05, -0.61, 0.79, 0.00, 
+	 6 (ts=747.515127387, wall=16:54:31.821) -0.05, 0.01, -0.69, 0.73, 0.00, 
+	 7 (ts=803.944403076, wall=16:55:28.255) -0.14, -0.07, -0.73, 0.67, 0.00, 
+	 8 (ts=803.964475743, wall=16:55:28.270) -0.13, -0.06, -0.73, 0.67, 0.00, 
+	 9 (ts=803.984548645, wall=16:55:28.286) -0.12, -0.06, -0.73, 0.67, 0.00, 
+	10 (ts=804.004621570, wall=16:55:28.315) -0.11, -0.05, -0.73, 0.67, 0.00, 
+LINEARACCEL: last 10 events
+	 1 (ts=725.124454221, wall=16:54:09.430) -0.01, 0.02, -0.01, 
+	 2 (ts=725.144526437, wall=16:54:09.445) 0.00, -0.01, 0.02, 
+	 3 (ts=725.164598762, wall=16:54:09.477) 0.00, 0.01, -0.01, 
+	 4 (ts=725.184671182, wall=16:54:09.490) 0.00, 0.01, 0.00, 
+	 5 (ts=725.204743437, wall=16:54:09.509) 0.00, -0.00, -0.01, 
+	 6 (ts=747.515127387, wall=16:54:31.821) 0.01, -0.04, 0.26, 
+	 7 (ts=803.944403076, wall=16:55:28.255) -0.38, -0.08, 0.13, 
+	 8 (ts=803.964475743, wall=16:55:28.270) -0.17, 0.00, 0.21, 
+	 9 (ts=803.984548645, wall=16:55:28.286) 0.09, -0.15, -0.07, 
+	10 (ts=804.004621570, wall=16:55:28.315) 0.06, -0.29, 0.20, 
+DEVICE_ORIENTATION: last 6 events
+	 1 (ts=491.192749082, wall=16:50:15.493) 3.00, 
+	 2 (ts=492.792304007, wall=16:50:17.090) 0.00, 
+	 3 (ts=495.703886499, wall=16:50:20.002) 3.00, 
+	 4 (ts=803.279029002, wall=16:55:27.579) 3.00, 
+	 5 (ts=2097.477462178, wall=17:17:01.787) 0.00, 
+	 6 (ts=2397.570541079, wall=17:22:01.870) 2.00, 
+icm40607_gyro: last 10 events
+	 1 (ts=3548.071198374, wall=17:41:12.373) 0.00, 0.00, -0.00, 
+	 2 (ts=3548.091263939, wall=17:41:12.392) 0.00, 0.00, -0.00, 
+	 3 (ts=3548.111329715, wall=17:41:12.413) 0.00, 0.00, 0.00, 
+	 4 (ts=3548.131395552, wall=17:41:12.433) -0.00, 0.00, -0.00, 
+	 5 (ts=3548.151461146, wall=17:41:12.452) 0.00, 0.00, -0.00, 
+	 6 (ts=3548.171526898, wall=17:41:12.473) -0.00, -0.00, 0.00, 
+	 7 (ts=3548.191592505, wall=17:41:12.492) 0.00, 0.00, -0.00, 
+	 8 (ts=3548.211658341, wall=17:41:12.512) 0.00, 0.00, -0.00, 
+	 9 (ts=3548.231724092, wall=17:41:12.549) -0.00, -0.00, 0.00, 
+	10 (ts=3548.251790080, wall=17:41:12.555) 0.00, -0.00, -0.00, 
+STEP_DETECTOR_WAKEUP: last 1 events
+	 1 (ts=496.808222383, wall=16:55:21.594) [value masked]
+SAR: last 10 events
+	 1 (ts=804.188987783, wall=16:55:28.496) 12303.00, 3800.00, 3539.00, 8420.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 2 (ts=804.290826777, wall=16:55:28.599) 14416.00, 3800.00, 4222.00, 10208.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 3 (ts=2097.653071139, wall=17:17:01.966) 476734.00, 3800.00, 1416.00, 294570.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 4 (ts=2109.370874024, wall=17:17:13.682) 485465.00, 3800.00, 4902.00, 239994.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 5 (ts=2363.282056194, wall=17:21:27.590) 114857.00, 3800.00, 27217.00, 0.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 6 (ts=2397.520380657, wall=17:22:01.831) 63152.00, 3800.00, 12201.00, 27827.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 7 (ts=2398.131250068, wall=17:22:02.439) 7273.00, 3800.00, 1766.00, 128188.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 8 (ts=2398.335443639, wall=17:22:02.642) 1683.00, 3800.00, 0.00, 165317.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	 9 (ts=2399.863670814, wall=17:22:04.174) 6548.00, 3800.00, 330.00, 158033.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+	10 (ts=2400.067467148, wall=17:22:04.376) 41105.00, 3800.00, 13998.00, 180443.00, 6720.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 
+icm40607_acc: last 50 events
+	 1 (ts=3547.248503019, wall=17:41:11.549) -0.67, -0.72, 9.79, 
+	 2 (ts=3547.268568838, wall=17:41:11.569) -0.67, -0.71, 9.79, 
+	 3 (ts=3547.288634457, wall=17:41:11.589) -0.67, -0.72, 9.80, 
+	 4 (ts=3547.308700225, wall=17:41:11.609) -0.67, -0.72, 9.79, 
+	 5 (ts=3547.328766086, wall=17:41:11.630) -0.66, -0.71, 9.79, 
+	 6 (ts=3547.348831707, wall=17:41:11.649) -0.66, -0.72, 9.79, 
+	 7 (ts=3547.368897490, wall=17:41:11.670) -0.67, -0.72, 9.79, 
+	 8 (ts=3547.388963111, wall=17:41:11.690) -0.67, -0.72, 9.79, 
+	 9 (ts=3547.409028887, wall=17:41:11.709) -0.66, -0.72, 9.80, 
+	10 (ts=3547.429094724, wall=17:41:11.729) -0.67, -0.72, 9.80, 
+	11 (ts=3547.449160338, wall=17:41:11.750) -0.67, -0.71, 9.79, 
+	12 (ts=3547.469226182, wall=17:41:11.771) -0.67, -0.72, 9.80, 
+	13 (ts=3547.489291938, wall=17:41:11.790) -0.66, -0.72, 9.80, 
+	14 (ts=3547.509357559, wall=17:41:11.810) -0.66, -0.72, 9.79, 
+	15 (ts=3547.529423450, wall=17:41:11.830) -0.67, -0.72, 9.79, 
+	16 (ts=3547.549489169, wall=17:41:11.851) -0.67, -0.72, 9.79, 
+	17 (ts=3547.569554760, wall=17:41:11.871) -0.67, -0.72, 9.79, 
+	18 (ts=3547.589620513, wall=17:41:11.890) -0.66, -0.72, 9.79, 
+	19 (ts=3547.609686344, wall=17:41:11.911) -0.66, -0.72, 9.79, 
+	20 (ts=3547.629751948, wall=17:41:11.930) -0.66, -0.72, 9.79, 
+	21 (ts=3547.649817686, wall=17:41:11.951) -0.67, -0.73, 9.80, 
+	22 (ts=3547.669883298, wall=17:41:11.971) -0.66, -0.72, 9.79, 
+	23 (ts=3547.689949124, wall=17:41:11.990) -0.67, -0.72, 9.79, 
+	24 (ts=3547.710014919, wall=17:41:12.010) -0.67, -0.72, 9.79, 
+	25 (ts=3547.730080509, wall=17:41:12.031) -0.66, -0.71, 9.79, 
+	26 (ts=3547.750146349, wall=17:41:12.050) -0.67, -0.71, 9.80, 
+	27 (ts=3547.770212125, wall=17:41:12.070) -0.67, -0.72, 9.79, 
+	28 (ts=3547.790277716, wall=17:41:12.090) -0.67, -0.72, 9.80, 
+	29 (ts=3547.810343589, wall=17:41:12.110) -0.67, -0.72, 9.79, 
+	30 (ts=3547.830409375, wall=17:41:12.131) -0.67, -0.72, 9.79, 
+	31 (ts=3547.850475005, wall=17:41:12.151) -0.67, -0.72, 9.80, 
+	32 (ts=3547.870540801, wall=17:41:12.171) -0.67, -0.71, 9.79, 
+	33 (ts=3547.890606687, wall=17:41:12.191) -0.67, -0.72, 9.79, 
+	34 (ts=3547.910672304, wall=17:41:12.211) -0.67, -0.72, 9.79, 
+	35 (ts=3547.930738153, wall=17:41:12.232) -0.67, -0.72, 9.79, 
+	36 (ts=3547.950803904, wall=17:41:12.252) -0.67, -0.72, 9.79, 
+	37 (ts=3547.970869535, wall=17:41:12.273) -0.67, -0.72, 9.79, 
+	38 (ts=3547.990935311, wall=17:41:12.291) -0.67, -0.72, 9.79, 
+	39 (ts=3548.011001167, wall=17:41:12.311) -0.67, -0.71, 9.79, 
+	40 (ts=3548.031066775, wall=17:41:12.333) -0.67, -0.72, 9.80, 
+	41 (ts=3548.051132547, wall=17:41:12.353) -0.67, -0.71, 9.79, 
+	42 (ts=3548.071198374, wall=17:41:12.373) -0.66, -0.72, 9.79, 
+	43 (ts=3548.091263939, wall=17:41:12.392) -0.67, -0.72, 9.79, 
+	44 (ts=3548.111329715, wall=17:41:12.413) -0.66, -0.72, 9.79, 
+	45 (ts=3548.131395552, wall=17:41:12.433) -0.67, -0.72, 9.79, 
+	46 (ts=3548.151461146, wall=17:41:12.452) -0.66, -0.72, 9.79, 
+	47 (ts=3548.171526898, wall=17:41:12.473) -0.67, -0.72, 9.79, 
+	48 (ts=3548.191592505, wall=17:41:12.492) -0.67, -0.71, 9.79, 
+	49 (ts=3548.211658341, wall=17:41:12.512) -0.67, -0.72, 9.78, 
+	50 (ts=3548.231724092, wall=17:41:12.549) -0.67, -0.72, 9.79, 
+Active sensors:
+SIGNIFICANT_MOTION (handle=0x00000011, connections=3)
+DEVICE_ORIENTATION (handle=0x0000001b, connections=1)
+SAR (handle=0x00000048, connections=1)
+STEP_DETECTOR_WAKEUP (handle=0x00000076, connections=1)
+Socket Buffer size = 984 events
+WakeLock Status: not held 
+mSensorDisableNames:
+Mode : NORMAL
+Sensor Privacy: disabled
+6 active connections
+Connection Number: 0 
+	Operating Mode: NORMAL
+	 dszg | WakeLockRefCount 0 | uid 10177 | cache size 0 | max cache size 0
+	 SIGNIFICANT_MOTION 0x00000011 | status: active | pending flush events 0 
+Connection Number: 1 
+	Operating Mode: NORMAL
+	 com.huaqin.sarcontroller.SarControllerService | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 SAR 0x00000048 | status: active | pending flush events 0 
+Connection Number: 2 
+	Operating Mode: NORMAL
+	 com.android.server.DeviceIdleController | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 SIGNIFICANT_MOTION 0x00000011 | status: active | pending flush events 0 
+Connection Number: 3 
+	Operating Mode: NORMAL
+	 hwhe | WakeLockRefCount 0 | uid 10177 | cache size 0 | max cache size 0
+	 SIGNIFICANT_MOTION 0x00000011 | status: active | pending flush events 0 
+Connection Number: 4 
+	Operating Mode: NORMAL
+	 com.miui.server.stepcounter.StepCounterManagerService | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 STEP_DETECTOR_WAKEUP 0x00000076 | status: active | pending flush events 0 
+Connection Number: 5 
+	Operating Mode: NORMAL
+	 com.android.server.wm.WindowOrientationListener | WakeLockRefCount 0 | uid 1000 | cache size 0 | max cache size 0
+	 DEVICE_ORIENTATION 0x0000001b | status: active | pending flush events 0 
+0 direct connections
+controlled apps : 
+	 10078,	 10120,	 10142,	 10147,	 10222,	 10224,	 10225,	 10226,	 10227,	 10228,	 10229,	 10230,	 10231,	 10232,	 10238,	 10244,	 10247,	 10248,	 10249,	 10251,	 10254,	 10255,	 10258,	 10259,	 10292,	 10305,	 10317,	 10320,	 10327,	 10328,	 10333,	 10336,	 10341,	 10346,
+Previous Registrations:
+17:41:12 - 0x00000004 pid=31028 uid=10103 package=rg
+17:41:12 - 0x00000001 pid=31028 uid=10103 package=rg
+17:39:12 + 0x00000004 pid=31028 uid=10103 package=rg samplingPeriod=20000us batchingPeriod=0us
+17:39:12 + 0x00000001 pid=31028 uid=10103 package=rg samplingPeriod=20000us batchingPeriod=0us
+17:00:30 + 0x00000011 pid= 2568 uid=10177 package=dszg samplingPeriod=0us batchingPeriod=0us
+16:55:28 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:55:28 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:55:28 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:55:28 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:55:25 - 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector
+16:55:22 + 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+16:55:22 + 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector samplingPeriod=200000us batchingPeriod=0us
+16:54:31 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:31 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:31 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:31 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:09 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:09 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:09 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:06 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:06 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:54:06 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:06 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:04 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:04 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:01 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:54:01 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:56 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:56 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:50 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:50 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:50 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:50 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:50 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:50 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:47 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:47 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:45 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:45 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:44 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:44 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:40 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:40 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:35 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:35 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:29 - 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector
+16:53:28 - 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+16:53:25 - 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:25 - 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:53:23 + 0x0000000b pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:23 + 0x0000000a pid=21239 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:19 + 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+16:53:18 + 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector samplingPeriod=200000us batchingPeriod=0us
+16:53:08 + 0x0000000b pid=20749 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:53:08 + 0x0000000a pid=20749 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:48 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:48 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:45 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:45 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:45 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:45 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:42 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:42 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:38 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:38 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:32 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:32 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:31 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:31 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:30 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:30 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:30 - 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+16:52:17 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:17 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:11 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:11 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:10 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:10 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:08 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:08 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:07 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:07 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:06 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:06 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:02 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:02 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:52:01 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:52:01 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:56 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:56 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:52 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:52 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:52 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:52 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:51 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:51 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:50 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:50 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:50 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:50 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:08 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:08 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:06 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:06 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:06 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:06 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:02 - 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:02 - 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b
+16:51:02 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:02 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:02 + 0x0000000b pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:51:02 + 0x0000000a pid= 9885 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:50:58 - 0x00000001 pid= 7628 uid= 1000 package=miuix.waterbox.WaterBox
+16:50:47 + 0x00000001 pid= 7628 uid= 1000 package=miuix.waterbox.WaterBox samplingPeriod=66667us batchingPeriod=0us
+16:50:34 + 0x0000000b pid= 7129 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:50:34 + 0x0000000a pid= 7129 uid=10177 package=com.google.ccc.abuse.droidguard.events.b samplingPeriod=20000us batchingPeriod=0us
+16:50:26 + 0x00000011 pid= 2568 uid=10177 package=hwhe samplingPeriod=0us batchingPeriod=0us
+16:50:21 + 0x00000048 pid= 5220 uid= 1000 package=com.huaqin.sarcontroller.SarControllerService samplingPeriod=200000us batchingPeriod=0us
+16:50:18 - 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector
+16:50:15 + 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+16:50:15 + 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector samplingPeriod=200000us batchingPeriod=0us
+16:43:34 - 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector
+16:43:34 - 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+16:43:21 + 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+16:43:21 + 0x01000001 pid= 2484 uid= 1000 package=com.android.keyguard.injector.KeyguardSensorInjector samplingPeriod=200000us batchingPeriod=0us
+16:43:20 - 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener
+16:43:15 + 0x0000001b pid= 1680 uid= 1000 package=com.android.server.wm.WindowOrientationListener samplingPeriod=66667us batchingPeriod=0us
+16:43:12 + 0x00000011 pid= 1680 uid= 1000 package=com.android.server.DeviceIdleController samplingPeriod=0us batchingPeriod=0us
+16:43:01 + 0x00000076 pid= 1680 uid= 1000 package=com.miui.server.stepcounter.StepCounterManagerService samplingPeriod=200000us batchingPeriod=300000000us

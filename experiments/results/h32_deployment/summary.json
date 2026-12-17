@@ -1,0 +1,886 @@
+{
+  "protocol": "reports/protocole_h32_deployment.md",
+  "decision": {
+    "status": "SUPPORTED",
+    "n_devices": 3,
+    "n_sessions": 15,
+    "all_release": true,
+    "all_technical_thresholds_passed": true,
+    "sync_50hz_verified": true,
+    "all_6_classes_labeled": true,
+    "dynamic_motion_verified": false
+  },
+  "devices": {
+    "xiaomi_m2103k19g": {
+      "n_sessions": 5,
+      "device_info": {
+        "manufacturer": "Xiaomi",
+        "model": "M2103K19G",
+        "device": "camellian",
+        "android_version": "13",
+        "api_level": 33,
+        "soc": "MT6833",
+        "board": "camellian",
+        "total_ram_bytes": 3781206016,
+        "available_ram_bytes": 1499488256,
+        "model_sha256": "280b1fe53c6e4af58889b2d8b996b960058960e93d496cc4dd1e3626ceb987f6",
+        "model_bytes": 27264,
+        "cpu_abis": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "armeabi"
+        ],
+        "build_mode": "release",
+        "battery_pct": 33.0,
+        "is_charging": true,
+        "battery_plugged_type": 2,
+        "battery_temp_c": 30.7
+      },
+      "sensor_hardware": {
+        "accelerometer": {
+          "name": "icm40607_acc",
+          "vendor": "ICM",
+          "version": 1,
+          "min_delay_us": 5000,
+          "max_delay_us": 80000,
+          "max_supported_hz": 200.0,
+          "max_range": 78.45360565185547,
+          "resolution": 0.0012000000569969416,
+          "power_ma": 0.0010000000474974513,
+          "is_wakeup": false
+        },
+        "gyroscope": {
+          "name": "icm40607_gyro",
+          "vendor": "ICM",
+          "version": 1,
+          "min_delay_us": 5000,
+          "max_delay_us": 80000,
+          "max_supported_hz": 200.0,
+          "max_range": 34.90629959106445,
+          "resolution": 0.0010999999940395355,
+          "power_ma": 0.0010000000474974513,
+          "is_wakeup": false
+        }
+      },
+      "inference_mean_ms": {
+        "mean": 0.41193519999999995,
+        "std": 0.002360675157661274,
+        "min": 0.40858800000000023,
+        "max": 0.414492
+      },
+      "inference_p95_ms": {
+        "mean": 0.47219999999999995,
+        "std": 0.0027748873851023243,
+        "min": 0.47,
+        "max": 0.477
+      },
+      "inference_p99_ms": {
+        "mean": 0.503,
+        "std": 0.010511898020814328,
+        "min": 0.487,
+        "max": 0.513
+      },
+      "preprocessing_mean_ms": {
+        "mean": 0.05706279999999986,
+        "std": 0.001113124970522211,
+        "min": 0.05590399999999984,
+        "max": 0.058695999999999915
+      },
+      "quantization_mean_ms": {
+        "mean": 0.23863439999999975,
+        "std": 0.011530361607512586,
+        "min": 0.2298499999999998,
+        "max": 0.2581719999999998
+      },
+      "window_processing_p95_ms": {
+        "mean": 0.8026,
+        "std": 0.015436968614336143,
+        "min": 0.785,
+        "max": 0.825
+      },
+      "total_display_p95_ms": {
+        "mean": 12.4768,
+        "std": 0.254583385160933,
+        "min": 12.164,
+        "max": 12.735
+      },
+      "pss_max_mib": {
+        "mean": 117.366015625,
+        "std": 3.9570831506306057,
+        "min": 112.0029296875,
+        "max": 122.140625
+      },
+      "rss_max_mib": {
+        "mean": 216.39375,
+        "std": 4.142199545849611,
+        "min": 210.703125,
+        "max": 221.19921875
+      },
+      "all_sessions_passed": true
+    },
+    "oppo_cph2307": {
+      "n_sessions": 5,
+      "device_info": {
+        "manufacturer": "OPPO",
+        "model": "CPH2307",
+        "device": "OP52D5L1",
+        "android_version": "15",
+        "api_level": 35,
+        "soc": "SM8350",
+        "board": "lahaina",
+        "total_ram_bytes": 7624728576,
+        "available_ram_bytes": 3037614080,
+        "model_sha256": "280b1fe53c6e4af58889b2d8b996b960058960e93d496cc4dd1e3626ceb987f6",
+        "model_bytes": 27264,
+        "cpu_abis": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "armeabi"
+        ],
+        "build_mode": "release",
+        "battery_pct": 22.0,
+        "is_charging": true,
+        "battery_plugged_type": 2,
+        "battery_temp_c": 32.3
+      },
+      "sensor_hardware": {
+        "accelerometer": {
+          "name": "bmi26x Accelerometer Non-wakeup",
+          "vendor": "BOSCH",
+          "version": 65799,
+          "min_delay_us": 5000,
+          "max_delay_us": 1000000,
+          "max_supported_hz": 200.0,
+          "max_range": 156.90640258789062,
+          "resolution": 0.004785645287483931,
+          "power_ma": 0.18000000715255737,
+          "is_wakeup": false
+        },
+        "gyroscope": {
+          "name": "bmi26x Gyroscope Non-wakeup",
+          "vendor": "BOSCH",
+          "version": 65799,
+          "min_delay_us": 5000,
+          "max_delay_us": 1000000,
+          "max_supported_hz": 200.0,
+          "max_range": 34.905555725097656,
+          "resolution": 0.0010652330238372087,
+          "power_ma": 0.8999999761581421,
+          "is_wakeup": false
+        }
+      },
+      "inference_mean_ms": {
+        "mean": 0.3008324,
+        "std": 0.007670053506984095,
+        "min": 0.291624,
+        "max": 0.3119399999999997
+      },
+      "inference_p95_ms": {
+        "mean": 0.4638,
+        "std": 0.03133209217399949,
+        "min": 0.435,
+        "max": 0.508
+      },
+      "inference_p99_ms": {
+        "mean": 0.7978,
+        "std": 0.177837566335125,
+        "min": 0.58,
+        "max": 0.96
+      },
+      "preprocessing_mean_ms": {
+        "mean": 0.04041680000000002,
+        "std": 0.0014875635112491321,
+        "min": 0.03804600000000007,
+        "max": 0.04179399999999994
+      },
+      "quantization_mean_ms": {
+        "mean": 0.15992199999999995,
+        "std": 0.0036108467151071224,
+        "min": 0.1546339999999999,
+        "max": 0.16366599999999992
+      },
+      "window_processing_p95_ms": {
+        "mean": 0.7702000000000001,
+        "std": 0.03749266594948941,
+        "min": 0.718,
+        "max": 0.807
+      },
+      "total_display_p95_ms": {
+        "mean": 19.153000000000002,
+        "std": 0.28745260478903345,
+        "min": 18.772,
+        "max": 19.561
+      },
+      "pss_max_mib": {
+        "mean": 132.02734375,
+        "std": 2.520168489999639,
+        "min": 127.5302734375,
+        "max": 133.40625
+      },
+      "rss_max_mib": {
+        "mean": 164.4171875,
+        "std": 1.8599112114172194,
+        "min": 161.16796875,
+        "max": 165.74609375
+      },
+      "all_sessions_passed": true
+    },
+    "xiaomi_23090ra98g": {
+      "n_sessions": 5,
+      "device_info": {
+        "manufacturer": "Xiaomi",
+        "model": "23090RA98G",
+        "device": "zircon",
+        "android_version": "16",
+        "api_level": 36,
+        "soc": "MT6886",
+        "board": "zircon",
+        "total_ram_bytes": 11938983936,
+        "available_ram_bytes": 6601543680,
+        "model_sha256": "280b1fe53c6e4af58889b2d8b996b960058960e93d496cc4dd1e3626ceb987f6",
+        "model_bytes": 27264,
+        "cpu_abis": [
+          "arm64-v8a",
+          "armeabi-v7a",
+          "armeabi"
+        ],
+        "build_mode": "release",
+        "battery_pct": 88.0,
+        "is_charging": true,
+        "battery_plugged_type": 1,
+        "battery_temp_c": 30.0
+      },
+      "sensor_hardware": {
+        "accelerometer": {
+          "name": "lsm6dsoq_acc",
+          "vendor": "st",
+          "version": 1,
+          "min_delay_us": 5000,
+          "max_delay_us": 80000,
+          "max_supported_hz": 200.0,
+          "max_range": 78.45360565185547,
+          "resolution": 0.0012000000569969416,
+          "power_ma": 0.0010000000474974513,
+          "is_wakeup": false
+        },
+        "gyroscope": {
+          "name": "lsm6dsoq_gyro",
+          "vendor": "st",
+          "version": 1,
+          "min_delay_us": 5000,
+          "max_delay_us": 80000,
+          "max_supported_hz": 200.0,
+          "max_range": 34.90629959106445,
+          "resolution": 0.0010999999940395355,
+          "power_ma": 0.0010000000474974513,
+          "is_wakeup": false
+        }
+      },
+      "inference_mean_ms": {
+        "mean": 0.2301688000000001,
+        "std": 0.0063231420354124945,
+        "min": 0.22090800000000008,
+        "max": 0.23615800000000026
+      },
+      "inference_p95_ms": {
+        "mean": 0.2866,
+        "std": 0.007602631123499273,
+        "min": 0.276,
+        "max": 0.294
+      },
+      "inference_p99_ms": {
+        "mean": 0.3164,
+        "std": 0.004393176527297763,
+        "min": 0.312,
+        "max": 0.322
+      },
+      "preprocessing_mean_ms": {
+        "mean": 0.02825799999999997,
+        "std": 0.0013492790667612201,
+        "min": 0.026171999999999956,
+        "max": 0.029521999999999972
+      },
+      "quantization_mean_ms": {
+        "mean": 0.1284016000000002,
+        "std": 0.0033435150366044252,
+        "min": 0.12305200000000024,
+        "max": 0.13130200000000017
+      },
+      "window_processing_p95_ms": {
+        "mean": 0.487,
+        "std": 0.0028284271247461927,
+        "min": 0.483,
+        "max": 0.489
+      },
+      "total_display_p95_ms": {
+        "mean": 10.0716,
+        "std": 0.2395971619197524,
+        "min": 9.753,
+        "max": 10.393
+      },
+      "pss_max_mib": {
+        "mean": 154.0169921875,
+        "std": 2.0989393689329825,
+        "min": 152.294921875,
+        "max": 157.626953125
+      },
+      "rss_max_mib": {
+        "mean": 280.6546875,
+        "std": 1.6196732292746294,
+        "min": 279.328125,
+        "max": 283.4375
+      },
+      "all_sessions_passed": true
+    }
+  },
+  "phase_a": {
+    "xiaomi_m2103k19g": {
+      "n_windows": 60,
+      "sensor_sync": {
+        "acc_hz_mean": 49.83619201439962,
+        "gyro_hz_mean": 49.83620542118621,
+        "acc_dt_mean_ms": 20.065738564275957,
+        "gyro_dt_mean_ms": 20.06573316625112,
+        "sync_skew_mean_ms": 0.04217823290453939,
+        "sync_skew_p95_ms": 0.032,
+        "sync_skew_max_ms": 20.098,
+        "accepted_ticks": 5908,
+        "rejected_ticks": 18,
+        "max_allowed_skew_ms": 40.0
+      },
+      "signal_collection_ms": {
+        "n": 60,
+        "mean": 1534.3383999999999,
+        "median": 1280.379,
+        "std": 511.89474317971235,
+        "p95": 2557.021,
+        "p99": 2559.513,
+        "min": 1278.574,
+        "max": 2559.513
+      },
+      "window_processing_ms": {
+        "n": 60,
+        "mean": 2.9974833333333333,
+        "median": 2.8615000000000004,
+        "std": 1.4487028153403794,
+        "p95": 3.137,
+        "p99": 13.671,
+        "min": 0.484,
+        "max": 13.671
+      },
+      "total_display_latency_ms": {
+        "n": 60,
+        "mean": 34.74238333333333,
+        "median": 35.8125,
+        "std": 9.984266429673267,
+        "p95": 48.956,
+        "p99": 52.959,
+        "min": 11.024,
+        "max": 52.959
+      },
+      "live_accuracy": 0.16666666666666666,
+      "live_macro_f1": 0.047619047619047616,
+      "per_class_support": {
+        "WALKING": 10,
+        "WALKING_UPSTAIRS": 10,
+        "WALKING_DOWNSTAIRS": 10,
+        "SITTING": 10,
+        "STANDING": 10,
+        "LAYING": 10
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "raw_channel_means": [
+        -0.06792230997871258,
+        -0.07321648152746758,
+        0.9986947789569197,
+        8.951834994756306e-08,
+        -0.00013562011645262828,
+        0.00011782389259072564
+      ],
+      "raw_channel_stds": [
+        0.0005043270139685019,
+        0.0005537349888243646,
+        0.00045863459032001924,
+        0.0007783284194932044,
+        0.00090007318119822,
+        0.0007748871033016859
+      ],
+      "is_physically_stationary": true
+    },
+    "oppo_cph2307": {
+      "n_windows": 60,
+      "sensor_sync": {
+        "acc_hz_mean": 50.19141634918466,
+        "gyro_hz_mean": 50.19141646385962,
+        "acc_dt_mean_ms": 19.923725464189747,
+        "gyro_dt_mean_ms": 19.92372541866897,
+        "sync_skew_mean_ms": 0.11869402110197445,
+        "sync_skew_p95_ms": 0.012,
+        "sync_skew_max_ms": 39.835,
+        "accepted_ticks": 5971,
+        "rejected_ticks": 14,
+        "max_allowed_skew_ms": 40.0
+      },
+      "signal_collection_ms": {
+        "n": 60,
+        "mean": 1534.236466666667,
+        "median": 1280.2155,
+        "std": 511.86697203613323,
+        "p95": 2552.802,
+        "p99": 2556.594,
+        "min": 1277.756,
+        "max": 2556.594
+      },
+      "window_processing_ms": {
+        "n": 60,
+        "mean": 3.4613666666666663,
+        "median": 3.113,
+        "std": 3.2005938748008043,
+        "p95": 3.582,
+        "p99": 27.527,
+        "min": 1.045,
+        "max": 27.527
+      },
+      "total_display_latency_ms": {
+        "n": 60,
+        "mean": 28.863333333333326,
+        "median": 28.8485,
+        "std": 6.076039169450816,
+        "p95": 37.782,
+        "p99": 42.342,
+        "min": 16.667,
+        "max": 42.342
+      },
+      "live_accuracy": 0.16666666666666666,
+      "live_macro_f1": 0.047619047619047616,
+      "per_class_support": {
+        "WALKING": 10,
+        "WALKING_UPSTAIRS": 10,
+        "WALKING_DOWNSTAIRS": 10,
+        "SITTING": 10,
+        "STANDING": 10,
+        "LAYING": 10
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ]
+      ],
+      "raw_channel_means": [
+        -0.04841220621481965,
+        -0.060048972671010045,
+        0.9991833225114937,
+        -5.423256318787632e-05,
+        2.7567055231732713e-05,
+        1.543061708844107e-05
+      ],
+      "raw_channel_stds": [
+        0.0009614748622254767,
+        0.000802819616556911,
+        0.0008283569213097998,
+        0.0006371189168044276,
+        0.0007026903771875308,
+        0.0006278567464748196
+      ],
+      "is_physically_stationary": true
+    },
+    "xiaomi_23090ra98g": {
+      "n_windows": 55,
+      "sensor_sync": {
+        "acc_hz_mean": 51.91024247768688,
+        "gyro_hz_mean": 51.87692451266873,
+        "acc_dt_mean_ms": 19.264020976782,
+        "gyro_dt_mean_ms": 19.27639329806054,
+        "sync_skew_mean_ms": 0.07749974632166906,
+        "sync_skew_p95_ms": 0.019,
+        "sync_skew_max_ms": 76.965,
+        "accepted_ticks": 5911,
+        "rejected_ticks": 20,
+        "max_allowed_skew_ms": 40.0
+      },
+      "signal_collection_ms": {
+        "n": 55,
+        "mean": 1628.0660545454546,
+        "median": 1280.256,
+        "std": 572.0781732521325,
+        "p95": 2560.413,
+        "p99": 2572.186,
+        "min": 1278.806,
+        "max": 2572.186
+      },
+      "window_processing_ms": {
+        "n": 55,
+        "mean": 2.888672727272727,
+        "median": 2.838,
+        "std": 0.7684422447404121,
+        "p95": 2.998,
+        "p99": 7.872,
+        "min": 0.871,
+        "max": 7.872
+      },
+      "total_display_latency_ms": {
+        "n": 55,
+        "mean": 24.243036363636364,
+        "median": 23.917,
+        "std": 3.4905302365094233,
+        "p95": 31.177,
+        "p99": 33.29,
+        "min": 14.975,
+        "max": 33.29
+      },
+      "live_accuracy": 0.14545454545454545,
+      "live_macro_f1": 0.042328042328042326,
+      "per_class_support": {
+        "WALKING": 9,
+        "WALKING_UPSTAIRS": 10,
+        "WALKING_DOWNSTAIRS": 10,
+        "SITTING": 9,
+        "STANDING": 9,
+        "LAYING": 8
+      },
+      "confusion_matrix": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          10
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          9
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      ],
+      "raw_channel_means": [
+        -0.04633826512344042,
+        -0.05484748929635796,
+        0.9909442792786612,
+        9.785156196978112e-06,
+        3.2226562325377017e-06,
+        -3.255859357357787e-05
+      ],
+      "raw_channel_stds": [
+        0.0005909881750658221,
+        0.0007687273769771361,
+        0.000556892914089206,
+        0.0003432627248454989,
+        0.0006127862142718631,
+        0.00034907697084502344
+      ],
+      "is_physically_stationary": true
+    }
+  },
+  "sessions": [
+    {
+      "device_tag": "xiaomi_m2103k19g",
+      "session_number": 1,
+      "build_mode": "release",
+      "inference_mean_ms": 0.4105400000000002,
+      "inference_p95_ms": 0.472,
+      "window_processing_p95_ms": 0.808,
+      "total_display_p95_ms": 12.735,
+      "max_sampled_pss_mib": 112.0029296875,
+      "max_sampled_rss_mib": 210.703125,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_m2103k19g",
+      "session_number": 2,
+      "build_mode": "release",
+      "inference_mean_ms": 0.414492,
+      "inference_p95_ms": 0.471,
+      "window_processing_p95_ms": 0.825,
+      "total_display_p95_ms": 12.711,
+      "max_sampled_pss_mib": 120.1279296875,
+      "max_sampled_rss_mib": 219.3828125,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_m2103k19g",
+      "session_number": 3,
+      "build_mode": "release",
+      "inference_mean_ms": 0.40858800000000023,
+      "inference_p95_ms": 0.477,
+      "window_processing_p95_ms": 0.792,
+      "total_display_p95_ms": 12.164,
+      "max_sampled_pss_mib": 122.140625,
+      "max_sampled_rss_mib": 221.19921875,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_m2103k19g",
+      "session_number": 4,
+      "build_mode": "release",
+      "inference_mean_ms": 0.41269999999999946,
+      "inference_p95_ms": 0.471,
+      "window_processing_p95_ms": 0.785,
+      "total_display_p95_ms": 12.278,
+      "max_sampled_pss_mib": 117.015625,
+      "max_sampled_rss_mib": 216.34375,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_m2103k19g",
+      "session_number": 5,
+      "build_mode": "release",
+      "inference_mean_ms": 0.41335599999999967,
+      "inference_p95_ms": 0.47,
+      "window_processing_p95_ms": 0.803,
+      "total_display_p95_ms": 12.496,
+      "max_sampled_pss_mib": 115.54296875,
+      "max_sampled_rss_mib": 214.33984375,
+      "session_passed": true
+    },
+    {
+      "device_tag": "oppo_cph2307",
+      "session_number": 1,
+      "build_mode": "release",
+      "inference_mean_ms": 0.3119399999999997,
+      "inference_p95_ms": 0.508,
+      "window_processing_p95_ms": 0.797,
+      "total_display_p95_ms": 18.772,
+      "max_sampled_pss_mib": 127.5302734375,
+      "max_sampled_rss_mib": 161.16796875,
+      "session_passed": true
+    },
+    {
+      "device_tag": "oppo_cph2307",
+      "session_number": 2,
+      "build_mode": "release",
+      "inference_mean_ms": 0.291624,
+      "inference_p95_ms": 0.435,
+      "window_processing_p95_ms": 0.718,
+      "total_display_p95_ms": 19.252,
+      "max_sampled_pss_mib": 132.912109375,
+      "max_sampled_rss_mib": 164.8203125,
+      "session_passed": true
+    },
+    {
+      "device_tag": "oppo_cph2307",
+      "session_number": 3,
+      "build_mode": "release",
+      "inference_mean_ms": 0.298376,
+      "inference_p95_ms": 0.449,
+      "window_processing_p95_ms": 0.784,
+      "total_display_p95_ms": 19.114,
+      "max_sampled_pss_mib": 133.40625,
+      "max_sampled_rss_mib": 164.859375,
+      "session_passed": true
+    },
+    {
+      "device_tag": "oppo_cph2307",
+      "session_number": 4,
+      "build_mode": "release",
+      "inference_mean_ms": 0.2978739999999999,
+      "inference_p95_ms": 0.442,
+      "window_processing_p95_ms": 0.745,
+      "total_display_p95_ms": 19.561,
+      "max_sampled_pss_mib": 133.18359375,
+      "max_sampled_rss_mib": 165.4921875,
+      "session_passed": true
+    },
+    {
+      "device_tag": "oppo_cph2307",
+      "session_number": 5,
+      "build_mode": "release",
+      "inference_mean_ms": 0.30434800000000023,
+      "inference_p95_ms": 0.485,
+      "window_processing_p95_ms": 0.807,
+      "total_display_p95_ms": 19.066,
+      "max_sampled_pss_mib": 133.1044921875,
+      "max_sampled_rss_mib": 165.74609375,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_23090ra98g",
+      "session_number": 1,
+      "build_mode": "release",
+      "inference_mean_ms": 0.22090800000000008,
+      "inference_p95_ms": 0.282,
+      "window_processing_p95_ms": 0.485,
+      "total_display_p95_ms": 10.393,
+      "max_sampled_pss_mib": 152.9619140625,
+      "max_sampled_rss_mib": 280.06640625,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_23090ra98g",
+      "session_number": 2,
+      "build_mode": "release",
+      "inference_mean_ms": 0.22685000000000002,
+      "inference_p95_ms": 0.293,
+      "window_processing_p95_ms": 0.489,
+      "total_display_p95_ms": 10.047,
+      "max_sampled_pss_mib": 153.8876953125,
+      "max_sampled_rss_mib": 279.85546875,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_23090ra98g",
+      "session_number": 3,
+      "build_mode": "release",
+      "inference_mean_ms": 0.23513200000000006,
+      "inference_p95_ms": 0.294,
+      "window_processing_p95_ms": 0.489,
+      "total_display_p95_ms": 10.192,
+      "max_sampled_pss_mib": 152.294921875,
+      "max_sampled_rss_mib": 279.328125,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_23090ra98g",
+      "session_number": 4,
+      "build_mode": "release",
+      "inference_mean_ms": 0.23615800000000026,
+      "inference_p95_ms": 0.276,
+      "window_processing_p95_ms": 0.489,
+      "total_display_p95_ms": 9.973,
+      "max_sampled_pss_mib": 157.626953125,
+      "max_sampled_rss_mib": 283.4375,
+      "session_passed": true
+    },
+    {
+      "device_tag": "xiaomi_23090ra98g",
+      "session_number": 5,
+      "build_mode": "release",
+      "inference_mean_ms": 0.23179599999999992,
+      "inference_p95_ms": 0.288,
+      "window_processing_p95_ms": 0.483,
+      "total_display_p95_ms": 9.753,
+      "max_sampled_pss_mib": 153.3134765625,
+      "max_sampled_rss_mib": 280.5859375,
+      "session_passed": true
+    }
+  ]
+}

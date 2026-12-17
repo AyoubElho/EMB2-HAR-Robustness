@@ -1,0 +1,54 @@
+{
+  "data_root": "../UCI HAR Dataset",
+  "dataset_digest": "bac347d42a386755ed38b8a4087e6e43e79e0fedf68e72388a76054694ed2769",
+  "protocol_path": "reports/protocole_h31_equivalence_20261210.md",
+  "protocol_sha256": "64f62bde661072b38ac2d8968aa20d4e63a2fa38d985069ddee5f0c074dfdc15",
+  "seeds": [
+    44,
+    55,
+    66
+  ],
+  "regimes": [
+    "none",
+    "rotation"
+  ],
+  "angles": [
+    0,
+    90
+  ],
+  "subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+  ],
+  "epochs": 5,
+  "batch_size": 128,
+  "delta": 0.01
+}

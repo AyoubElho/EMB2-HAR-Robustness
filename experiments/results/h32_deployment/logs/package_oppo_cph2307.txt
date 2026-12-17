@@ -1,0 +1,209 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        140bc48 org.enset.emb2.emb2_har/.MainActivity filter 99e4ae1
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        e3ca006 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter 53b41d
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        e3ca006 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter 33626c7
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        e3ca006 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter 2c954f4
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        e3ca006 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter ff2b692
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (8b0ccae):
+    sourcePackage=org.enset.emb2.emb2_har
+    uid=10313 gids=[] type=0 prot=signature
+    perm=PermissionInfo{e385a4f org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  org.enset.emb2.emb2_har/androidx.startup.InitializationProvider:
+    Provider{19cb5dc org.enset.emb2.emb2_har/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [org.enset.emb2.emb2_har.androidx-startup]:
+    Provider{19cb5dc org.enset.emb2.emb2_har/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{34aa6e5 org.enset.emb2.emb2_har}
+
+Key Set Manager:
+  [org.enset.emb2.emb2_har]
+      Signing KeySets: 719
+
+Packages:
+  Package [org.enset.emb2.emb2_har] (4801cde):
+    appId=10313
+    pkg=Package{fc105ba org.enset.emb2.emb2_har}
+    codePath=/data/app/~~5Tmhaf8FzSHzWIuhsz8FjQ==/org.enset.emb2.emb2_har-DJxbshCgaLdKsJY1oHS5MA==
+    resourcePath=/data/app/~~5Tmhaf8FzSHzWIuhsz8FjQ==/org.enset.emb2.emb2_har-DJxbshCgaLdKsJY1oHS5MA==
+    legacyNativeLibraryDir=/data/app/~~5Tmhaf8FzSHzWIuhsz8FjQ==/org.enset.emb2.emb2_har-DJxbshCgaLdKsJY1oHS5MA==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=26 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.1.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    queriesIntents=[Intent { act=android.intent.action.PROCESS_TEXT dat=content://*/... typ=text/plain }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesOptionalNativeLibraries:
+      libOpenCL.so
+      libOpenCL-car.so
+      libOpenCL-pixel.so
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+      libOpenCL.so
+    timeStamp=2026-12-17 17:09:18
+    lastUpdateTime=2026-12-17 17:09:20
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{cca4c6b version:2, signatures:[cf2ab8f9], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.READ_PHONE_STATE
+      org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.WRITE_EXTERNAL_STORAGE
+    install permissions:
+      org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=597311 deDataInode=902371 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 ofs=0 pdm=false instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/org.enset.emb2.emb2_har
+      firstInstallTime=2026-12-17 17:09:20
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-xtTj.frro
+        /data/resource-cache/com.android.systemui-accent-jMiQ.frro
+        /data/resource-cache/com.android.systemui-dynamic-UQ3V.frro
+      legacy overlay paths:
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.ea.gp.fifamobile:
+      org.enset.emb2.emb2_har
+    com.kiloo.subwaysurf:
+      org.enset.emb2.emb2_har
+    com.jmg.the.buddy.battles:
+      org.enset.emb2.emb2_har
+    com.gamovation.chessclubpilot:
+      org.enset.emb2.emb2_har
+    com.oplus.games:
+      org.enset.emb2.emb2_har
+    com.unept.leveldevil:
+      org.enset.emb2.emb2_har
+    com.heytap.music:
+      org.enset.emb2.emb2_har
+    com.LinkedSquad.SchoolBoyRunaway:
+      org.enset.emb2.emb2_har
+    com.JindoBlu.TwoPlayerGamesChallenge:
+      org.enset.emb2.emb2_har
+    com.android.settings.intelligence:
+      org.enset.emb2.emb2_har
+    com.android.systemui:
+      org.enset.emb2.emb2_har
+    com.duolingo:
+      org.enset.emb2.emb2_har
+    com.oppo.quicksearchbox:
+      org.enset.emb2.emb2_har
+    com.google.android.as.oss:
+      org.enset.emb2.emb2_har
+    com.coloros.onekeylockscreen:
+      org.enset.emb2.emb2_har
+    com.facebook.katana:
+      org.enset.emb2.emb2_har
+    com.whatsapp:
+      org.enset.emb2.emb2_har
+    com.whatsapp.w4b:
+      org.enset.emb2.emb2_har
+    pdf.pdfreader.viewer.editor.free:
+      org.enset.emb2.emb2_har
+    com.zhiliaoapp.musically:
+      org.enset.emb2.emb2_har
+    ma.neoxia.macnss:
+      org.enset.emb2.emb2_har
+    org.enset.emb2.emb2_har:
+      com.google.android.googlequicksearchbox
+      com.google.android.apps.translate
+      com.openai.chatgpt
+    com.facebook.orca:
+      org.enset.emb2.emb2_har
+    com.instagram.android:
+      org.enset.emb2.emb2_har
+    ver3.ycntivi.off:
+      org.enset.emb2.emb2_har
+    com.xiaomi.midrop:
+      org.enset.emb2.emb2_har
+    com.yatechnologies.yassir_rider:
+      org.enset.emb2.emb2_har
+    com.openai.chatgpt:
+      org.enset.emb2.emb2_har
+    com.google.android.play.games:
+      org.enset.emb2.emb2_har
+    com.an1.store:
+      org.enset.emb2.emb2_har
+    com.block.juggle:
+      org.enset.emb2.emb2_har
+    com.dts.freefireth:
+      org.enset.emb2.emb2_har
+  queryable via interaction:
+    User 0:
+      [oplus,com.oplus.subsys,com.android.inputdevices,com.oplus.sau,com.oplus.powermonitor,com.qualcomm.qti.xrvd.service,com.oplus.owkservice,com.android.server.telecom,com.oplus.wifibackuprestore,com.oplus.logkit,com.android.DeviceAsWebcam,com.android.dynsystem,com.oplus.bttestmode,com.oplus.atlas,com.oplus.crashbox,com.heytap.mcs,com.wapi.wapicertmanage,com.oplus.trafficmonitor,com.oplus.audio.effectcenter,com.oplus.athena,com.oplus.sauhelper,com.oplus.olc,com.android.providers.settings,com.android.settings,com.oplus.appbooster,com.oplus.safecenter,com.oplus.qualityprotect,com.oplus.lfeh,com.android.localtransport,com.android.location.fused,com.oplus.battery,com.oplus.notificationmanager,com.oplus.healthservice,vendor.qti.qesdk.sysservice,com.oplus.nas,com.android.keychain,android,com.oplus.appplatform,com.oplus.mediaturbo,com.oplus.engineermode,com.oplus.stdid,com.oplus.postmanservice,com.oplus.wirelesssettings,com.oplus.engineernetwork,com.oplus.customize.coreapp,com.oplus.exsystemservice,com.oplus.securitypermission,com.oplus.onetrace]:
+        org.enset.emb2.emb2_har
+      com.google.android.inputmethod.latin:
+        org.enset.emb2.emb2_har
+      com.google.android.providers.media.module:
+        org.enset.emb2.emb2_har
+  queryable via uses-library:
+
+Dexopt state:
+  [org.enset.emb2.emb2_har]
+    path: /data/app/~~5Tmhaf8FzSHzWIuhsz8FjQ==/org.enset.emb2.emb2_har-DJxbshCgaLdKsJY1oHS5MA==/base.apk
+      arm64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~5Tmhaf8FzSHzWIuhsz8FjQ==/org.enset.emb2.emb2_har-DJxbshCgaLdKsJY1oHS5MA==/oat/arm64/base.odex]
+
+Compiler stats:
+  [org.enset.emb2.emb2_har]
+     base.apk - 259

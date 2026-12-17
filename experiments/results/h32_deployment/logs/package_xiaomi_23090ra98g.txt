@@ -1,0 +1,274 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        52ce502 org.enset.emb2.emb2_har/.MainActivity filter 3704e13
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        44d3850 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter 607b86f
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        44d3850 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter 9e98a49
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        44d3850 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter e084f4e
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        44d3850 org.enset.emb2.emb2_har/androidx.profileinstaller.ProfileInstallReceiver filter 55897c
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (3546a52):
+    sourcePackage=org.enset.emb2.emb2_har
+    uid=10355 gids=[] type=0 prot=signature
+    perm=PermissionInfo{c27123 org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  org.enset.emb2.emb2_har/androidx.startup.InitializationProvider:
+    Provider{5550620 org.enset.emb2.emb2_har/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [org.enset.emb2.emb2_har.androidx-startup]:
+    Provider{5550620 org.enset.emb2.emb2_har/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{9d18bd9 org.enset.emb2.emb2_har}
+
+Key Set Manager:
+  [org.enset.emb2.emb2_har]
+      Signing KeySets: 409
+
+Packages:
+  Package [org.enset.emb2.emb2_har] (bad1246):
+    appId=10355
+    pkg=Package{9aad99e org.enset.emb2.emb2_har}
+    codePath=/data/app/~~6LHLOn75dHwyOcBkY4_rxw==/org.enset.emb2.emb2_har-EGYWpD9vghuqGyj6RRXbWg==
+    resourcePath=/data/app/~~6LHLOn75dHwyOcBkY4_rxw==/org.enset.emb2.emb2_har-EGYWpD9vghuqGyj6RRXbWg==
+    legacyNativeLibraryDir=/data/app/~~6LHLOn75dHwyOcBkY4_rxw==/org.enset.emb2.emb2_har-EGYWpD9vghuqGyj6RRXbWg==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=26 targetSdk=36
+    minExtensionVersions=[]
+    versionName=0.1.0
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=false
+    isMiuiPreinstall=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    queriesIntents=[Intent { act=android.intent.action.PROCESS_TEXT dat=content://*/... typ=text/plain }]
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    usesOptionalLibraries:
+      androidx.window.extensions
+      androidx.window.sidecar
+    usesOptionalNativeLibraries:
+      libOpenCL.so
+      libOpenCL-car.so
+      libOpenCL-pixel.so
+    usesLibraryFiles:
+      /system_ext/framework/androidx.window.extensions.jar
+      /system_ext/framework/androidx.window.sidecar.jar
+      libOpenCL.so
+    timeStamp=2026-12-17 17:09:29
+    lastUpdateTime=2026-12-17 17:09:33
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{a40fc7f version:2, signatures:[cf2ab8f9], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.READ_PHONE_STATE
+      org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+      android.permission.WRITE_EXTERNAL_STORAGE
+    install permissions:
+      org.enset.emb2.emb2_har.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=662696 deDataInode=493611 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/org.enset.emb2.emb2_har
+      firstInstallTime=2026-11-23 22:07:24
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/GestureLineOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-RqNs.frro
+        /data/resource-cache/com.android.systemui-accent-MkY7.frro
+        /data/resource-cache/com.android.systemui-dynamic-YH8d.frro
+      legacy overlay paths:
+        /product/overlay/GestureLineOverlay.apk
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+    User 999: ceDataInode=0 deDataInode=0 installed=false hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=null
+      firstInstallTime=1970-01-01 00:00:00
+      uninstallReason=0
+      runtime permissions:
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_UPGRADE_EXEMPT]
+        android.permission.READ_PHONE_STATE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_UPGRADE_EXEMPT]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    [com.xiaomi.mi_connect_service,com.android.location.fused,com.android.providers.settings,com.android.systemui,com.miui.face,com.miui.audiomonitor,com.miui.securitycore,com.bsp.catchlog,com.android.server.telecom,com.miui.misightservice,miui.systemui.plugin,com.mediatek.atci.service,com.android.DeviceAsWebcam,com.miui.qr,com.miui.screenrecorder,com.xiaomi.aiasst.vision,com.novatek.novavis,com.android.settings,com.android.localtransport,com.mediatek.location.lppe.main,android,com.xiaomi.misettings,com.mediatek,com.miui.securitycenter,com.miui.notification,com.xiaomi.joyose,com.xiaomi.mtb,com.miui.cotaservice,com.xiaomi.trustservice,com.android.dynsystem,com.android.keychain,com.miui.bugreport,com.xiaomi.mirror,com.xiaomi.touchservice,com.mediatek.voicecommand,com.android.inputdevices,com.xiaomi.barrage,com.miui.touchassistant,com.miui.aod,com.miui.powerkeeper,com.miui.cit,com.android.provision]:
+      org.enset.emb2.emb2_har
+    com.android.thememanager:
+      org.enset.emb2.emb2_har
+    ver3.ycntivi.off:
+      org.enset.emb2.emb2_har
+    uk.co.yakuto.PingPongKing:
+      org.enset.emb2.emb2_har
+    com.sybogames.subway.surfers.game:
+      org.enset.emb2.emb2_har
+    com.xiaomi.aicr:
+      org.enset.emb2.emb2_har
+    com.miui.player:
+      org.enset.emb2.emb2_har
+    com.miui.gallery:
+      org.enset.emb2.emb2_har
+    com.android.settings.intelligence:
+      org.enset.emb2.emb2_har
+    com.miui.euicc:
+      org.enset.emb2.emb2_har
+    com.mi.globalminusscreen:
+      org.enset.emb2.emb2_har
+    com.mi.globalbrowser:
+      org.enset.emb2.emb2_har
+    com.google.android.as.oss:
+      org.enset.emb2.emb2_har
+    com.miui.global.packageinstaller:
+      org.enset.emb2.emb2_har
+    [app id 10198 not installed]:
+      org.enset.emb2.emb2_har
+    com.xiaomi.account:
+      org.enset.emb2.emb2_har
+    com.miui.videoplayer:
+      org.enset.emb2.emb2_har
+    com.xiaomi.simactivate.service:
+      org.enset.emb2.emb2_har
+    [app id 10223 not installed]:
+      org.enset.emb2.emb2_har
+    [app id 10231 not installed]:
+      org.enset.emb2.emb2_har
+    com.xiaomi.payment:
+      org.enset.emb2.emb2_har
+    com.run.tower.defense:
+      org.enset.emb2.emb2_har
+    com.miui.weather2:
+      org.enset.emb2.emb2_har
+    com.xiaomi.midrop:
+      org.enset.emb2.emb2_har
+    com.miui.notes:
+      org.enset.emb2.emb2_har
+    com.duokan.phone.remotecontroller:
+      org.enset.emb2.emb2_har
+    com.mi.global.bbs:
+      org.enset.emb2.emb2_har
+    com.android.soundrecorder:
+      org.enset.emb2.emb2_har
+    com.zhiliaoapp.musically:
+      org.enset.emb2.emb2_har
+    com.whatsapp:
+      org.enset.emb2.emb2_har
+    com.openai.chatgpt:
+      org.enset.emb2.emb2_har
+    com.mi.appfinder:
+      org.enset.emb2.emb2_har
+    com.xiaomi.calendar:
+      org.enset.emb2.emb2_har
+    com.instagram.android:
+      org.enset.emb2.emb2_har
+    org.enset.emb2.emb2_har:
+      com.reddit.frontpage
+      com.google.android.googlequicksearchbox
+      com.openai.chatgpt
+      com.facebook.aura
+      com.anthropic.claude
+    com.intsig.camscanner:
+      org.enset.emb2.emb2_har
+    en.hyperosdownloader:
+      org.enset.emb2.emb2_har
+    com.binance.dev:
+      org.enset.emb2.emb2_har
+    free.vpn.unblock.proxy.turbovpn:
+      org.enset.emb2.emb2_har
+    com.dts.freefireth:
+      org.enset.emb2.emb2_har
+    com.airbnb.android:
+      org.enset.emb2.emb2_har
+    com.facebook.katana:
+      org.enset.emb2.emb2_har
+    com.facebook.aura:
+      org.enset.emb2.emb2_har
+    ru.zdevs.zarchiver:
+      org.enset.emb2.emb2_har
+    com.connect.enduser:
+      org.enset.emb2.emb2_har
+    com.transsion.oraimostore:
+      org.enset.emb2.emb2_har
+    advanced.scientific.calculator.calc991.plus:
+      org.enset.emb2.emb2_har
+    com.transsion.oraimosound:
+      org.enset.emb2.emb2_har
+    com.antutu.ABenchMark:
+      org.enset.emb2.emb2_har
+    com.rovio.baba:
+      org.enset.emb2.emb2_har
+    com.facebook.lite:
+      org.enset.emb2.emb2_har
+    com.ea.gp.fifamobile:
+      org.enset.emb2.emb2_har
+    com.miniclip.eightballpool:
+      org.enset.emb2.emb2_har
+    com.matteljv.uno:
+      org.enset.emb2.emb2_har
+    com.flightradar24free:
+      org.enset.emb2.emb2_har
+    com.picsart.studio:
+      org.enset.emb2.emb2_har
+    com.paget96.batteryguru:
+      org.enset.emb2.emb2_har
+  queryable via interaction:
+    User 0:
+      [com.xiaomi.mi_connect_service,com.android.location.fused,com.android.providers.settings,com.android.systemui,com.miui.face,com.miui.audiomonitor,com.miui.securitycore,com.bsp.catchlog,com.android.server.telecom,com.miui.misightservice,miui.systemui.plugin,com.mediatek.atci.service,com.android.DeviceAsWebcam,com.miui.qr,com.miui.screenrecorder,com.xiaomi.aiasst.vision,com.novatek.novavis,com.android.settings,com.android.localtransport,com.mediatek.location.lppe.main,android,com.xiaomi.misettings,com.mediatek,com.miui.securitycenter,com.miui.notification,com.xiaomi.joyose,com.xiaomi.mtb,com.miui.cotaservice,com.xiaomi.trustservice,com.android.dynsystem,com.android.keychain,com.miui.bugreport,com.xiaomi.mirror,com.xiaomi.touchservice,com.mediatek.voicecommand,com.android.inputdevices,com.xiaomi.barrage,com.miui.touchassistant,com.miui.aod,com.miui.powerkeeper,com.miui.cit,com.android.provision]:
+        org.enset.emb2.emb2_har
+      com.google.android.inputmethod.latin:
+        org.enset.emb2.emb2_har
+      com.google.android.providers.media.module:
+        org.enset.emb2.emb2_har
+    User 999:
+  queryable via uses-library:
+
+Dexopt state:
+  [org.enset.emb2.emb2_har]
+    path: /data/app/~~6LHLOn75dHwyOcBkY4_rxw==/org.enset.emb2.emb2_har-EGYWpD9vghuqGyj6RRXbWg==/base.apk
+      arm64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~6LHLOn75dHwyOcBkY4_rxw==/org.enset.emb2.emb2_har-EGYWpD9vghuqGyj6RRXbWg==/oat/arm64/base.odex]
+    base APK odex file size: base.odex: 16Kb base.vdex: 553Kb 
+
+Compiler stats:
+  [org.enset.emb2.emb2_har]
+    (No recorded stats)

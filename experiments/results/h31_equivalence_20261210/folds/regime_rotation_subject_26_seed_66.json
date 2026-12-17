@@ -1,0 +1,48 @@
+{
+  "angles": {
+    "0": {
+      "agreement_int8_float32": 0.9923469387755102,
+      "agreement_int8_keras": 0.9923469387755102,
+      "angle": 0,
+      "float32": {
+        "accuracy": 0.8852040816326531,
+        "f1_macro": 0.8727506387373133
+      },
+      "int8": {
+        "accuracy": 0.8775510204081632,
+        "f1_macro": 0.8654870266208404
+      },
+      "keras": {
+        "accuracy": 0.8852040816326531,
+        "f1_macro": 0.8727506387373133
+      },
+      "n_windows": 392
+    },
+    "90": {
+      "agreement_int8_float32": 0.9897959183673469,
+      "agreement_int8_keras": 0.9897959183673469,
+      "angle": 90,
+      "float32": {
+        "accuracy": 0.6301020408163265,
+        "f1_macro": 0.5652543045884547
+      },
+      "int8": {
+        "accuracy": 0.6352040816326531,
+        "f1_macro": 0.5699158016607707
+      },
+      "keras": {
+        "accuracy": 0.6301020408163265,
+        "f1_macro": 0.5652543045884547
+      },
+      "n_windows": 392
+    }
+  },
+  "bytes_float32": 70592,
+  "bytes_int8": 27264,
+  "epochs_trained": 5,
+  "regime": "rotation",
+  "seed": 66,
+  "size_ratio": 0.386219401631913,
+  "size_reduction_pct": 61.37805983680871,
+  "test_subject": 26
+}
