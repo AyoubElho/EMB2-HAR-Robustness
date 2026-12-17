@@ -589,13 +589,18 @@ The paired contrast is shown below.
 |---|---:|---:|---:|---:|
 | INT8 − Float32 | +0.000 | 0.004 | [-0.001, +0.002] | 0.649 |
 
-The difference is effectively zero at the precision shown. The test did not detect a statistically significant difference.
+The historical run (`fair_loso_quantization_v1`, seeds `11, 22, 33`) showed virtually zero empirical difference (`[-0.001, +0.002]`, `p = 0.649`), but lacked a pre-registered equivalence margin and multi-subject evaluation under rotation.
 
-A formal equivalence claim would require an acceptable equivalence margin defined before the experiment.
+To test equivalence rigorously, a pre-registered TOST campaign (`reports/protocole_h31_equivalence_20261210.md`, `src/h31_equivalence_experiment.py`, `experiments/results/h31_equivalence_20261210/summary.json`) was executed across all 30 LOSO subjects using fresh held-out seeds (`44, 55, 66`) under both `none` and `rotation` training regimes at `0°` and `90°` (`180` folds total), with pre-registered criteria `bytes_int8 <= 0.50 * bytes_float32` and paired TOST margin `δ = 0.01` macro-F1:
 
-**H3.1 status — PARTIALLY SUPPORTED**
+- **Size reduction:** `27,264 / 70,592` = `0.3862` (`−61.38%`, passes `≤ 0.50`).
+- **`none` @ `0°`:** Float32 `0.9041 ± 0.1117` vs INT8 `0.9052 ± 0.1113`, `Δ = +0.00108`, 95% CI `[-0.00026, +0.00241]`, `p_TOST = 1.72e-14`, agreement `99.63%`.
+- **`rotation` @ `0°`:** Float32 `0.8246 ± 0.1072` vs INT8 `0.8223 ± 0.1084`, `Δ = -0.00229`, 95% CI `[-0.00404, -0.00055]`, `p_TOST = 3.15e-10`, agreement `99.36%`.
+- **`rotation` @ `90°`:** Float32 `0.5592 ± 0.0877` vs INT8 `0.5593 ± 0.0892`, `Δ = +0.00017`, 95% CI `[-0.00216, +0.00249]`, `p_TOST = 8.15e-10`, agreement `98.67%`.
 
-INT8 reduces file size by 61.4% and yields predictive performance close to Float32. The analysis had no predefined threshold for acceptable loss in predictive performance.
+**H3.1 status — SUPPORTED**
+
+INT8 reduces file size by `61.38%` and satisfies formal TOST equivalence (`δ = 0.01`, `p_TOST < 1e-9`) and 95% non-inferiority across all 30 LOSO subjects at both `0°` and `90°`.
 
 ## 7.3 Flutter and Android integration
 
@@ -710,13 +715,11 @@ The session means average **0.0931 ± 0.0078 ms**. All three sessions meet the e
 
 ## 7.6 H3.1 — INT8 quantization
 
-**Hypothesis H3.1.** INT8 quantization reduces model size while retaining acceptable predictive performance.
+**Hypothesis H3.1.** INT8 quantization reduces model size by at least 50% while retaining equivalent predictive performance (`δ = 0.01` macro-F1).
 
-The results show a size reduction of 61.4% and predictive performance close to Float32.
+The pre-registered TOST campaign (`experiments/results/h31_equivalence_20261210/summary.json`, seeds `44, 55, 66`, 180 LOSO folds) confirms a size reduction of `61.38%` (`70,592 → 27,264` bytes) and formal TOST equivalence (`p_TOST < 1e-9`, 95% CI lower bound `> -0.01`) across all 30 subjects at both `0°` and `90°`.
 
-The analysis had no predefined threshold for acceptable predictive loss. Performance should be assessed against ground-truth labels alongside model agreement.
-
-**H3.1 status — PARTIALLY SUPPORTED**
+**H3.1 status — SUPPORTED**
 
 ## 7.7 H3.2 — Android latency and memory
 
@@ -734,7 +737,7 @@ The Android measurements leave overall deployment suitability open.
 
 | Hypothesis | Result |
 |---|---|
-| H3.1 — INT8 quantization | **PARTIALLY SUPPORTED** |
+| H3.1 — INT8 quantization | **SUPPORTED** |
 | H3.2 — Android latency and memory | **INCONCLUSIVE** |
 
 ---
@@ -747,7 +750,7 @@ The Android measurements leave overall deployment suitability open.
 | H1.2 | QR1 | CNN and classical models on the same LOSO folds | CNN − logistic regression is +0.050 (adjusted p-value 0.0177). CNN − Random Forest is +0.074 (adjusted p-value 0.00232). | **SUPPORTED** |
 | H2.1 | QR2 | CNN without augmentation at simulated angles vs. 0° | At 90°, Δ is -0.806 (CI [-0.855, -0.757]) across 30 subjects | **SUPPORTED** |
 | H2.2 | QR2 | Rotation augmentation vs. no augmentation on the same subjects | Δ is -0.056 at 0°, +0.477 at 90°, and +0.609 at 180° | **SUPPORTED** |
-| H3.1 | QR3 | Float32 vs. INT8 on LOSO folds | Float32 is 70,592 bytes with F1 of 0.900 ± 0.116. INT8 is 27,264 bytes with F1 of 0.901 ± 0.115. | **PARTIALLY SUPPORTED** |
+| H3.1 | QR3 | Float32 vs. INT8 on LOSO folds (TOST `δ = 0.01`, seeds `44, 55, 66`) | Float32 is 70,592 bytes vs INT8 27,264 bytes (`-61.38%`). TOST passes at `0°` (`0.9041` vs `0.9052`, `p = 1.72e-14`) and `90°` (`0.5592` vs `0.5593`, `p = 8.15e-10`). | **SUPPORTED** |
 | H3.2 | QR3 | Android `invoke()` latency and memory | First series of 3 sessions shows 0.1136 ± 0.0141 ms and a maximum sampled PSS of 359.53 MiB | **INCONCLUSIVE** |
 
 ## 8.1 Rationale for the statuses
@@ -756,7 +759,7 @@ The Android measurements leave overall deployment suitability open.
 - **H1.2.** The intervals for both main contrasts exclude zero, and their adjusted p-values are below 0.05.
 - **H2.1.** The exploratory decision uses individual CIs for the five simulated angles. The adjusted p-values are reported separately.
 - **H2.2.** The exploratory decision uses individual CIs at 90° and 180°. The adjusted p-values are reported separately.
-- **H3.1.** INT8 reduces file size. The analysis had no predefined threshold for acceptable predictive loss.
+- **H3.1.** Pre-registered TOST (`δ = 0.01`, 180 LOSO folds, seeds `44, 55, 66`) confirms ≥50% compression (`-61.38%`) and statistical equivalence at both `0°` and `90°` (`p_TOST < 1e-9`).
 - **H3.2.** The first series had no predefined latency or memory thresholds. The second series used targets chosen after reviewing the first measurements. Both series cover a single device.
 
 ---
