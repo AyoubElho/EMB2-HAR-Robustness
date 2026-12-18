@@ -1,0 +1,576 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{placeins}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=blue, urlcolor=blue}
+
+\graphicspath{{./}}
+\newcommand{\RQ}[1]{\textbf{RQ#1}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{Subject-Independent Evaluation, Orientation Robustness, and INT8 Deployment of a Compact 1D CNN for Smartphone Activity Recognition\\
+{\footnotesize \textsuperscript{*}Research Project --- Advanced Artificial Intelligence Module (EMB-2), Master SDIA, ENSET Mohammedia, 2026--2027}}
+
+\author{
+\IEEEauthorblockN{1\textsuperscript{st} Ayoub El Houani}
+\IEEEauthorblockA{\textit{Dept.\ of Math.\ and Comp.\ Sci.}\\
+\textit{ENSET Mohammedia, UH2C}\\
+Mohammedia, Morocco\\
+Supervisor: Prof.\ S.\ Hamida}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Oussama Felouach}
+\IEEEauthorblockA{\textit{Dept.\ of Math.\ and Comp.\ Sci.}\\
+\textit{ENSET Mohammedia, UH2C}\\
+Mohammedia, Morocco\\
+Supervisor: Prof.\ S.\ Hamida}
+\and
+\IEEEauthorblockN{3\textsuperscript{rd} Mbarek Ettaleby}
+\IEEEauthorblockA{\textit{Dept.\ of Math.\ and Comp.\ Sci.}\\
+\textit{ENSET Mohammedia, UH2C}\\
+Mohammedia, Morocco\\
+Supervisor: Prof.\ S.\ Hamida}
+}
+
+\maketitle
+
+\begin{abstract}
+Smartphone human activity recognition (HAR) models must generalize to unseen users, tolerate sensor orientation changes, and run within mobile latency and memory limits. Existing studies often test these properties in isolation, mix overlapping random splits with subject-independent protocols, or expand training budgets during augmentation. We evaluate one reproducible pipeline (EMB-2) on UCI-HAR (30 subjects, 10,299 windows), PAMAP2 (8 subjects, chest-to-wrist/ankle transfer), and three physical Android phones running ARM64 Release builds. Across 90 matched leave-one-subject-out (LOSO) folds, a compact 1D CNN (16,518 parameters) achieves macro-F1 $0.900 \pm 0.116$ at $0^\circ$, ahead of logistic regression ($+0.050$) and random forest ($+0.074$). Matched non-overlapping splits inflate logistic regression ($+0.0401$) and random forest ($+0.0823$) significantly, whereas the CNN gap ($+0.0175$, $p_{\mathrm{Bonf}}=0.240$) is non-significant. Under $90^\circ$ Z-axis rotation, unaugmented CNN macro-F1 drops to $0.095 \pm 0.049$; equal-budget rotation augmentation recovers $0.572 \pm 0.095$ ($0.661 \pm 0.114$ at $180^\circ$) but reaches only $0.319$ (wrist) and $0.236$ (ankle) on PAMAP2. Full-integer INT8 quantization reduces binary size by 61.38\% (to 27,264~B), passes pre-registered TOST equivalence ($\delta=0.01$), and meets latency ($\le 0.803$~ms window p95) and RAM ($\le 154.0$~MiB PSS) thresholds across 15 Release sessions; stationary desk recordings leave live dynamic accuracy unvalidated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+human activity recognition, leave-one-subject-out, orientation robustness, data augmentation, INT8 quantization, TensorFlow Lite
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+Inertial sensors inside everyday smartphones support continuous human activity recognition (HAR) without cameras, microphones, or cloud streaming. Yet classifiers that report macro-F1 scores above 0.95 in laboratory benchmarks frequently lose accuracy once deployed to new users or real devices~\cite{burzer2026harena,adaimi2026shift}. Three practical problems drive this gap.
+
+First, evaluation leakage inflates offline accuracy. Continuous accelerometer and gyroscope streams are usually cut into overlapping sliding windows before train--test splitting~\cite{anguita2013ucihar,dehghani2019sensors}. When windows from the same person appear in both partitions, a classifier can rely on user-specific gait habits and shared boundary samples to recognize activities~\cite{varga2024critical,varga2024mitigating}. Leave-one-subject-out (LOSO) validation eliminates direct identity overlap, but past comparisons between random and LOSO splits often altered training-set size and test windows at the same time, mixing the effect of splitting with the effect of data volume.
+
+Second, coordinate shifts and physical relocation alter sensor readings. Benchmarks such as UCI-HAR fix one smartphone to the waist in a consistent orientation~\cite{anguita2013ucihar}. In daily life, a phone rotates or moves across waist, hand, pocket, and bag. A rigid rotation around the Z axis mixes horizontal acceleration and angular-velocity channels and shifts how gravity projects onto the sensor axes. Rotation augmentation exposes a classifier to rotated coordinates during training~\cite{um2017augmentation}, yet many studies append augmented copies to the training set and double the training budget compared with unaugmented baselines. Mathematical axis rotation also cannot reproduce the different limb dynamics and mechanical coupling that arise when a sensor sits on another body segment.
+
+Third, on-device deployment imposes strict resource limits. Running neural HAR locally at 50~Hz requires a small binary, bounded RAM, and fast per-window execution. Full-integer INT8 post-training quantization typically compresses weights by 3--4$\times$~\cite{jacob2018quantization,mandal2026microbi}, but fidelity is often checked on a single split without a pre-registered equivalence test. Likewise, timing only \texttt{invoke()} inside a debug build overlooks preprocessing, quantization, sensor synchronization, and UI rendering on physical ARM64 hardware.
+
+We address these three problems in one auditable study through three falsifiable research questions:
+\begin{itemize}
+    \item \RQ{1}: Under strict LOSO validation on identical folds, does a compact 1D CNN outperform tuned statistical baselines on unseen subjects (\textbf{H1.2}), and do within-subject random splits inflate macro-F1 when temporal overlap and training budgets are held equal (\textbf{H1.1})?
+    \item \RQ{2}: Do simulated Z-axis rotations reduce unaugmented CNN macro-F1 relative to $0^\circ$ (\textbf{H2.1}), and does equal-budget rotation augmentation recover large angles ($90^\circ$, $180^\circ$) (\textbf{H2.2}) as well as real body-position changes?
+    \item \RQ{3}: Does full-integer INT8 quantization shrink model size by at least 50\% while preserving macro-F1 within a pre-registered equivalence margin $\delta = 0.01$ (\textbf{H3.1}), and does the quantized model meet pre-registered latency and RAM limits across physical Android smartphones in Release mode (\textbf{H3.2})?
+\end{itemize}
+
+This study makes four contributions:
+\begin{enumerate}
+    \item We pair 90 common LOSO folds (30 UCI-HAR subjects $\times$ 3 seeds) with a pre-registered, non-overlapping, matched-budget comparison between random and LOSO splits on fresh seeds (\texttt{77, 88, 99}), separating identity bias from training-set shrinkage.
+    \item Across 3,240 CNN evaluations (30 subjects $\times$ 3 seeds $\times$ 6 strategies $\times$ 6 angles), we replace 50\% of training windows in place to hold window count constant, diagnose failure modes via confusion matrices, and test real anatomical transfer on PAMAP2 (chest to wrist and ankle).
+    \item Across 180 fresh LOSO folds (seeds \texttt{44, 55, 66}), we run two one-sided tests (TOST) with fixed margin $\delta = 0.01$ to evaluate Float32-to-INT8 equivalence at $0^\circ$ and $90^\circ$.
+    \item We profile the same INT8 binary without retraining over 15 restart-isolated ARM64 Release sessions on three Android smartphones (Android~13, 15, and 16), reporting both validated latency/RAM metrics and the stationary Phase~A capture limitation.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related literature and positions our protocol. Section~\ref{sec:methods} describes the datasets, models, and pre-registered experimental designs. Section~\ref{sec:results} presents all quantitative results, ablations, and error analyses. Section~\ref{sec:discussion} interprets the findings and states threats to validity without introducing new numbers. Section~\ref{sec:conclusion} answers the research questions and outlines future work.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Evaluation Leakage and Subject-Independent HAR}
+
+Early deep learning benchmarks on wearable HAR established that convolutional and recurrent networks learn strong representations from raw inertial sequences~\cite{hammerla2016deep} on public corpora such as UCI-HAR~\cite{anguita2013ucihar} and PAMAP2~\cite{reiss2012pamap2}. Dehghani et al.~\cite{dehghani2019sensors} later quantified how overlapping sliding windows interact with random splitting and showed that correlated segments crossing train--test boundaries inflate reported performance.
+
+Recent audits confirm that leakage persists across sensing modalities. Varga~\cite{varga2024critical,varga2024mitigating} found that random splits in Wi-Fi CSI activity benchmarks yield apparent accuracies near 95--99\% that drop sharply once subjects are separated. In federated inertial HAR, Bock et al.~\cite{bock2025label} showed that shared gradient updates can expose activity labels even when raw signals stay local. Surveying 229 papers on generalizable HAR, Cai et al.~\cite{cai2025survey} documented persistent gaps in cross-user and out-of-distribution evaluation. Adaimi and Thomaz~\cite{adaimi2026shift} separated shifts from device hardware, sensor placement, sampling rate, and user identity, while Burzer et al.~\cite{burzer2026harena} benchmarked 29 datasets in HARENA and observed a median 15.0-point drop on unseen subjects, much larger than typical gaps between neural architectures.
+
+\subsection{Orientation Shifts, Placement Transfer, and Data Augmentation}
+
+Gaussian noise, amplitude scaling, and rigid rotation are standard transformations for wearable time series~\cite{um2017augmentation,wen2020survey}. Recent methods automate policy selection or synthesize virtual IMU streams. Zhou et al.~\cite{zhou2024autoaughar} introduced AutoAugHAR, a two-stage gradient-based search that learns augmentation policies directly during training. Zolfaghari et al.~\cite{zolfaghari2024pose} jointly train a 3D pose-to-sensor generator with the activity classifier, while Leng et al.~\cite{leng2024imugpt} scale text-driven synthesis with motion filtering and diversity stopping rules and compare text-based, video-based, and classical augmentations side by side~\cite{leng2025scaling}. Oishi et al.~\cite{oishi2025ppda} use physics simulation (WIMUSim) to generate physically plausible sensor variations across body placements, improving macro-F1 over unconstrained signal transformations.
+
+For multi-IMU wearables with independent sensor offsets, Baek et al.~\cite{baek2026rotation} proposed TRI-HAR, which pairs an $\mathrm{SO}(3)$-equivariant backbone with location-grouped representations to build rotation invariance into the architecture. Simple Z-axis rotation augmentation remains attractive for tiny single-phone CNNs because it adds zero inference overhead, yet its exact effect under a fixed training-window budget and its limit under real anatomical relocation are rarely measured together.
+
+\subsection{Quantization and On-Device HAR Deployment}
+
+Local inference on battery-powered hardware favors compact models compiled for integer arithmetic~\cite{jacob2018quantization,krishnamoorthi2018whitepaper}. Liu et al.~\cite{liu2024kitchen} combined pruning, clustering, and INT8 TensorFlow Lite conversion in a wearable edge system for real-time kitchen activity tracking. Mandal~\cite{mandal2026microbi} designed $\mu$Bi-ConvLSTM ($\approx$11.4K parameters, $\approx$23.0~KB INT8), reporting a 0.21\% average F1 drop across benchmarks and running on ARM Cortex-M33 and ESP32 microcontrollers, then extended tiny sequence models to selective state spaces in BabyMamba-HAR~\cite{mandal2026babymamba} ($\approx$27K parameters, 2.21M MACs). HARENA~\cite{burzer2026harena} likewise profiled latency, RAM, and energy across smartphones, smartwatches, and microcontrollers, showing that classical forests remain competitive on latency and memory while compact CNNs balance accuracy and compute well.
+
+\subsection{Positioning}
+
+Table~\ref{tab:positioning} compares EMB-2 with representative studies. Earlier work usually isolates one dimension: split-leakage audits~\cite{dehghani2019sensors,varga2024critical}, automated or physics-based augmentation~\cite{um2017augmentation,zhou2024autoaughar,oishi2025ppda,baek2026rotation}, or compact integer inference~\cite{mandal2026microbi,mandal2026babymamba}. EMB-2 evaluates all three stages on one compact, auditable CNN pipeline: matched non-overlapping split controls, equal-budget rotation ablations paired with PAMAP2 cross-position tests, and pre-registered TOST equivalence over 180 LOSO folds followed by Release ARM64 profiling on three physical smartphones.
+
+\begin{table*}[t]
+\caption{Positioning of EMB-2 Relative to Representative HAR Studies}
+\label{tab:positioning}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Study} & \textbf{Matched LOSO /} & \textbf{Equal-Budget} & \textbf{Cross-Position} & \textbf{INT8 Multi-Fold +} \\
+ & \textbf{Leak-Free Split} & \textbf{Rot.\ Ablation} & \textbf{Real IMU Test} & \textbf{Physical Android} \\
+\midrule
+Anguita et al.\ (2013)~\cite{anguita2013ucihar} & Fixed 21/9 split & No & No (waist only) & No \\
+Um et al.\ (2017)~\cite{um2017augmentation} & Partial & Often expanded & No & No \\
+Dehghani et al.\ (2019)~\cite{dehghani2019sensors} & Yes (overlap study) & No & No & No \\
+Varga (2024)~\cite{varga2024critical,varga2024mitigating} & Yes (Wi-Fi CSI) & No & No & No \\
+Oishi et al.\ (2025)~\cite{oishi2025ppda} & Yes (physics sim.) & PPDA vs.\ STDA & Yes (multi-dataset) & No \\
+Baek et al.\ (2026)~\cite{baek2026rotation} & Yes (multi-IMU) & $\mathrm{SO}(3)$ arch. & Yes (multi-IMU) & No \\
+Mandal (2026)~\cite{mandal2026microbi,mandal2026babymamba} & Yes (multi-bench.) & No & No & INT8 MCU (Pico/ESP32) \\
+Burzer et al.\ (2026)~\cite{burzer2026harena} & Yes (29 datasets) & No & No & Smartphone/MCU bench. \\
+\midrule
+\textbf{EMB-2 (this study)} & \textbf{Yes (90 + 90 folds)} & \textbf{Yes (6 $\times$ 6, 50\%)} & \textbf{PAMAP2 (8 subj.)} & \textbf{TOST (180 f.) + 3 phones} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Materials and Methods}
+\label{sec:methods}
+
+\subsection{Datasets and Preprocessing}
+
+\subsubsection{UCI-HAR (Primary Benchmark)}
+We load the official \emph{Inertial Signals} from Anguita et al.~\cite{anguita2013ucihar} and store the dataset SHA-256 digest in every run configuration. Thirty volunteers aged 19--48 wore a waist-mounted Samsung Galaxy S~II at 50~Hz across six activities: \emph{Walking} (1,722 windows), \emph{Walking Upstairs} (1,544), \emph{Walking Downstairs} (1,406), \emph{Sitting} (1,777), \emph{Standing} (1,906), and \emph{Laying} (1,944). Merging the official train (7,352) and test (2,947) splits gives $N = 10{,}299$ windows of shape $128 \times 6$ (2.56~s, 50\% overlap), containing three total acceleration channels ($g$) and three body gyroscope channels (rad/s), with no missing values and no exact duplicate windows. We discard the fixed 21/9 split and partition strictly by subject ID.
+
+\subsubsection{PAMAP2 (Complementary Cross-Position Study)}
+To test real anatomical relocation beyond synthetic rotation, we evaluate PAMAP2~\cite{reiss2012pamap2}, which records 100~Hz IMUs simultaneously on chest, wrist, and ankle. Under our pre-registered cross-position protocol, eight eligible subjects (IDs 101--108) cover six common activities over 24 subject--seed folds (seeds 11, 22, 33). Subject~109 is excluded a priori because no valid windows exist for the six retained activities. Classifiers train only on chest windows and are tested on chest, wrist, and ankle windows of the held-out participant.
+
+\subsection{Problem Formulation and Leak-Free Pipeline}
+
+Given a sensor window $X \in \mathbb{R}^{128 \times 6}$ and label $y \in \{0, \dots, 5\}$, we train a classifier $f_\theta : \mathbb{R}^{128 \times 6} \rightarrow \Delta^5$ that generalizes to unseen users, rigid Z-axis reorientations $R_z(\theta)$, and integer quantization. For any rotation angle $\theta$, both 3D sensor triplets (acceleration $X_{:,1:3}$ and gyroscope $X_{:,4:6}$) rotate jointly in physical units \emph{before} channel standardization:
+\begin{equation}
+\begin{aligned}
+R_z(\theta) &=
+\begin{bmatrix}
+\cos\theta & -\sin\theta & 0 \\
+\sin\theta & \cos\theta & 0 \\
+0 & 0 & 1
+\end{bmatrix}, \\
+X' &= X \cdot \mathrm{diag}\!\left(R_z(\theta)^\top, R_z(\theta)^\top\right).
+\end{aligned}
+\label{eq:rot}
+\end{equation}
+
+Figure~\ref{fig:pipeline} shows the UCI-HAR class balance and a representative 2.56~s \emph{Walking} window. In each LOSO fold for test subject $s \in \{1, \dots, 30\}$ and seed $r \in \{11, 22, 33\}$, the other 29 subjects are split using seed $r$ into 23 training subjects and 6 validation subjects. Per-channel means $\mu_c$ and standard deviations $\sigma_c$ are fitted only on training windows and timesteps, then applied to validation and test windows. Any training augmentation runs on physical-unit training windows before standardization.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{notebook_figures/nb_cell03_uci_har_distribution.png}\hfill
+\includegraphics[width=0.48\textwidth]{notebook_figures/nb_cell05_uci_har_signals.png}
+\caption{UCI-HAR dataset overview. Left: window distribution across the six activity classes ($N = 10{,}299$). Right: raw 2.56~s inertial window (50~Hz, 128 samples) for \emph{Walking} (subject~1), showing total acceleration ($g$) and body angular velocity (rad/s).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Models, Hyperparameters, and Complexity}
+
+\subsubsection{Statistical Baselines}
+Both baselines take 30 features extracted from each standardized $128 \times 6$ window: per-channel mean, standard deviation, minimum, maximum, and root-mean-square ($\sqrt{\frac{1}{T}\sum_t x_{t,c}^2}$). Logistic regression (LR) pairs \texttt{StandardScaler} with \texttt{LogisticRegression(max\_iter=1000)}. Random forest (RF) uses \texttt{RandomForestClassifier(n\_estimators=100, min\_samples\_leaf=2)}. At each test angle, features are recomputed after rotating and standardizing the test windows.
+
+\subsubsection{Compact 1D CNN}
+The compact neural model stacks:
+\texttt{Conv1D(32, k=7, same, no bias) + BN + ReLU + MaxPool(2)},
+\texttt{Conv1D(64, k=5, same, no bias) + BN + ReLU + MaxPool(2)},
+\texttt{GlobalAveragePooling1D},
+\texttt{Dense(64, ReLU)},
+\texttt{Dropout(0.25)}, and
+\texttt{Dense(6, Softmax)}.
+Table~\ref{tab:complexity} lists exact layer-wise parameter counts and multiply--accumulate operations (MACs): 16,518 total parameters (16,326 trainable, 192 non-trainable BatchNorm moving statistics) and 831,872 MACs ($\approx$1.66~M FLOPs) per window. Training minimizes sparse categorical cross-entropy with Adam~\cite{kingma2014adam} ($\eta = 10^{-3}$), batch size 128, and exactly 5 fixed epochs. Early stopping is disabled so every regime completes the same update budget, while learning-rate reduction on plateau (factor 0.5, patience 2, minimum $10^{-5}$) remains active. Figure~\ref{fig:training} plots a representative 5-epoch training and validation loss curve.
+
+\begin{table}[!t]
+\caption{Exact Layer-Wise Complexity of the Compact 1D CNN ($1 \times 128 \times 6$ Input)}
+\label{tab:complexity}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Layer} & \textbf{Output Shape} & \textbf{Params} & \textbf{MACs} \\
+\midrule
+Input & $128 \times 6$ & 0 & 0 \\
+Conv1D(32, $k{=}7$, no bias) & $128 \times 32$ & 1,344 & 172,032 \\
+BatchNorm + ReLU + Pool(2) & $64 \times 32$ & 128 & --- \\
+Conv1D(64, $k{=}5$, no bias) & $64 \times 64$ & 10,240 & 655,360 \\
+BatchNorm + ReLU + Pool(2) & $32 \times 64$ & 256 & --- \\
+GlobalAveragePooling1D & $64$ & 0 & --- \\
+Dense(64, ReLU) + Drop(0.25) & $64$ & 4,160 & 4,096 \\
+Dense(6, Softmax) & $6$ & 390 & 384 \\
+\midrule
+\textbf{Total} & --- & \textbf{16,518} & \textbf{831,872} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{notebook_figures/nb_cell35_cnn_training_1.png}
+\caption{Representative CNN training and validation loss curve (subject~1, seed~11, rotation augmentation, 5 fixed epochs).}
+\label{fig:training}
+\end{figure}
+
+\subsection{Experimental Protocols and Augmentation Design}
+
+\subsubsection{QR1 Protocols (H1.2 and H1.1)}
+For \textbf{H1.2}, LR, RF, and CNN are trained on identical 90 LOSO folds (seeds 11, 22, 33), standardized windows, and held-out test subjects. For \textbf{H1.1}, an earlier purged random split removed $\sim$4,200 overlapping windows, shrinking random training sets to $\sim$2,990 windows versus $\sim$7,900 in LOSO. We therefore pre-registered a matched-budget follow-up on non-overlapping even-indexed windows (5,150 windows, zero overlap edges) using fresh seeds (77, 88, 99). Each fold evaluates LOSO and within-subject Random splits on the exact same stratified test windows of subject $s$ (mean 57.2) with identical class-stratified budgets (mean 3,950.5 train, 1,014.6 validation). Under LOSO, zero windows of subject $s$ enter training or validation; under Random, a mean of 88.7 windows of subject $s$ enter training.
+
+\subsubsection{QR2 Equal-Budget Augmentation Ablation (H2.1 and H2.2)}
+Under our equal-budget ablation design, six training regimes are compared:
+(1) \emph{None},
+(2) \emph{Noise} (additive Gaussian, $\sigma = 0.01$ in $g$ and rad/s),
+(3) \emph{Scaling} (uniform window factor in $[0.9, 1.1]$),
+(4) \emph{Rotation} (uniform $R_z(\theta)$ with $\theta \in [-180^\circ, 180^\circ]$, shared across both sensors),
+(5) \emph{Noise + Scaling}, and
+(6) \emph{Combined} (all three composed).
+In each augmented regime, exactly $\lfloor N_{\mathrm{train}}/2 \rfloor$ windows (50\%) are sampled without replacement and transformed in place, preserving identical window counts and optimization updates across all six conditions. Every trained CNN (540 trainings: $30 \times 3 \times 6$, 2,700 cumulative epochs verified with zero NaNs and zero learning-rate drops) is evaluated across six test angles $\{0^\circ, 15^\circ, 30^\circ, 45^\circ, 90^\circ, 180^\circ\}$, giving 3,240 evaluations.
+
+\subsubsection{QR3 Quantization Equivalence and Android Release Profiling (H3.1 and H3.2)}
+For \textbf{H3.1}, full-integer post-training quantization converts the CNN to TFLite INT8 inputs, outputs, and built-in ops using 256 representative \emph{training} windows for calibration. Our pre-registered equivalence protocol evaluates 180 fresh LOSO folds (30 subjects $\times$ fresh seeds 44, 55, 66 $\times$ regimes \{\emph{none}, \emph{rotation}\}) at $0^\circ$ and $90^\circ$. Acceptance requires at least 50\% file-size reduction and TOST rejecting $|\Delta\mathrm{F1}| \ge \delta$ at $\delta = 0.01$ ($\alpha = 0.05$, 95\% CI lower bound $> -0.01$).
+
+For \textbf{H3.2}, we reuse the same quantized INT8 model (27,264~B) without retraining under a pre-registered deployment protocol. ARM64 \emph{Release} AOT builds run on three physical smartphones: Xiaomi Redmi Note~10~5G (M2103K19G, Android~13, MediaTek MT6833, 3.52~GiB RAM, ICM-40607), OPPO CPH2307 (Android~15, Qualcomm SM8350, 7.10~GiB RAM, Bosch BMI26x), and Xiaomi Redmi Note~13~Pro+~5G (23090RA98G, Android~16, MediaTek MT6886, 11.12~GiB RAM, ST LSM6DSOq). Each phone executes five restart-isolated sessions (50 warm-up + 500 timed inferences, 15 sessions total) against pre-registered thresholds: \texttt{invoke()} p95 $\le 128$~ms, window processing p95 $\le 1{,}280$~ms, UI display p95 $\le 1{,}280$~ms, and sampled peak PSS $\le 512$~MiB. Phase~A records live 50~Hz streams across six prompted activity labels; Phase~B replays those captured windows across 500 measured iterations.
+
+\subsection{Evaluation Metrics, Hardware, and Reproducibility}
+
+Classification quality is measured by unweighted 6-class macro-F1 (with undefined class scores set to zero). To avoid treating correlated seed runs as independent people, the three seeds are averaged within each subject first; all tables report mean $\pm$ sample SD across the $n = 30$ subjects (or $n = 8$ on PAMAP2). Paired two-sided $t$-tests apply Bonferroni correction within each hypothesis family, while H3.1 uses TOST. Offline runs executed on a Linux x86-64 host (Intel Core~i3-1115G4 @ 3.00~GHz) running Python~3.12.3, NumPy~2.0.2, scikit-learn~1.7.2, TensorFlow-CPU~2.19.1, and Matplotlib~3.11.2 with pinned dependency locks. Experiment configurations, fold indices, dataset and source SHA-256 digests, unit tests, and an automated reproduction script are archived in the project repository.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Subject Generalization and Split Bias (QR1)}
+
+Table~\ref{tab:qr1} and Fig.~\ref{fig:qr1} summarize both QR1 experiments. Across the 90 matched LOSO folds at $0^\circ$ (\textbf{H1.2}), the compact 1D CNN reaches macro-F1 $0.900 \pm 0.116$, outperforming logistic regression ($0.850 \pm 0.094$, paired $\Delta = +0.050 \pm 0.092$, 95\% CI $[+0.016, +0.084]$, $p_{\mathrm{Bonf}} = 0.0177$) and random forest ($0.826 \pm 0.100$, $\Delta = +0.074 \pm 0.108$, CI $[+0.034, +0.115]$, $p_{\mathrm{Bonf}} = 0.00232$). Random forest and logistic regression do not differ significantly ($-0.024 \pm 0.058$, $p_{\mathrm{Bonf}} = 0.0814$). Seed-level CNN SD ($\approx 0.008$) is more than ten times smaller than subject-level SD ($0.116$). \textbf{H1.2 is SUPPORTED}.
+
+\begin{table*}[t]
+\caption{QR1 Results: Matched 90-Fold LOSO (H1.2, Seeds 11--33) and Pre-Registered Non-Overlapping Matched-Budget Split Comparison (H1.1, Seeds 77--99, $n = 30$ Subjects)}
+\label{tab:qr1}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{H1.2 LOSO} & \textbf{H1.1 LOSO} & \textbf{H1.1 Random} & \textbf{$\Delta$ (Rand.\ $-$ LOSO)} & \textbf{95\% CI} & \textbf{$p_{\mathrm{Bonf}}$ ($\times 3$)} & \textbf{Verdict} \\
+\midrule
+Logistic Reg. & $0.850 \pm 0.094$ & $0.8519 \pm 0.0941$ & $0.8920 \pm 0.0716$ & $+0.0401 \pm 0.0374$ & $[+0.0261, +0.0541]$ & $6.87\times 10^{-6}$ & Sig.\ (+) \\
+Random Forest & $0.826 \pm 0.100$ & $0.8351 \pm 0.1017$ & $0.9174 \pm 0.0485$ & $+0.0823 \pm 0.0761$ & $[+0.0539, +0.1107]$ & $5.89\times 10^{-6}$ & Sig.\ (+) \\
+Compact CNN & $\mathbf{0.900 \pm 0.116}$ & $0.8505 \pm 0.1226$ & $0.8680 \pm 0.0962$ & $+0.0175 \pm 0.0528$ & $[-0.0022, +0.0372]$ & $0.240$ & NS \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{notebook_figures/nb_cell17_qr1_loso_vs_random.png}\hfill
+\includegraphics[width=0.49\textwidth]{../experiments/results/h11_matched_20261217/figures/h11_matched_contrasts_forest.png}
+\caption{QR1 split comparisons. Left: descriptive LOSO vs.\ earlier purged random-split comparison across the three model families. Right: pre-registered matched-budget, non-overlapping H1.1 contrasts ($\Delta = \mathrm{Random} - \mathrm{LOSO}$, seeds 77, 88, 99, $n = 30$) with 95\% CIs and Bonferroni-corrected $p$-values.}
+\label{fig:qr1}
+\end{figure*}
+
+For \textbf{H1.1}, the earlier purged split gave $+0.043$ (LR), $+0.091$ (RF), and $-0.042$ (CNN), where the negative CNN sign came from discarding $\sim$4,200 overlapping windows. Under the pre-registered matched-budget, non-overlapping design (seeds 77, 88, 99), the CNN contrast reverses to $+0.0175 \pm 0.0528$ (95\% CI $[-0.0022, +0.0372]$, $p_{\mathrm{Bonf}} = 0.240$), which is non-significant and is \emph{not} treated as equivalence. Both tabular baselines stay significantly higher under within-subject splits: LR gains $+0.0401$ ($p_{\mathrm{Bonf}} = 6.87\times 10^{-6}$) and RF gains $+0.0823$ ($p_{\mathrm{Bonf}} = 5.89\times 10^{-6}$). Because the three model families diverge, \textbf{H1.1 is PARTIALLY SUPPORTED}.
+
+\subsection{Orientation Ablation Study (QR2)}
+
+All 540 CNN trainings completed 5 fixed epochs (540 distinct training/validation loss histories, 2,700 cumulative epochs, 5,501.84~s total training time) and were evaluated across all six test angles (3,240 evaluations total). Table~\ref{tab:qr2} and Fig.~\ref{fig:qr2} report macro-F1 across all six CNN regimes and both unaugmented baselines.
+
+\begin{table*}[t]
+\caption{QR2 Equal-Budget Ablation: Macro-F1 (Mean $\pm$ Subject SD, $n = 30$) Across Six Simulated Z-Axis Rotation Angles}
+\label{tab:qr2}
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Model / Strategy} & \textbf{$0^\circ$} & \textbf{$15^\circ$} & \textbf{$30^\circ$} & \textbf{$45^\circ$} & \textbf{$90^\circ$} & \textbf{$180^\circ$} \\
+\midrule
+LR (no aug.) & $0.850 \pm 0.094$ & $0.661 \pm 0.115$ & $0.441 \pm 0.103$ & $0.330 \pm 0.038$ & $0.154 \pm 0.018$ & $0.052 \pm 0.005$ \\
+RF (no aug.) & $0.826 \pm 0.100$ & $0.690 \pm 0.109$ & $0.553 \pm 0.100$ & $0.440 \pm 0.067$ & $0.100 \pm 0.067$ & $0.059 \pm 0.012$ \\
+\midrule
+CNN · None & $0.901 \pm 0.114$ & $0.736 \pm 0.112$ & $0.647 \pm 0.102$ & $0.570 \pm 0.109$ & $0.095 \pm 0.049$ & $0.053 \pm 0.005$ \\
+CNN · Noise & $0.901 \pm 0.117$ & $0.735 \pm 0.113$ & $0.646 \pm 0.103$ & $0.569 \pm 0.108$ & $0.095 \pm 0.047$ & $0.053 \pm 0.005$ \\
+CNN · Scaling & $\mathbf{0.903 \pm 0.111}$ & $\mathbf{0.750 \pm 0.107}$ & $0.654 \pm 0.099$ & $0.578 \pm 0.103$ & $0.098 \pm 0.051$ & $0.053 \pm 0.005$ \\
+CNN · Noise + Scaling & $0.902 \pm 0.111$ & $0.750 \pm 0.108$ & $0.652 \pm 0.100$ & $0.575 \pm 0.105$ & $0.098 \pm 0.052$ & $0.053 \pm 0.005$ \\
+CNN · Rotation & $0.845 \pm 0.105$ & $0.730 \pm 0.099$ & $\mathbf{0.666 \pm 0.080}$ & $\mathbf{0.646 \pm 0.106}$ & $\mathbf{0.572 \pm 0.095}$ & $\mathbf{0.661 \pm 0.114}$ \\
+CNN · Combined & $0.842 \pm 0.104$ & $0.730 \pm 0.103$ & $0.662 \pm 0.078$ & $0.644 \pm 0.105$ & $0.564 \pm 0.097$ & $0.655 \pm 0.112$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{notebook_figures/nb_cell25_qr2_rotation_robustness.png}
+\caption{Equal-budget CNN ablation across six augmentation strategies and six Z-axis rotation angles ($n = 30$ subjects, 3 seeds, 3,240 evaluations).}
+\label{fig:qr2}
+\end{figure}
+
+Without augmentation (\textbf{H2.1}), every nonzero angle significantly reduces CNN macro-F1 relative to $0^\circ$: $-0.165 \pm 0.102$ at $15^\circ$ ($p_{\mathrm{Bonf}} = 4.92\times 10^{-9}$), $-0.254 \pm 0.123$ at $30^\circ$ ($1.99\times 10^{-11}$), $-0.331 \pm 0.141$ at $45^\circ$ ($9.14\times 10^{-13}$), $-0.806 \pm 0.130$ at $90^\circ$ (95\% CI $[-0.855, -0.757]$, $3.56\times 10^{-24}$), and $-0.848 \pm 0.112$ at $180^\circ$ ($1.18\times 10^{-26}$). Both baselines collapse in the same way (LR $0.154$, RF $0.100$ at $90^\circ$). \textbf{H2.1 is SUPPORTED}.
+
+The ablation isolates rotation as the effective component (\textbf{H2.2}). Gaussian noise ($0.095$), scaling ($0.098$), and noise+scaling ($0.098$) stay below $0.10$ at $90^\circ$ and near $0.053$ at $180^\circ$. Rotation augmentation recovers $0.572 \pm 0.095$ at $90^\circ$ ($+0.477 \pm 0.098$, CI $[+0.440, +0.514]$, $p_{\mathrm{Bonf}} = 2.09\times 10^{-21}$) and $0.661 \pm 0.114$ at $180^\circ$ ($+0.609 \pm 0.113$, CI $[+0.566, +0.651]$, $p_{\mathrm{Bonf}} = 1.05\times 10^{-22}$). At $0^\circ$, rotation incurs a $-0.056 \pm 0.072$ drop (CI $[-0.083, -0.029]$, $p_{\mathrm{Bonf}} = 6.4\times 10^{-4}$). Combining noise and scaling with rotation (\emph{Combined}: $0.564$ at $90^\circ$, $0.655$ at $180^\circ$) does not improve on rotation alone. \textbf{H2.2 is SUPPORTED}.
+
+\subsection{Error Analysis and Cross-Position Transfer}
+
+\subsubsection{Gravitational Attractor at $90^\circ$}
+Figure~\ref{fig:cm90} contrasts row-normalized 6$\times$6 confusion matrices for the unaugmented CNN at $0^\circ$ and $90^\circ$, and Table~\ref{tab:classf1} lists per-class F1 scores for \emph{none} ($0^\circ$, $90^\circ$) and \emph{rotation} ($90^\circ$). Without augmentation, rotating gravity into the horizontal plane sends 81\% to 99\% of windows from every class into \emph{Laying}: \emph{Walking} (97\%), \emph{Upstairs} (81\%), \emph{Downstairs} (93\%), \emph{Sitting} (99\%), \emph{Standing} (99\%), and \emph{Laying} (97\%). \emph{Standing} falls to F1 $= 0.000$ and \emph{Walking} to $0.009$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{notebook_figures/nb_cell33_confusion_0.png}\hfill
+\includegraphics[width=0.48\textwidth]{notebook_figures/nb_cell33_confusion_90.png}
+\caption{Row-normalized confusion matrices for the unaugmented CNN averaged across 90 LOSO folds. Left: $0^\circ$ baseline orientation (macro-F1 $= 0.901$). Right: $90^\circ$ Z-axis rotation, showing collapse into the \emph{Laying} column (81--99\% across all classes, macro-F1 $= 0.095$).}
+\label{fig:cm90}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Per-Class CNN Macro-F1 (Subject Means, 90 LOSO Folds)}
+\label{tab:classf1}
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Activity} & \textbf{None ($0^\circ$)} & \textbf{None ($90^\circ$)} & \textbf{Rotation ($90^\circ$)} \\
+\midrule
+Walking & 0.898 & 0.009 & 0.748 \\
+Walking Upstairs & 0.942 & 0.201 & 0.781 \\
+Walking Downstairs & 0.923 & 0.026 & 0.486 \\
+Sitting & 0.832 & 0.015 & 0.236 \\
+Standing & 0.815 & 0.000 & 0.578 \\
+Laying & 0.995 & 0.320 & 0.602 \\
+\midrule
+\textbf{Macro-F1} & \textbf{0.901} & \textbf{0.095} & \textbf{0.572} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With rotation augmentation at $90^\circ$, dynamic locomotion recovers well (\emph{Walking} $0.748$, \emph{Upstairs} $0.781$, \emph{Downstairs} $0.486$, with 34\% of \emph{Downstairs} predicted as \emph{Walking} and 24\% as \emph{Upstairs}). Static postures remain difficult: \emph{Sitting} reaches only $0.236$ because 39\% of \emph{Sitting} windows are predicted as \emph{Standing} and 41\% as \emph{Laying}. Inter-subject spread is wide at $0^\circ$: subject \texttt{14} is the hardest participant across regimes (\emph{none}: $0.569$; \emph{rotation}: $0.598$; \emph{combined}: $0.606$), while subject \texttt{22} reaches $1.000$ in all three. At $90^\circ$ under \emph{rotation}, subject \texttt{14} drops to $0.414$ (worst: subject \texttt{5}; best: subject \texttt{21}), while \emph{none} falls to $0.194$ for subject \texttt{14} and $0.153$ for subject \texttt{22}.
+
+\subsubsection{Real Body-Position Transfer on PAMAP2}
+Table~\ref{tab:pamap2} and Fig.~\ref{fig:pamap2} report chest-to-wrist and chest-to-ankle transfer across eight unseen subjects. On the source chest IMU, logistic regression scores $0.695 \pm 0.116$, ahead of unaugmented CNN ($0.657 \pm 0.143$) and rotation-augmented CNN ($0.612 \pm 0.118$). Moving to wrist or ankle causes steep drops for every model. Rotation augmentation raises CNN macro-F1 on target sites ($+0.115$ at wrist to $0.319$; $+0.135$ at ankle to $0.236$) at a $-0.045$ drop on chest, which shows that Z-axis rotation reduces coordinate mismatch without resolving distinct limb biomechanics.
+
+\begin{table}[t]
+\caption{PAMAP2 Cross-Position Transfer (Train: Chest, $n = 8$ Subjects, Seeds 11--33)}
+\label{tab:pamap2}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Model / Regime} & \textbf{Chest (src.)} & \textbf{Wrist (tgt.)} & \textbf{Ankle (tgt.)} \\
+\midrule
+Logistic Regression & $\mathbf{0.695 \pm 0.116}$ & $0.209 \pm 0.082$ & $0.167 \pm 0.049$ \\
+CNN (no aug.) & $0.657 \pm 0.143$ & $0.204 \pm 0.064$ & $0.102 \pm 0.046$ \\
+CNN (+ rotation) & $0.612 \pm 0.118$ & $\mathbf{0.319 \pm 0.077}$ & $\mathbf{0.236 \pm 0.034}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures_readme/pamap2-positions.png}
+\caption{PAMAP2 cross-position transfer (train on chest IMU, evaluate on chest, wrist, and ankle of held-out subjects; mean $\pm$ SD, $n = 8$).}
+\label{fig:pamap2}
+\end{figure}
+
+\subsection{Quantization Equivalence and Android Deployment (QR3)}
+
+\subsubsection{Pre-Registered TOST Equivalence (H3.1)}
+Across 180 fresh LOSO folds (seeds 44, 55, 66, elapsed 3,403.5~s), full-integer INT8 quantization reduces the TFLite binary from 70,592~B to 27,264~B (ratio $0.3862$, \textbf{$-61.38\%$}), surpassing the 50\% threshold. Table~\ref{tab:h31} and Fig.~\ref{fig:tost} show that all four regime--angle conditions pass formal TOST equivalence ($\delta = 0.01$, $p_{\mathrm{TOST}} < 10^{-9}$) with prediction agreement above 98.6\%: $+0.00108$ (95\% CI $[-0.00026, +0.00241]$, $p_{\mathrm{TOST}} = 1.72\times 10^{-14}$) for \emph{none} at $0^\circ$ and $+0.00017$ (CI $[-0.00216, +0.00249]$, $p_{\mathrm{TOST}} = 8.15\times 10^{-10}$) for \emph{rotation} at $90^\circ$. \textbf{H3.1 is SUPPORTED}.
+
+\begin{table*}[t]
+\caption{H3.1 Pre-Registered INT8 TOST Equivalence ($\delta = 0.01$, $n = 30$ LOSO Subjects, Fresh Seeds 44, 55, 66; 27,264 vs.\ 70,592~B)}
+\label{tab:h31}
+\centering
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Regime \& Angle} & \textbf{Float32 F1} & \textbf{INT8 F1} & \textbf{$\Delta$ (INT8 $-$ F32)} & \textbf{95\% CI} & \textbf{$p_{\mathrm{TOST}}$} & \textbf{Agreement} \\
+\midrule
+None · $0^\circ$ & $0.9041 \pm 0.1117$ & $0.9052 \pm 0.1113$ & $+0.00108$ & $[-0.00026, +0.00241]$ & $1.72\times 10^{-14}$ & 99.63\% \\
+None · $90^\circ$ & $0.0930 \pm 0.0426$ & $0.0925 \pm 0.0429$ & $-0.00055$ & $[-0.00248, +0.00138]$ & $3.23\times 10^{-11}$ & 99.45\% \\
+Rotation · $0^\circ$ & $0.8246 \pm 0.1072$ & $0.8223 \pm 0.1084$ & $-0.00229$ & $[-0.00404, -0.00055]$ & $3.15\times 10^{-10}$ & 99.36\% \\
+Rotation · $90^\circ$ & $0.5592 \pm 0.0877$ & $0.5593 \pm 0.0892$ & $+0.00017$ & $[-0.00216, +0.00249]$ & $8.15\times 10^{-10}$ & 98.67\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/h31_tost_equivalence.png}
+\caption{H3.1 TOST equivalence test ($\Delta\mathrm{F1} = \mathrm{F1}_{\mathrm{INT8}} - \mathrm{F1}_{\mathrm{Float32}}$, margin $\pm 0.01$, 95\% CI $[-0.00026, +0.00241]$ for \emph{none} at $0^\circ$, seeds 44, 55, 66).}
+\label{fig:tost}
+\end{figure}
+
+\subsubsection{Multi-Device Release ARM64 Deployment (H3.2)}
+Table~\ref{tab:h32} and Fig.~\ref{fig:h32} summarize 15 restart-isolated Release sessions on three physical smartphones. Every session clears all pre-registered runtime limits by more than two orders of magnitude: \texttt{invoke()} p95 spans $0.287$--$0.472$~ms ($\le 128$~ms), window processing p95 spans $0.487$--$0.803$~ms ($\le 1{,}280$~ms), UI display p95 spans $10.07$--$19.15$~ms ($\le 1{,}280$~ms), and sampled peak PSS spans $117.4$--$154.0$~MiB ($\le 512$~MiB), less than half of our preliminary debug build PSS (347--365~MiB on \texttt{23090RA98G}). Sensor cadence holds near 50~Hz ($49.84$--$51.91$~Hz) with inter-sensor skew p95 $\le 0.032$~ms.
+
+\begin{table*}[t]
+\caption{H3.2 Multi-Device ARM64 Release Benchmarks (5 Sessions $\times$ 50 Warm-Up + 500 Inferences per Device; Mean $\pm$ SD Across Sessions)}
+\label{tab:h32}
+\centering
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Smartphone (SoC · Android · IMU)} & \textbf{Rate / Skew} & \textbf{invoke p95} & \textbf{Window p95} & \textbf{UI p95} & \textbf{PSS Max} & \textbf{RSS Max} \\
+ & \textbf{(Hz / ms)} & \textbf{($\le$128 ms)} & \textbf{($\le$1,280 ms)} & \textbf{($\le$1,280 ms)} & \textbf{($\le$512 MiB)} & \textbf{(MiB)} \\
+\midrule
+Xiaomi M2103K19G (MT6833 · A13 · icm40607) & 49.84 / 0.032 & $0.472 \pm 0.003$ & $0.803 \pm 0.015$ & $12.48 \pm 0.25$ & $117.4 \pm 4.0$ & $216.4 \pm 4.1$ \\
+OPPO CPH2307 (SM8350 · A15 · bmi26x) & 50.19 / 0.012 & $0.464 \pm 0.031$ & $0.770 \pm 0.038$ & $19.15 \pm 0.29$ & $132.0 \pm 2.5$ & $164.4 \pm 1.9$ \\
+Xiaomi 23090RA98G (MT6886 · A16 · lsm6dsoq) & 51.91 / 0.019 & $0.287 \pm 0.008$ & $0.487 \pm 0.003$ & $10.07 \pm 0.24$ & $154.0 \pm 2.1$ & $280.7 \pm 1.6$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{../experiments/results/h32_deployment/figures/h32_latency_by_device.png}\hfill
+\includegraphics[width=0.49\textwidth]{../experiments/results/h32_deployment/figures/h32_memory_pss_rss.png}
+\caption{H3.2 ARM64 Release benchmarks across three physical smartphones (15/15 sessions pass). Left: p95 inference, window-processing, and Flutter UI display latencies. Right: sampled peak PSS and RSS relative to the 512~MiB threshold and preliminary Debug PSS reference.}
+\label{fig:h32}
+\end{figure*}
+
+Breaking down the pipeline shows that preprocessing ($0.028$--$0.057$~ms) and quantization ($0.128$--$0.239$~ms) add sub-millisecond overhead alongside \texttt{invoke()} ($0.230$--$0.412$~ms mean), while Flutter rendering accounts for most display latency ($10.07$--$19.15$~ms p95). Live Phase~A window collection (64-sample hop after an initial 128-sample buffer) takes $1{,}534$--$1{,}628$~ms mean ($2{,}553$--$2{,}560$~ms p95). Under the pre-registered runtime criteria, \textbf{H3.2 is SUPPORTED}. Inspection of the raw Phase~A buffers (60, 60, and 55 windows), however, shows mean acceleration near $[-0.05, -0.06, +1.00]\,g$ with maximum standard deviation $0.0006$--$0.0010\,g$ across all prompted labels: the three phones remained flat and stationary during capture, so the INT8 model predicted \emph{Laying} on 100\% of windows (macro-F1 $0.0476$, $0.0476$, and $0.0423$). Live dynamic six-activity accuracy is therefore not validated.
+
+Table~\ref{tab:summary_hyp} summarizes the status of all six hypotheses.
+
+\begin{table}[t]
+\caption{Final Evidence Summary Across All Six Hypotheses}
+\label{tab:summary_hyp}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}l@{}}
+\toprule
+\textbf{Hyp.} & \textbf{Key Empirical Finding} & \textbf{Status} \\
+\midrule
+H1.1 & LR/RF sig.\ (+), CNN NS (+0.0175) & \textbf{PARTIALLY SUP.} \\
+H1.2 & CNN beats LR (+0.050), RF (+0.074) & \textbf{SUPPORTED} \\
+H2.1 & Rot.\ drops CNN ($-0.806$ at $90^\circ$) & \textbf{SUPPORTED} \\
+H2.2 & Rot.\ aug.\ recovers $90^\circ$ (+0.477) & \textbf{SUPPORTED} \\
+H3.1 & INT8 $-61.38\%$, TOST $\delta{=}0.01$ OK & \textbf{SUPPORTED} \\
+H3.2 & 15/15 Release lat./RAM pass* & \textbf{SUPPORTED} \\
+\bottomrule
+\multicolumn{3}{@{}l}{\footnotesize *Phase~A stationary capture; live dynamic F1 unvalidated.}
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Interpretation of Core Findings}
+
+Three physical and statistical mechanisms explain these results. First, the divergence between feature-based baselines and the 1D CNN under \textbf{H1.1} reflects how each representation handles subject identity. Even with zero temporal overlap and equal budgets, global window statistics (mean, dispersion, extrema, RMS) capture person-specific amplitude and posture offsets, inflating LR and RF scores whenever the test participant appears in training. Under strict LOSO (\textbf{H1.2}), the CNN beats both baselines because local convolutional filters capture waveform phase and periodicity instead of global amplitude alone, while subject-to-subject variation remains much larger than seed variation.
+
+Second, the collapse of unaugmented models at $90^\circ$ follows directly from gravity projection. On a waist-mounted UCI-HAR phone, upright postures align static gravity with the reference axis, whereas \emph{Laying} rotates that vector into the horizontal plane. A rigid $90^\circ$ Z-axis rotation creates that same gravitational projection for every activity, turning \emph{Laying} into a sink class that absorbs nearly all predictions and drives \emph{Standing} F1 to zero. Noise and scaling change signal magnitude without rotating direction, which explains why neither protects large angles. Rotation augmentation teaches the filters to recognize rotated gravity projections, recovering locomotion classes whose periodic waveforms stay separable. Static postures (\emph{Sitting}, \emph{Standing}, \emph{Laying}) rely on smaller tilt differences that overlap once the reference axis varies freely, leaving residual confusion between \emph{Sitting} and the other static classes.
+
+Third, comparing UCI-HAR rotation recovery with PAMAP2 cross-position transfer defines the boundary of rigid augmentation. Rotating coordinates recovers much of the loss on the same waist-mounted phone, but moving an IMU from chest to wrist or ankle adds arm-swing motion, heel-strike impacts, and different gravity angles per limb. Rotation augmentation helps slightly on both target sites, yet performance remains far below the source chest position.
+
+\subsection{Comparison With Recent Literature}
+
+These results agree with recent multi-dataset benchmarks. Wide inter-subject spread and a clear advantage of a compact CNN over classical baselines match HARENA~\cite{burzer2026harena}, where a classic CNN ranked near the top across 29 datasets while unseen-subject drops exceeded differences among model families. Our H1.1 matched-budget experiment complements Dehghani et al.~\cite{dehghani2019sensors} and Varga~\cite{varga2024critical,varga2024mitigating}: holding training volume constant removes the negative CNN artifact of naive purging while exposing persistent within-subject inflation for tabular models.
+
+On orientation robustness, the equal-budget ablation shows why classical noise and scaling fail under coordinate shifts~\cite{um2017augmentation,wen2020survey} and supports geometry-aware encoders~\cite{baek2026rotation} and physics-based synthetic data~\cite{oishi2025ppda,leng2025scaling}. Finally, our H3.1 TOST equivalence and H3.2 Release ARM64 results align with TinyML studies such as $\mu$Bi-ConvLSTM~\cite{mandal2026microbi} and Liu et al.~\cite{liu2024kitchen}: full-integer INT8 quantization achieves strong compression with negligible predictive change when calibrated strictly on training data, and Release AOT compilation cuts memory sharply while keeping window processing below a millisecond on three smartphone SoCs.
+
+\subsection{Threats to Validity and Honest Limitations}
+
+Five limitations bound the scope of our conclusions:
+\begin{enumerate}
+    \item \emph{Dependence across LOSO folds.} Any two LOSO training partitions share most of their participants, so paired $t$-tests and Bonferroni-adjusted $p$-values across 30 subjects document observed contrasts in an exploratory setting, not independent confirmatory trials.
+    \item \emph{Non-significance is not equivalence for H1.1 CNN.} Under matched non-overlapping splits, the CNN interval spans zero with a non-significant adjusted $p$-value, which does not prove equivalence between random and LOSO evaluation.
+    \item \emph{Single-axis rotation vs.\ $\mathrm{SO}(3)$ and physical relocation.} UCI-HAR perturbations rotate only around the Z axis on a fixed waist phone; they do not cover full 3D $\mathrm{SO}(3)$ rotations or pocket, hand, and bag dynamics. PAMAP2 tests real multi-segment transfer descriptively on eight subjects using separate simultaneous IMUs, not one relocated smartphone.
+    \item \emph{Sensor-pipeline mismatch on Android.} The Flutter app synchronizes raw accelerometer and gyroscope streams near 50~Hz without applying the exact Butterworth low-pass and gravity-separation filters used to build UCI-HAR.
+    \item \emph{Stationary Phase~A captures in H3.2.} Although H3.2 validates ARM64 Release latency, peak PSS memory, and 50~Hz cadence on three physical phones, raw sensor buffers show the devices lay flat during acquisition. We therefore cannot claim validated dynamic six-activity accuracy on Android. Periodic memory polling (every 10 iterations) may also miss brief spikes, and Phase~B replays the real Phase~A buffer.
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This study evaluated subject generalization, orientation robustness, and embedded INT8 deployment for smartphone HAR inside one reproducible pipeline (EMB-2). Our results answer the three research questions as follows. For \RQ{1}, the compact 1D CNN outperforms logistic regression ($+0.050$) and random forest ($+0.074$) on identical LOSO folds (\textbf{H1.2} supported), while matched non-overlapping splits significantly inflate LR ($+0.0401$) and RF ($+0.0823$) but yield a non-significant CNN difference ($+0.0175$, $p_{\mathrm{Bonf}} = 0.240$; \textbf{H1.1} partially supported). For \RQ{2}, unaugmented models collapse under Z-axis rotation (\textbf{H2.1}: $-0.806$ at $90^\circ$), and equal-budget rotation augmentation recovers large angles (\textbf{H2.2}: $0.572$ at $90^\circ$, $0.661$ at $180^\circ$, $-0.056$ at $0^\circ$), though it does not solve real cross-position shifts on PAMAP2 ($0.319$ wrist, $0.236$ ankle). For \RQ{3}, full-integer INT8 quantization shrinks the model by 61.38\% (to 27,264~B) and passes pre-registered TOST equivalence ($\delta = 0.01$) at $0^\circ$ and $90^\circ$ (\textbf{H3.1} supported), while 15 ARM64 Release sessions on three physical smartphones satisfy all latency ($\le 0.803$~ms window p95) and PSS memory ($\le 154.0$~MiB) limits (\textbf{H3.2} supported on runtime metrics, with live dynamic accuracy unvalidated).
+
+Across these experiments, EMB-2 provides an audited codebase combining leak-free splitting, budget-matched ablations, error-mechanism diagnosis, formal quantization equivalence testing, and physical Release profiling, all reproducible from archived configurations, SHA-256 integrity digests, and automated reproduction scripts. Three concrete next steps follow from our limitations: running a pre-registered dynamic multi-placement Android field study (waist, pocket, hand, bag) with consenting volunteers and independent labels, aligning on-device Butterworth/gravity filtering with the training pipeline, and testing compact $\mathrm{SO}(3)$-equivariant encoders or physics-simulated IMU augmentation to close the cross-position gap without losing edge efficiency.
+
+\section*{Declaration of AI Assistance}
+
+In accordance with course guidelines, the authors disclose that AI coding and writing assistants (Google Antigravity / Gemini) were used during this project for bounded tasks: structuring the LaTeX and Word manuscripts from existing project reports, extracting original figures from the executed notebook, drafting read-only audit scripts, checking bibliographic metadata against online sources, and editing prose for clarity and natural academic style. All datasets, training runs, quantization conversions, Android smartphone measurements, statistical results, and scientific conclusions come from the executed codebase and archived experiment logs. The authors reviewed every claim, figure, citation, and table and assume full responsibility for the final manuscript.
+
+\balance
+\begin{thebibliography}{00}
+
+\bibitem{anguita2013ucihar}
+D.~Anguita, A.~Ghio, L.~Oneto, X.~Parra, and J.~L.~Reyes-Ortiz, ``A public domain dataset for human activity recognition using smartphones,'' in \emph{Proc.\ European Symp.\ Artificial Neural Networks (ESANN)}, 2013, pp.~437--442.
+
+\bibitem{reiss2012pamap2}
+A.~Reiss and D.~Stricker, ``Introducing a new benchmarked dataset for activity monitoring,'' in \emph{Proc.\ 16th Int.\ Symp.\ Wearable Computers (ISWC)}, 2012, pp.~108--109.
+
+\bibitem{hammerla2016deep}
+N.~Y.~Hammerla, S.~Halloran, and T.~Pl{\"o}tz, ``Deep, convolutional, and recurrent models for human activity recognition using wearables,'' \emph{arXiv:1604.08880}, 2016.
+
+\bibitem{um2017augmentation}
+T.~T.~Um \emph{et al.}, ``Data augmentation of wearable sensor data for Parkinson's disease monitoring using convolutional neural networks,'' in \emph{Proc.\ 19th ACM Int.\ Conf.\ Multimodal Interaction (ICMI)}, 2017, pp.~216--220.
+
+\bibitem{jacob2018quantization}
+B.~Jacob \emph{et al.}, ``Quantization and training of neural networks for efficient integer-arithmetic-only inference,'' in \emph{Proc.\ IEEE/CVF Conf.\ Computer Vision and Pattern Recognition (CVPR)}, 2018, pp.~2704--2713.
+
+\bibitem{krishnamoorthi2018whitepaper}
+R.~Krishnamoorthi, ``Quantizing deep convolutional networks for efficient inference: A whitepaper,'' \emph{arXiv:1806.08342}, 2018.
+
+\bibitem{dehghani2019sensors}
+A.~Dehghani, O.~Sarbishei, T.~Glatard, and E.~Shihab, ``A quantitative comparison of overlapping and non-overlapping sliding windows for human activity recognition using inertial sensors,'' \emph{Sensors}, vol.~19, no.~22, p.~5026, 2019.
+
+\bibitem{wen2020survey}
+Q.~Wen \emph{et al.}, ``Time series data augmentation for deep learning: A survey,'' \emph{arXiv:2002.12478}, 2020.
+
+\bibitem{kingma2014adam}
+D.~P.~Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' \emph{arXiv:1412.6980}, 2014.
+
+\bibitem{varga2024critical}
+D.~Varga, ``Critical analysis of data leakage in WiFi CSI-based human action recognition using CNNs,'' \emph{Sensors}, vol.~24, no.~10, p.~3159, 2024, doi: 10.3390/s24103159.
+
+\bibitem{varga2024mitigating}
+D.~Varga, ``Mitigating data leakage in a WiFi CSI benchmark for human action recognition,'' \emph{Sensors}, vol.~24, no.~24, p.~8201, 2024, doi: 10.3390/s24248201.
+
+\bibitem{zhou2024autoaughar}
+Y.~Zhou, H.~Zhao, Y.~Huang, T.~R{\"o}ddiger, M.~Kurnaz, T.~Riedel, and M.~Beigl, ``AutoAugHAR: Automated data augmentation for sensor-based human activity recognition,'' \emph{Proc.\ ACM Interact.\ Mob.\ Wearable Ubiquitous Technol.}, vol.~8, no.~2, Art.~48, 2024, doi: 10.1145/3659589.
+
+\bibitem{zolfaghari2024pose}
+P.~Zolfaghari, V.~Fortes~Rey, L.~S.~S.~Ray, H.~Kim, S.~Suh, and P.~Lukowicz, ``Sensor data augmentation from skeleton pose sequences for improving human activity recognition,'' in \emph{Proc.\ IEEE 6th Int.\ Conf.\ Activity and Behavior Computing (ABC)}, 2024, \emph{arXiv:2406.16886}.
+
+\bibitem{leng2024imugpt}
+Z.~Leng, A.~Bhattacharjee, H.~Rajasekhar, L.~Zhang, E.~Bruda, H.~Kwon, and T.~Pl{\"o}tz, ``IMUGPT 2.0: Language-based cross modality transfer for sensor-based human activity recognition,'' \emph{Proc.\ ACM Interact.\ Mob.\ Wearable Ubiquitous Technol.}, 2024, \emph{arXiv:2402.01049}.
+
+\bibitem{liu2024kitchen}
+M.~Liu, S.~Suh, J.~F.~Vargas, B.~Zhou, A.~Gr{\"u}nerbl, and P.~Lukowicz, ``A wearable multi-modal edge-computing system for real-time kitchen activity recognition,'' \emph{arXiv:2409.06341}, 2024.
+
+\bibitem{bock2025label}
+M.~Bock, M.~Hopp, K.~Van~Laerhoven, and M.~Moeller, ``Label leakage in federated inertial-based human activity recognition,'' \emph{arXiv:2505.20924}, 2025.
+
+\bibitem{leng2025scaling}
+Z.~Leng, A.~Iyer, and T.~Pl{\"o}tz, ``Scaling human activity recognition: A comparative evaluation of synthetic data generation and augmentation techniques,'' \emph{arXiv:2506.07612}, 2025.
+
+\bibitem{cai2025survey}
+Y.~Cai, B.~Guo, F.~Salim, and Z.~Hong, ``Towards generalizable human activity recognition: A survey,'' \emph{arXiv:2508.12213}, 2025.
+
+\bibitem{oishi2025ppda}
+N.~Oishi, P.~Birch, D.~Roggen, and P.~Lago, ``Physically plausible data augmentations for wearable IMU-based human activity recognition using physics simulation,'' \emph{arXiv:2508.13284}, 2025.
+
+\bibitem{mandal2026microbi}
+M.~Mandal, ``MicroBi-ConvLSTM: An ultra-lightweight efficient model for human activity recognition on resource constrained devices,'' \emph{arXiv:2602.06523}, 2026.
+
+\bibitem{mandal2026babymamba}
+M.~Mandal, ``BabyMamba-HAR: Lightweight selective state space models for efficient human activity recognition on resource constrained devices,'' \emph{arXiv:2602.09872}, 2026.
+
+\bibitem{burzer2026harena}
+M.~Burzer, T.~King, T.~Riedel, M.~Beigl, and T.~R{\"o}ddiger, ``HARENA: A living benchmark for sensor-based human activity recognition on resource-constrained edge devices,'' \emph{arXiv:2606.13194}, 2026.
+
+\bibitem{adaimi2026shift}
+R.~Adaimi and E.~Thomaz, ``Assessing distribution shift in human activity recognition for domain generalization,'' \emph{arXiv:2606.24781}, 2026.
+
+\bibitem{baek2026rotation}
+S.~Baek, Y.~Chai, Y.~Lee, S.~Choi, and S.~Suh, ``Rotation-invariant multi-IMU activity recognition under independent per-location orientation shifts,'' \emph{arXiv:2608.15621}, 2026.
+
+\end{thebibliography}
+
+\end{document}
